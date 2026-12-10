@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Static Fest — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept music festival site for a made-up event: variable-font letters that react to your cursor and scroll speed, velocity marquees and a stretchy lineup. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#0c0b0d;--ink:#f4f1ec;--pink:#ff2e88;--acid:#e8ff3a}
+  body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",sans-serif}
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 3vw;mix-blend-mode:difference}
+  header b{font:900 18px/1 "Anybody";font-stretch:150%;letter-spacing:.02em}
+  header a{font-weight:600;font-size:13px;text-decoration:none;text-transform:uppercase;letter-spacing:.1em}
+  .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+  .word{display:flex;justify-content:center;font-family:"Anybody";line-height:.8;font-size:clamp(70px,21vw,360px);text-transform:uppercase;white-space:nowrap;user-select:none}
+  .word span{display:inline-block;transform-origin:50% 100%;will-change:transform,font-variation-settings}
+  .word.b{color:var(--pink)}
+  .hero .meta{position:absolute;left:3vw;right:3vw;bottom:5vh;display:flex;justify-content:space-between;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+  .hero .meta b{color:var(--acid)}
+  .mq{overflow:hidden;padding:2vh 0;border-top:1px solid #2a282d;border-bottom:1px solid #2a282d}
+  .mq .row{display:flex;gap:4vw;white-space:nowrap;font:800 clamp(40px,7vw,120px)/1 "Anybody";font-stretch:120%;text-transform:uppercase;width:max-content;will-change:transform}
+  .mq .row i{font-style:normal;color:var(--pink)}
+  .mq .row.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .lineup{padding:16vh 3vw 10vh}
+  .lineup h2{font:300 14px/1 "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:var(--acid);margin:0 0 4vh}
+  .day{display:grid;grid-template-columns:120px 1fr;gap:2vw;border-top:1px solid #2a282d;padding:3vh 0}
+  .day > span{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#9b97a0;padding-top:1vh}
+  .acts{display:flex;flex-wrap:wrap;column-gap:2.2vw;row-gap:0;align-items:baseline}
+  .act{font-family:"Anybody";text-transform:uppercase;line-height:.95;cursor:default;font-variation-settings:"wdth" 90,"wght" 700;transition:font-variation-settings .6s cubic-bezier(.2,.9,.2,1),color .4s}
+  .act:hover{font-variation-settings:"wdth" 150,"wght" 900;color:var(--pink)}
+  .act.h{font-size:clamp(44px,6.4vw,110px)}.act.m{font-size:clamp(30px,3.6vw,60px)}.act.s{font-size:clamp(20px,2vw,32px);color:#c9c5cc}
+  .tix{padding:12vh 3vw 16vh;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tix h2{grid-column:1/-1;font:900 clamp(60px,12vw,200px)/.8 "Anybody";font-stretch:150%;text-transform:uppercase;margin:0 0 4vh;color:var(--acid)}
+  .t{border:1.5px solid var(--ink);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:background .4s,color .4s,transform .5s cubic-bezier(.2,.9,.2,1)}
+  .t:hover{background:var(--pink);color:#0c0b0d;transform:rotate(-2deg) translateY(-6px)}
+  .t b{font:900 56px/1 "Anybody";font-stretch:130%}
+  .t span{text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+  .t p{margin:0;line-height:1.5;opacity:.8}
+  .t a{margin-top:auto;align-self:start;background:var(--ink);color:#0c0b0d;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600}
+  footer{padding:8vh 3vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #2a282d;font-size:13px;color:#9b97a0;line-height:1.7}
+  @media (max-width:760px){.day{grid-template-columns:1fr}.tix{grid-template-columns:1fr}.hero .meta{flex-direction:column;gap:6px}.word{font-size:27vw}}
+</style>
+</head>
+<body>
+<header><b>STATIC/27</b><a href="#tix">Tickets</a></header>
+<section class="hero" aria-label="Static Fest 2027">
+  <div class="word a" aria-label="Static">STATIC</div>
+  <div class="word b" aria-label="Fest">FEST</div>
+  <div class="meta"><span>Aug 14–16 · <b>Karachi seaside</b></span><span>3 days · 4 stages · 52 acts</span><span>Move your cursor ↔</span></div>
+</section>
+<div class="mq" aria-hidden="true"><div class="row" data-d="-1"></div></div>
+<div class="mq" aria-hidden="true"><div class="row o" data-d="1"></div></div>
+<section class="lineup" aria-label="Lineup">
+  <h2>Lineup · all names made up</h2>
+  <div class="day"><span>Fri 14</span><div class="acts"><span class="act h">Neon Tide</span><span class="act h">Paper Lungs</span><span class="act m">Kilo Moth</span><span class="act m">Saltwater Choir</span><span class="act s">Dull Knives</span><span class="act s">Velvet Static</span><span class="act s">Orbit Kid</span><span class="act s">Low Satellites</span></div></div>
+  <div class="day"><span>Sat 15</span><div class="acts"><span class="act h">Hyper Dhol</span><span class="act h">Glass Mosque</span><span class="act m">Monsoon Engine</span><span class="act m">Brass Ghosts</span><span class="act s">Sixty Hertz</span><span class="act s">Tape Hiss</span><span class="act s">Cardboard Kings</span><span class="act s">Lantern</span></div></div>
+  <div class="day"><span>Sun 16</span><div class="acts"><span class="act h">Midnight Rickshaw</span><span class="act m">Sea Glass</span><span class="act m">Feedback Loop</span><span class="act s">Wet Paint</span><span class="act s">Mango Riot</span><span class="act s">Quiet Riot Act</span><span class="act s">Dial Tone</span></div></div>
+</section>
+<section class="tix" id="tix" aria-label="Tickets">
+  <h2 data-reveal="chars">Get in.</h2>
+  <div class="t" data-reveal><span>Day pass</span><b>$45</b><p>One day, every stage. Pick Friday, Saturday or Sunday.</p><a href="#tix">Choose day</a></div>
+  <div class="t" data-reveal><span>Weekend</span><b>$110</b><p>All three days, re-entry, and the Sunday sunrise set.</p><a href="#tix">Buy weekend</a></div>
+  <div class="t" data-reveal><span>Backstage</span><b>$260</b><p>Weekend plus the side-stage deck, shade and real toilets.</p><a href="#tix">Go backstage</a></div>
+</section>
+<footer><span>Static Fest is a made-up festival. Every act is fictional.</span><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, clamp } from "../kit/kit.js";
+const lenis = smooth(); credit("Static Fest"); reveals(); ready();
+
+// ---------- hero letters: width/weight follow the cursor, height follows scroll speed ----------
+const letters = [];
+document.querySelectorAll(".word").forEach(w => { const t = w.textContent; w.textContent = "";
+  [...t].forEach(ch => { const s = document.createElement("span"); s.textContent = ch; s.setAttribute("aria-hidden", "true"); w.appendChild(s);
+    letters.push({ el: s, e: eased({ wdth: 100, wght: 600, sy: 1 }, 8) }); }); });
+let mx = -9999, my = -9999, active = false;
+addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; active = true; });
+document.querySelector(".hero").addEventListener("pointerleave", () => active = false);
+
+// ---------- marquees: names loop, speed + skew react to scroll velocity ----------
+const ACTS = ["Neon Tide", "Paper Lungs", "Hyper Dhol", "Glass Mosque", "Midnight Rickshaw", "Monsoon Engine", "Kilo Moth", "Sea Glass"];
+const rows = [...document.querySelectorAll(".mq .row")];
+rows.forEach(r => { const html = ACTS.map(a => `<span>${a}</span><i>✺</i>`).join(""); r.innerHTML = html + html; });
+const M = eased({ v: 0 }, 4);
+let lastY = scrollY, pos = [0, 0];
+
+loop((dt, t) => {
+  const y = lenis ? lenis.scroll : scrollY, vel = (y - lastY) / Math.max(dt, .001); lastY = y;
+  M.t.v = reduce ? 0 : clamp(vel / 1500, -3, 3); M.step(dt);
+  const v = M.v.v;
+  // letters
+  letters.forEach(({ el, e }, i) => {
+    const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const d = active ? Math.hypot(mx - cx, (my - cy) * .6) : 9999;
+    const near = Math.exp(-(d * d) / (2 * 220 * 220));          // 1 under the cursor, fades with distance
+    e.t.wdth = reduce ? 100 : 70 + near * 80 + (active ? 0 : Math.sin(t * 1.3 + i * .7) * 18 + 18);
+    e.t.wght = reduce ? 800 : 300 + near * 600 + (active ? 0 : 300);
+    e.t.sy = 1 + Math.min(1.2, Math.abs(v) * .25);
+    e.step(dt);
+    el.style.fontVariationSettings = `"wdth" ${e.v.wdth.toFixed(1)}, "wght" ${e.v.wght.toFixed(0)}`;
+    el.style.transform = `scaleY(${e.v.sy.toFixed(3)})`;
+  });
+  // marquees
+  rows.forEach((r, i) => {
+    const dir = +r.dataset.d, w = r.scrollWidth / 2;
+    pos[i] = (pos[i] + dir * (60 + Math.abs(v) * 520) * dt) % w;
+    const x = dir < 0 ? pos[i] : pos[i] - w;
+    r.style.transform = `translateX(${x}px) skewX(${(-v * 6 * dir).toFixed(2)}deg)`;
+  });
+});
+</script>
+</body>
+</html>

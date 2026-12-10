@@ -72,7 +72,7 @@ export const demos = [
   { slug: "volt", name: "Volt EV", fx: "Cinematic fly-through", hue: "#3d7bff", live: true },
   { slug: "lens", name: "Lumen Camera", fx: "3D gallery path", hue: "#111111", live: true },
   { slug: "keys", name: "Clack Keyboards", fx: "Typeable 3D keyboard", hue: "#7a5cff", live: true },
-  { slug: "fest", name: "Static Fest", fx: "Kinetic typography", hue: "#ff2e88" },
+  { slug: "fest", name: "Static Fest", fx: "Kinetic typography", hue: "#ff2e88", live: true },
   { slug: "drop", name: "Drop Studio", fx: "Ghost-trail type", hue: "#00d084" },
   { slug: "stay", name: "Stay Kyoto", fx: "WebGL page transitions", hue: "#b5483b" },
   { slug: "gem", name: "Orbit Jewels", fx: "Ripple hover", hue: "#d4af37" },
