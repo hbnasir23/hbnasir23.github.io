@@ -11,6 +11,8 @@ const STOPS = [
   { y: "Sep 2025", t: "Techelix", k: "Internship", d: "Built a React + MongoDB CMS, worked on Shopify (wonairah.com) and SEO.", url: "https://wonairah.com/" },
   { y: "Dec 2025", t: "Pantoglasses", k: "Job", d: "Backend developer: custom WordPress plugins for pantoglasses.com and pantob2b.com.", url: "https://pantoglasses.com/" },
   { y: "2026", t: "SEONeuralyze & PneumoScan", k: "Projects", d: "AI tools: SEO intent matching (85%) and pneumonia detection (97.8% sensitivity).", url: "https://seo-neuralyze-frontend.vercel.app/" },
+  { y: "Apps", t: "Spacia · HealthLab · Dizzables", k: "Projects", d: "Flutter apps: shop furniture and place it in your room with AR, wearable-band health vitals with telehealth, and smart gloves that turn sign language into text.", url: "https://github.com/hbnasir23/Spacia" },
+  { y: "More", t: "Lets Travel · Oreon Recipes · AI Blog Automation", k: "Projects", d: "A Flutter travel booking app, a C# desktop recipe manager, and an n8n pipeline that researches, writes and publishes SEO blog posts.", url: "https://github.com/hbnasir23/newww" },
   { y: "Freelance", t: "Remote Nurse Practitioners", k: "Client site", d: "Built a Next.js + PostgreSQL job board with 597+ listings.", url: "https://remotenursepractitioners.com/" },
   { y: "Jul 2026", t: "Inhouse Software", k: "Job", d: "Associate Software Engineer on a PHP/Craft CMS + Vue.js system." },
   { y: "Next", t: "Your team?", k: "Open to work", d: "Remote, full-time or freelance. Let's talk.", url: "mailto:hbnasir23@gmail.com" },

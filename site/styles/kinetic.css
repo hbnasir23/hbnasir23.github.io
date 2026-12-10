@@ -11,8 +11,9 @@ body[data-style="kinetic"]{background:#111110}
 .style-kinetic .band .tr{display:flex;gap:40px;white-space:nowrap;font:800 clamp(30px,5vw,72px)/1 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.03em;width:max-content}
 .style-kinetic .lbl{font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;padding:0 3vw;margin:12vh 0 3vh}
 .style-kinetic .list a,.style-kinetic .list div.r{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:2.2vh 3vw;border-top:1px solid #2a2a27;text-decoration:none;color:inherit;transition:color .25s,background .25s}
+.style-kinetic .list .flip{flex-direction:row-reverse}.style-kinetic .list .flip .n{text-align:right}.style-kinetic .list .flip .k{text-align:left}
 .style-kinetic .list a:hover{background:var(--acc);color:#111110}
-.style-kinetic .list .n{font:800 clamp(34px,7vw,110px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em;text-transform:uppercase}
+.style-kinetic .list .n{max-width:62%;font:800 clamp(34px,6vw,96px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em;text-transform:uppercase}
 .style-kinetic .list .k{font:500 13px/1.4 "JetBrains Mono",monospace;color:inherit;opacity:.6;text-align:right;white-space:nowrap}
 .style-kinetic .pin{height:100vh;display:grid;place-items:center;overflow:hidden;position:relative}
 .style-kinetic .pin .stack{position:relative;height:1em;font:800 clamp(60px,15vw,240px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-align:center}

@@ -6,7 +6,7 @@ export const me = {
   city: "Karachi, Pakistan",
   line: "I design and build websites, apps and automations that look good and actually work.",
   about: "Software engineer finishing a BE in Software Engineering at NED University (CGPA 3.55). About 1.5 years of professional work across PHP, WordPress, React, Vue and Flutter, plus AI and automation projects on the side.",
-  photo: "images/haris-photo1.webp",
+  photo: "images/haris-headshot.webp",
   email: "hbnasir23@gmail.com",
   whatsapp: "https://wa.me/923318115853",
   links: [
@@ -45,17 +45,17 @@ export const projects = [
     tags: ["Python", "SBERT", "Playwright", "React"], blurb: "Finds pages competing for the same Google search. Sentence-Transformers model, 85% accuracy, with a stealth crawler." },
   { id: "pneumo", name: "PneumoScan", kind: "AI healthcare", url: "https://pneumo-scan-theta.vercel.app/", img: "images/work/pneumo.webp",
     tags: ["Python", "FastAPI", "Deep learning", "React"], blurb: "Chest X-ray + symptoms to flag pneumonia at 97.8% sensitivity, with a guardrail for non-medical images." },
-  { id: "spacia", name: "Spacia", kind: "AR furniture app", url: "https://github.com/hbnasir23/Spacia", img: null,
+  { id: "spacia", name: "Spacia", kind: "AR furniture app", url: "https://github.com/hbnasir23/Spacia", img: "images/work/spacia.webp", logo: "images/spacia-logo.webp",
     tags: ["Flutter", "Firebase", "Stripe"], blurb: "Shop furniture and preview it in your room with AR. Customer, business and admin dashboards." },
   { id: "healthlab", name: "HealthLab", kind: "Health app", url: "https://github.com/hbnasir23/heath_lab", img: "images/healthlab-logo.webp",
     tags: ["Flutter", "Supabase"], blurb: "Wearable band vitals, telehealth, appointment booking and a pharmacy module." },
-  { id: "blog", name: "AI Blog Automation", kind: "n8n pipeline", url: null, img: null,
+  { id: "blog", name: "AI Blog Automation", kind: "n8n pipeline", url: null, img: "images/n8n-logo.svg",
     tags: ["n8n", "OpenAI", "WordPress"], blurb: "Researches, writes, links and publishes long-form posts to WordPress with SEO metadata." },
   { id: "dizz", name: "Dizzables", kind: "Sign language app", url: "projects/dizzables-details.html", img: "images/dizzables-logo.webp",
     tags: ["Flutter", "BLE", "ESP32"], blurb: "Talks to ESP32 smart gloves over Bluetooth and translates gestures in real time." },
-  { id: "travel", name: "Lets Travel", kind: "Travel app", url: "https://github.com/hbnasir23/newww", img: "images/lets-travel-logo.webp",
+  { id: "travel", name: "Lets Travel", kind: "Travel app", url: "https://github.com/hbnasir23/newww", img: "images/lets-travel-logo.svg",
     tags: ["Flutter", "Firebase"], blurb: "Destinations, hotels and rooms with reviews and booking info." },
-  { id: "oreon", name: "Oreon Recipes", kind: "Desktop app", url: "https://github.com/AunZaidii/Oreon-Recipes", img: "images/oreon-recipes-logo.webp",
+  { id: "oreon", name: "Oreon Recipes", kind: "Desktop app", url: "https://github.com/AunZaidii/Oreon-Recipes", img: "images/work/oreon.webp", logo: "images/oreon-recipes-logo.webp",
     tags: ["C#", "WinForms"], blurb: "Desktop recipe manager with logins, categories and video tutorials." },
 ];
 
@@ -113,5 +113,5 @@ export const services = [
 export const allWork = () => [
   ...clients.map(c => ({ ...c, group: "Client site" })),
   ...projects.map(p => ({ ...p, group: "Project" })),
-  ...demos.map(d => ({ id: d.slug, name: d.name, kind: d.fx, url: d.live ? `work/${d.slug}/` : null, img: null, hue: d.hue, group: "Demo site", soon: !d.live })),
+  ...demos.map(d => ({ id: d.slug, name: d.name, kind: d.fx, url: d.live ? `work/${d.slug}/` : null, img: d.live ? `work/${d.slug}/thumb.webp` : null, hue: d.hue, group: "Demo site", soon: !d.live })),
 ];

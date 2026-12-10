@@ -3,7 +3,9 @@ export const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").match
 export const G = () => window.gsap;
 
 // value for data-reveal: screenshot, else the item's colour
-export const revealOf = it => it.img && /work|clients/.test(it.img) ? it.img : (it.hue || "#151513");
+export const revealOf = it => it.img || (it.hue || "#151513");
+// how the hover preview should fit: screenshots fill the frame, logos sit inside it
+export const revealFit = it => it.img && !/work|clients/.test(it.img) ? "contain" : "cover";
 
 // a thumbnail: screenshot, logo, or a typographic tile in the demo's colour
 export function thumb(it, cls = "") {

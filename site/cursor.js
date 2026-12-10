@@ -7,7 +7,8 @@ const dot = document.createElement("div"); dot.className = "cur-dot";
 const ring = document.createElement("div"); ring.className = "cur-ring"; ring.innerHTML = "<span>DRAG</span>";
 const reveal = document.createElement("div"); reveal.className = "cur-reveal";
 let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, vx = mx, vy = my;
-let trail = null, spot = null, magnets = [];
+let trail = null, spot = null, magnets = [], revealEl = null;
+const sideTarget = el => { const b = el.getBoundingClientRect(); return { x: innerWidth * (el.dataset.side === "l" ? .27 : .73), y: b.top + b.height / 2 }; };
 
 export function initCursor() {
   if (!fine) return;
@@ -19,18 +20,25 @@ export function initCursor() {
     ring.classList.toggle("is-link", !!t && !t.closest("[data-drag]") && t.matches("a,button"));
     ring.classList.toggle("is-drag", !!e.target.closest("[data-drag]"));
     const r = e.target.closest("[data-reveal]");
-    if (r) {
-      const v = r.dataset.reveal;
-      reveal.innerHTML = v.startsWith("#") ? `<div class="ph" style="background:${v}">${r.dataset.label || ""}</div>` : `<img src="${v}" alt="">`;
+    if (r && r !== revealEl) {
+      const v = r.dataset.reveal, fit = r.dataset.fit || "cover";
+      reveal.innerHTML = v.startsWith("#") ? `<div class="ph" style="background:${v}">${r.dataset.label || ""}</div>`
+        : `<img src="${v}" alt="" class="${fit === "contain" ? "fit" : ""}">`;
+      revealEl = r;
+      // rows that name a side get a preview pinned to that side of the screen, at the row's height;
+      // it jumps there and pops in, so an image never appears over the wrong row's text
+      if (r.dataset.side) { const t = sideTarget(r); vx = t.x; vy = t.y; reveal.classList.remove("on"); void reveal.offsetWidth; }
       reveal.classList.add("on");
-    } else reveal.classList.remove("on");
+    } else if (!r) { reveal.classList.remove("on"); revealEl = null; }
   });
   requestAnimationFrame(loop);
 }
 
 function loop() {
   rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-  vx += (mx - vx) * 0.1; vy += (my - vy) * 0.1;
+  if (revealEl && revealEl.dataset.side && revealEl.isConnected) {   // pinned: follow the row (it moves while scrolling), lean a little toward the cursor
+    const t = sideTarget(revealEl); vx += (t.x + (mx - t.x) * .06 - vx) * 0.2; vy += (t.y + (my - t.y) * .1 - vy) * 0.2;
+  } else { vx += (mx - vx) * 0.1; vy += (my - vy) * 0.1; }
   dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
   ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
   reveal.style.left = vx + "px"; reveal.style.top = vy + "px";

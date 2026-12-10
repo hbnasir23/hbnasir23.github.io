@@ -1,11 +1,11 @@
-import { esc, G, reduce, revealOf } from "./_shared.js";
+import { esc, G, reduce, revealOf, revealFit } from "./_shared.js";
 
 export function mount(stage, { me, clients, projects, demos, experience, awards }) {
   const today = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   const ext = u => /^https?:/.test(u || "") ? 'target="_blank" rel="noopener"' : "";
   const idxRow = (it, i, k) => {
     const inner = `<span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(it.name)}</span><span class="k">${esc(k)}</span>`;
-    const rv = `data-reveal="${esc(revealOf(it))}" data-label="${esc(it.name)}"`;
+    const rv = `data-reveal="${esc(revealOf(it))}" data-fit="${revealFit(it)}" data-label="${esc(it.name)}"`;
     return it.url ? `<a href="${esc(it.url)}" ${ext(it.url)} ${rv}>${inner}</a>` : `<div class="r" ${rv}>${inner}</div>`;
   };
   stage.innerHTML = `

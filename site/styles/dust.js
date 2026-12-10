@@ -2,7 +2,7 @@ import { esc, thumb, G, reduce } from "./_shared.js";
 
 // Name drawn as sand particles: they gather into the text, scatter from the cursor, blow away as you scroll.
 export function mount(stage, { me, clients, projects, demos, experience, awards }) {
-  const items = [...clients.map(c => ({ ...c, g: "Client site" })), ...projects.slice(0, 4).map(p => ({ ...p, g: "Project" }))];
+  const items = [...clients.map(c => ({ ...c, g: "Client site" })), ...projects.map(p => ({ ...p, g: "Project" }))];
   stage.innerHTML = `
   <section class="hero"><h1 class="sr">${esc(me.name)} — ${esc(me.role)}</h1><canvas class="dust" aria-hidden="true"></canvas>
     <div class="meta"><p>${esc(me.line)}</p><div>${esc(me.role)}<br>${esc(me.city)}<br><span class="hint">move the cursor · scroll to dissolve</span></div></div>
