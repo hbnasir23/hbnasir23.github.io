@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fizzwell Soda — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept product site for a made-up soda brand: 3D rolling cans, scroll-driven spin and a flavour picker. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter+Tight:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+  :root{--c:#ff5a36;--c2:#ffd3c4;--ink:#1a0f0b}
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:"Inter Tight",sans-serif;color:var(--ink);background:var(--c);transition:background-color .8s cubic-bezier(.6,0,.2,1);overflow-x:hidden}
+  canvas#cans{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+  header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw}
+  .logo{font:800 26px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+  .logo i{font-style:normal;display:inline-block;transform:rotate(-8deg)}
+  header nav{display:flex;gap:22px;font-weight:600;font-size:14px}
+  header nav a{text-decoration:none;color:inherit}
+  .buy{background:var(--ink);color:var(--c);padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+  section{position:relative;z-index:2}
+  .hero{height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 7vh;overflow:hidden}
+  .hero h1{font:800 clamp(80px,19vw,300px)/.78 "Bricolage Grotesque",sans-serif;letter-spacing:-.06em;margin:0;position:absolute;left:3vw;top:12vh;z-index:0;color:var(--c2);mix-blend-mode:multiply;pointer-events:none}
+  .hero .row{display:flex;justify-content:space-between;align-items:end;gap:20px;position:relative;z-index:3}
+  .hero p{max-width:30ch;font-size:clamp(17px,1.5vw,21px);line-height:1.4;margin:0}
+  .tag{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  .story{height:300vh}
+  .story .step{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 6vw;pointer-events:none}
+  .story .card{max-width:420px;opacity:0}
+  .story .card.r{margin-left:auto;text-align:right}
+  .story h2{font:800 clamp(44px,6vw,92px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:10px 0 14px}
+  .story p{font-size:18px;line-height:1.5;margin:0}
+  .flav{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 6vw;gap:24px}
+  .flav h2{font:800 clamp(48px,8vw,130px)/.85 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;margin:0;max-width:7ch}
+  .pick{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
+  .pick button{border:2px solid var(--ink);background:transparent;padding:12px 18px;border-radius:999px;font:600 15px/1 "Inter Tight",sans-serif;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--ink)}
+  .pick button i{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid var(--ink)}
+  .pick button[aria-pressed="true"]{background:var(--ink);color:var(--c)}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:18px}
+  .facts b{display:block;font:800 44px/1 "Bricolage Grotesque",sans-serif}
+  .marq{overflow:hidden;background:var(--ink);color:var(--c);padding:18px 0;transform:rotate(-2deg);margin:4vh -2vw}
+  .marq div{display:flex;gap:40px;white-space:nowrap;font:800 clamp(32px,5vw,70px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;width:max-content;animation:m 22s linear infinite}
+  @keyframes m{to{transform:translateX(-50%)}}
+  footer{position:relative;z-index:2;padding:12vh 6vw 8vh;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  footer .big{font:800 clamp(40px,7vw,110px)/.85 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;margin:0}
+  footer small{font:500 12px/1.6 "JetBrains Mono",monospace;display:block}
+  footer a{color:inherit}
+  .wipe{position:fixed;inset:0;z-index:0;pointer-events:none}
+  @media (max-width:700px){header nav{display:none}.hero .row{flex-direction:column;align-items:start}.facts{grid-template-columns:repeat(3,1fr)}.facts b{font-size:30px}.story .card,.story .card.r{margin:auto 0 12vh;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.marq div{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cans" aria-hidden="true"></canvas>
+<header><div class="logo">Fizz<i>w</i>ell</div><nav><a href="#flavours">Flavours</a><a href="#story">What's inside</a><a href="../../#bento">Portfolio</a></nav><a class="buy" href="#flavours">Pick a can</a></header>
+
+<section class="hero">
+  <h1 aria-hidden="true">FIZZ</h1>
+  <div class="row"><p><span class="tag">Sparkling · real fruit · 0 g sugar added</span><br><br>Small-batch soda that tastes like the fruit, not the factory. Cold, loud and a little bit messy.</p>
+  <span class="tag">scroll ↓</span></div>
+</section>
+
+<div class="marq"><div>BLOOD ORANGE ✺ LIME MINT ✺ GRAPE FIZZ ✺ CHERRY POP ✺ BLOOD ORANGE ✺ LIME MINT ✺ GRAPE FIZZ ✺ CHERRY POP ✺</div></div>
+
+<section class="story" id="story">
+  <div class="step"><div class="card" data-i="0"><span class="tag">01 · fruit</span><h2>Squeezed, not flavoured.</h2><p>Every can starts with real juice. No "natural flavour" doing the heavy lifting.</p></div></div>
+  <div class="step"><div class="card r" data-i="1"><span class="tag">02 · bubbles</span><h2>Extra loud fizz.</h2><p>Double carbonated so the first sip actually crackles.</p></div></div>
+  <div class="step"><div class="card" data-i="2"><span class="tag">03 · light</span><h2>Only 35 calories.</h2><p>Sweetened by the fruit and a touch of stevia. That's the whole list.</p></div></div>
+</section>
+
+<section class="flav" id="flavours">
+  <span class="tag">four flavours</span><h2>Pick your poison.</h2>
+  <div class="pick" role="group" aria-label="Flavour"></div>
+  <div class="facts"><div><b>355</b>ml can</div><div><b>35</b>calories</div><div><b>100%</b>recyclable</div></div>
+</section>
+
+<footer><p class="big">Stay fizzy.</p><div><small>Fizzwell is a made-up brand.<br>Concept design &amp; build by <a href="../../#bento">Haris Bin Nasir</a>.</small></div></footer>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const FLAVOURS = [
+  { name: "Blood Orange", c: "#ff5a36", c2: "#ffd3c4", ink: "#1a0f0b", label: "#ff5a36", accent: "#ffe08a" },
+  { name: "Lime Mint", c: "#7bd389", c2: "#d9f5dd", ink: "#0d2213", label: "#3fae5a", accent: "#e8ff8a" },
+  { name: "Grape Fizz", c: "#9c7bf0", c2: "#e3d9ff", ink: "#160d2e", label: "#6a43d6", accent: "#ffb3f0" },
+  { name: "Cherry Pop", c: "#ff4f6d", c2: "#ffd1da", ink: "#2b0710", label: "#d7263d", accent: "#fff2a8" },
+];
+
+// ---- label texture drawn on a canvas ----
+function labelTexture(f) {
+  const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const g = c.getContext("2d");
+  g.fillStyle = f.label; g.fillRect(0, 0, 2048, 1024);
+  g.fillStyle = f.accent; // wavy stripes
+  for (let k = 0; k < 2; k++) { g.beginPath(); g.moveTo(0, 700 + k * 120); for (let x = 0; x <= 2048; x += 16) g.lineTo(x, 700 + k * 120 + Math.sin(x / 90 + k) * 30); g.lineTo(2048, 1024); g.lineTo(0, 1024); g.globalAlpha = k ? .9 : .45; g.fill(); }
+  g.globalAlpha = 1;
+  for (const cx of [512, 1536]) {
+    g.save(); g.translate(cx, 470); g.fillStyle = "#fff"; g.font = "800 170px 'Bricolage Grotesque', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.shadowColor = "rgba(0,0,0,.18)"; g.shadowOffsetY = 8; g.fillText("Fizzwell", 0, 0); g.restore();
+    g.fillStyle = f.ink; g.font = "600 52px 'Inter Tight', sans-serif"; g.textAlign = "center"; g.fillText(f.name.toUpperCase(), cx, 300);
+    g.font = "500 30px 'JetBrains Mono', monospace"; g.fillText("355 ML · SPARKLING", cx, 950);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+const canvas = document.getElementById("cans");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, .1, 100); cam.position.set(0, 0, 14);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 6, 8); scene.add(key);
+scene.add(new THREE.AmbientLight(0xffffff, .5));
+
+const metal = new THREE.MeshStandardMaterial({ color: 0xd9dde3, metalness: 1, roughness: .25 });
+function makeCan(f) {
+  const grp = new THREE.Group();
+  const side = new THREE.MeshStandardMaterial({ map: labelTexture(f), metalness: .35, roughness: .35 });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 3.6, 64, 1, true), side);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(.86, 1, .35, 64), metal); top.position.y = 1.97;
+  const bot = new THREE.Mesh(new THREE.CylinderGeometry(1, .82, .3, 64), metal); bot.position.y = -1.95;
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(.84, .84, .04, 64), metal); lid.position.y = 2.15;
+  const tab = new THREE.Mesh(new THREE.TorusGeometry(.22, .05, 12, 32), metal); tab.rotation.x = Math.PI / 2; tab.position.set(0, 2.19, .25);
+  grp.add(body, top, bot, lid, tab); grp.userData.side = side; return grp;
+}
+
+// three cans: hero (centre) + two side cans
+const cans = [0, 1, 2].map(i => { const c = makeCan(FLAVOURS[i === 0 ? 0 : i]); scene.add(c); return c; });
+const home = () => {
+  const w = innerWidth < 700;
+  return [{ x: w ? 0 : 1.6, y: w ? .6 : 0, s: w ? .9 : 1 }, { x: w ? -2.2 : -2.4, y: w ? -1.2 : -.6, s: w ? .55 : .7 }, { x: w ? 2.2 : 5, y: w ? -1.4 : -.9, s: w ? .5 : .65 }];
+};
+let H = home();
+cans.forEach((c, i) => { c.scale.setScalar(H[i].s); });
+
+// intro: cans lie on their side off-screen right, roll in (spin around own axis), then stand up with a bounce
+const rollIn = () => {
+  const tl = gsap.timeline({ delay: .2 });
+  cans.forEach((c, i) => {
+    const h = H[i]; const dist = 12 + i * 3;
+    c.position.set(h.x + dist, h.y - 1.2, -i * .5); c.rotation.set(0, 0, Math.PI / 2);
+    tl.to(c.position, { x: h.x, duration: 1.4, ease: "power2.out" }, i * .18)
+      .to(c.rotation, { x: -dist / (1 * h.s), duration: 1.4, ease: "power2.out" }, i * .18) // rolling: angle = distance / radius
+      .to(c.rotation, { z: i === 0 ? -.12 : (i === 1 ? .18 : -.22), x: 0, duration: .7, ease: "back.out(2.2)" }, 1.3 + i * .18)
+      .to(c.position, { y: h.y, duration: .7, ease: "back.out(2.2)" }, 1.3 + i * .18);
+  });
+  return tl;
+};
+if (reduce) cans.forEach((c, i) => { c.position.set(H[i].x, H[i].y, -i * .5); c.rotation.set(0, 0, 0); }); else rollIn();
+
+// idle float + mouse tilt
+let mx = 0, my = 0;
+addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+// scroll story: hero can moves to the side and spins; side cans fly away; cards fade in
+const hero = cans[0];
+const spin = { y: 0 }, flip = { v: 0 };
+ScrollTrigger.create({ trigger: ".story", start: "top bottom", end: "bottom top", scrub: 1,
+  onUpdate: s => { spin.y = s.progress * Math.PI * 4; } });
+gsap.timeline({ scrollTrigger: { trigger: ".story", start: "top bottom", end: "top top", scrub: 1 } })
+  .to(cans[1].position, { x: -9, y: -4 }, 0).to(cans[2].position, { x: 10, y: -4 }, 0)
+  .to(hero.position, { x: () => innerWidth < 700 ? 0 : 2.6, y: 0 }, 0).to(hero.scale, { x: 1.15, y: 1.15, z: 1.15 }, 0);
+document.querySelectorAll(".story .card").forEach((card, i) => {
+  gsap.timeline({ scrollTrigger: { trigger: card.parentElement, start: "top 60%", end: "bottom 40%", scrub: true } })
+    .fromTo(card, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .3 }).to(card, { opacity: 0, y: -60, duration: .3 }, .7);
+  if (i === 1) gsap.to(hero.position, { x: () => innerWidth < 700 ? 0 : -2.6, scrollTrigger: { trigger: card.parentElement, start: "top 60%", end: "top 10%", scrub: 1 } });
+  if (i === 2) gsap.to(hero.position, { x: () => innerWidth < 700 ? 0 : 2.6, scrollTrigger: { trigger: card.parentElement, start: "top 60%", end: "top 10%", scrub: 1 } });
+});
+gsap.timeline({ scrollTrigger: { trigger: ".flav", start: "top bottom", end: "top top", scrub: 1 } })
+  .to(hero.position, { x: () => innerWidth < 700 ? 0 : 3, y: () => innerWidth < 700 ? -3.1 : 0 }, 0)
+  .to(hero.scale, { x: () => innerWidth < 700 ? .62 : 1.15, y: () => innerWidth < 700 ? .62 : 1.15, z: () => innerWidth < 700 ? .62 : 1.15 }, 0);
+
+// flavour picker: re-labels the hero can + re-themes the page
+const pick = document.querySelector(".pick");
+pick.innerHTML = FLAVOURS.map((f, i) => `<button aria-pressed="${i === 0}" data-i="${i}"><i style="background:${f.c}"></i>${f.name}</button>`).join("");
+const tex = FLAVOURS.map(labelTexture);
+function setFlavour(i) {
+  const f = FLAVOURS[i];
+  pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+  document.documentElement.style.setProperty("--c", f.c); document.documentElement.style.setProperty("--c2", f.c2); document.documentElement.style.setProperty("--ink", f.ink);
+  if (reduce) { hero.userData.side.map = tex[i]; return; }
+  gsap.to(flip, { v: "+=" + Math.PI * 2, duration: 1.1, ease: "back.inOut(1.4)" });
+  gsap.delayedCall(.45, () => { hero.userData.side.map = tex[i]; hero.userData.side.needsUpdate = true; });
+  gsap.fromTo(hero.position, { y: hero.position.y }, { y: hero.position.y + .6, duration: .3, yoyo: true, repeat: 1, ease: "power2.out" });
+}
+pick.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFlavour(+b.dataset.i); });
+
+// render loop
+const clock = new THREE.Clock();
+function loop() {
+  const t = clock.getElapsedTime();
+  cans.forEach((c, i) => {
+    if (i === 0) { c.rotation.y += ((spin.y + flip.v + mx * .8 + t * .15) - c.rotation.y) * .12; }
+    c.position.y += Math.sin(t * 1.4 + i) * .0015;
+  });
+  cam.position.x += (mx * .8 - cam.position.x) * .05; cam.position.y += (-my * .5 - cam.position.y) * .05; cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam); requestAnimationFrame(loop);
+}
+document.fonts.ready.then(() => { tex.forEach((t, i) => { tex[i] = labelTexture(FLAVOURS[i]); }); cans.forEach((c, i) => { c.userData.side.map = labelTexture(FLAVOURS[i === 0 ? 0 : i]); c.userData.side.needsUpdate = true; }); });
+loop();
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); H = home(); ScrollTrigger.refresh(); });
+</script>
+</body>
+</html>
