@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boxed Monthly — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept subscription box site: a real 3D box made of hinged panels that opens, lifts out this month's things, unfolds flat into its printed dieline and folds itself back up. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#f1e9dc;--ink:#2b1d12;--out:#c58b4a;--out2:#a8713a;--in:#f7efe2;--inPat:#e7d6bd;--W:300px;--D:220px;--H:170px}
+  body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;transition:background .8s}
+  header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;pointer-events:none}
+  header b{font-weight:800;font-size:22px;letter-spacing:-.02em}
+  header span{font-size:13px;opacity:.6}
+  .story{height:700vh;position:relative}
+  .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  .scene{position:absolute;left:62%;top:55%;width:0;height:0;perspective:1600px}
+  .cam,.cam *{transform-style:preserve-3d}
+  .cam{position:absolute;left:0;top:0;will-change:transform}
+  .pnl{position:absolute;left:0;top:0}
+  .pnl > .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .pnl > .o{transform:rotateX(180deg);background:var(--out);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+  .pnl > .i{background:var(--in);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);background-image:radial-gradient(var(--inPat) 1.4px,transparent 1.6px);background-size:16px 16px}
+  .floor{width:var(--W);height:var(--D);left:calc(var(--W)*-.5);top:calc(var(--D)*-.5);transform:rotateX(90deg)}
+  .floor > .o{background:var(--out2)}
+  .fr{width:var(--W);height:var(--H);top:var(--D);transform-origin:50% 0}
+  .bk{width:var(--W);height:var(--H);top:calc(var(--H)*-1);transform-origin:50% 100%}
+  .lf{width:var(--H);height:var(--D);left:calc(var(--H)*-1);transform-origin:100% 50%}
+  .rt{width:var(--H);height:var(--D);left:var(--W);transform-origin:0 50%}
+  .lid{width:var(--W);height:var(--D);top:calc(var(--D)*-1);transform-origin:50% 100%}
+  .lid > .o{display:grid;place-items:center;text-align:center;color:var(--in)}
+  .lid > .o b{font-weight:800;font-size:42px;letter-spacing:-.03em;line-height:.9}
+  .lid > .o small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:8px;opacity:.8}
+  .tuck{width:var(--W);height:calc(var(--H)*.3);top:calc(var(--H)*-.3);transform-origin:50% 100%}
+  .fr > .o,.lf > .o,.rt > .o{display:grid;place-items:center;color:var(--in);font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase}
+  .fold .f{outline:1.5px dashed transparent;outline-offset:-1px;transition:outline-color .5s}
+  .flat .f{outline-color:rgba(43,29,18,.45)}
+  .i .msg{position:absolute;inset:14px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.25;color:var(--ink);opacity:.75}
+  .item{position:absolute;left:0;top:0;width:120px;height:140px;margin:-140px 0 0 -60px;pointer-events:none}
+  .item svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(43,29,18,.25))}
+  .shadow{position:absolute;left:0;top:0;width:calc(var(--W)*1.5);height:calc(var(--D)*1.5);margin:calc(var(--D)*-.75) 0 0 calc(var(--W)*-.75);background:radial-gradient(closest-side,rgba(43,29,18,.28),transparent);transform:rotateX(90deg) translateZ(-2px)}
+
+  .copy{position:absolute;left:5vw;top:50%;transform:translateY(-50%);width:min(400px,36vw)}
+  .copy article{position:absolute;top:0;left:0;width:100%;transform:translateY(-50%);opacity:0}
+  .copy small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+  .copy h2{font-weight:800;font-size:clamp(40px,5vw,78px);line-height:.92;letter-spacing:-.04em;margin:12px 0 14px}
+  .copy p{line-height:1.6;margin:0;opacity:.8}
+  .themes{position:absolute;left:5vw;bottom:6vh;display:flex;gap:8px;flex-wrap:wrap}
+  .themes button{font:700 13px/1 "Bricolage Grotesque";padding:12px 16px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+  .themes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .join{padding:18vh 5vw;display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:end}
+  .join h2{font-weight:800;font-size:clamp(48px,7vw,120px);line-height:.88;letter-spacing:-.05em;margin:0}
+  .join p{line-height:1.7;opacity:.8;margin:0 0 22px}
+  .join a{display:inline-block;padding:16px 28px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700}
+  footer{padding:0 5vw 6vh;font-size:13px;opacity:.6;line-height:1.7}
+  @media (max-width:760px){
+    :root{--W:190px;--D:140px;--H:108px}
+    .scene{left:50%;top:46%}
+    .copy{left:6vw;right:6vw;width:auto;top:auto;bottom:16vh;transform:none}
+    .copy article{transform:none;top:auto;bottom:0}
+    .copy h2{font-size:34px;margin:8px 0}.copy p{font-size:14px}
+    .item{width:80px;height:94px;margin:-94px 0 0 -40px}
+    .themes{bottom:5vh;left:6vw;right:6vw}
+    .themes button{padding:10px 12px;font-size:12px}
+    .join{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header><b>boxed.</b><span>a box of good things, monthly</span></header>
+<section class="story" aria-label="This month's box">
+  <div class="pin">
+    <div class="scene" aria-hidden="true">
+      <div class="cam">
+        <div class="shadow"></div>
+        <div class="pnl floor fold"><div class="f o"></div><div class="f i"><div class="msg">made for you,<br>packed by hand</div></div>
+          <div class="pnl fr fold"><div class="f o">boxed.</div><div class="f i"></div></div>
+          <div class="pnl lf fold"><div class="f o">no.12</div><div class="f i"></div></div>
+          <div class="pnl rt fold"><div class="f o">monthly</div><div class="f i"></div></div>
+          <div class="pnl bk fold"><div class="f o"></div><div class="f i"></div>
+            <div class="pnl lid fold"><div class="f o"><div><b>boxed.</b><small data-theme-name></small></div></div><div class="f i"><div class="msg" data-note></div></div>
+              <div class="pnl tuck fold"><div class="f o"></div><div class="f i"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="items"></div>
+      </div>
+    </div>
+    <div class="copy" aria-live="polite"></div>
+    <div class="themes" role="group" aria-label="Theme"></div>
+  </div>
+</section>
+<section class="join" aria-label="Subscribe">
+  <h2 data-reveal="words">Three things, every month.</h2>
+  <div><p>$24 a month, posted on the 1st. Skip or cancel any time from your account. The box is recycled card, printed with soy ink.</p><a href="#" onclick="return false">Start my box</a></div>
+</section>
+<footer data-credit></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
+smooth(); credit("Boxed Monthly"); reveals(); ready();
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+const ART = {
+  mug: `<svg viewBox="0 0 120 140"><path d="M22 50 h62 v58 a18 18 0 0 1 -18 18 h-26 a18 18 0 0 1 -18 -18z" fill="#f7efe2" stroke="#2b1d12" stroke-width="3"/><path d="M84 62 h10 a14 14 0 0 1 0 28 h-10" fill="none" stroke="#2b1d12" stroke-width="3"/><path d="M42 40 q-6 -10 0 -20 M56 40 q-6 -10 0 -20" stroke="#2b1d12" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="22" y="70" width="62" height="14" fill="#c58b4a"/></svg>`,
+  book: `<svg viewBox="0 0 120 140"><rect x="22" y="22" width="74" height="100" rx="4" fill="#d86a4a" stroke="#2b1d12" stroke-width="3"/><path d="M34 22 v100" stroke="#2b1d12" stroke-width="3"/><rect x="44" y="40" width="40" height="22" rx="2" fill="#f7efe2"/><path d="M78 122 v14 l6 -5 l6 5 v-14" fill="#f2c14e" stroke="#2b1d12" stroke-width="2"/></svg>`,
+  candle: `<svg viewBox="0 0 120 140"><rect x="30" y="58" width="60" height="70" rx="8" fill="#e9dfcf" stroke="#2b1d12" stroke-width="3"/><rect x="30" y="80" width="60" height="22" fill="#7a9a6a"/><path d="M60 58 v-10" stroke="#2b1d12" stroke-width="3"/><path d="M60 46 c-10 -10 -2 -22 0 -30 c2 8 10 20 0 30z" fill="#f2a93b" stroke="#2b1d12" stroke-width="2"/></svg>`,
+  lamp: `<svg viewBox="0 0 120 140"><path d="M30 60 l16 -40 h28 l16 40z" fill="#f2c14e" stroke="#2b1d12" stroke-width="3"/><path d="M60 60 v52" stroke="#2b1d12" stroke-width="4"/><rect x="36" y="112" width="48" height="12" rx="4" fill="#2b1d12"/><circle cx="60" cy="68" r="6" fill="#fff3c4"/></svg>`,
+  tea: `<svg viewBox="0 0 120 140"><path d="M60 10 v34" stroke="#2b1d12" stroke-width="2"/><rect x="48" y="4" width="24" height="12" fill="#d86a4a" stroke="#2b1d12" stroke-width="2"/><path d="M34 44 h52 l-6 72 h-40z" fill="#c9b48a" stroke="#2b1d12" stroke-width="3"/><circle cx="60" cy="80" r="10" fill="#8a6a3a"/></svg>`,
+  seeds: `<svg viewBox="0 0 120 140"><rect x="24" y="16" width="72" height="108" rx="4" fill="#f7efe2" stroke="#2b1d12" stroke-width="3"/><circle cx="60" cy="58" r="22" fill="#e0574a"/><path d="M60 36 q6 -10 14 -8 q-6 10 -14 8" fill="#5e8a3a"/><rect x="34" y="92" width="52" height="6" fill="#2b1d12" opacity=".6"/><rect x="34" y="104" width="34" height="6" fill="#2b1d12" opacity=".4"/></svg>`,
+  pot: `<svg viewBox="0 0 120 140"><path d="M30 76 h60 l-8 52 h-44z" fill="#c8673e" stroke="#2b1d12" stroke-width="3"/><rect x="26" y="68" width="68" height="14" rx="3" fill="#d97c52" stroke="#2b1d12" stroke-width="3"/><path d="M60 68 v-30 M60 50 q-18 -4 -22 -22 q18 2 22 22 M60 42 q16 -6 20 -24 q-16 4 -20 24" stroke="#4f7a3a" stroke-width="3" fill="#7aa35a"/></svg>`,
+  trowel: `<svg viewBox="0 0 120 140"><path d="M60 14 c24 10 26 46 0 64 c-26 -18 -24 -54 0 -64z" fill="#b9c2c9" stroke="#2b1d12" stroke-width="3"/><rect x="54" y="78" width="12" height="16" fill="#8a8f94" stroke="#2b1d12" stroke-width="2"/><rect x="50" y="94" width="20" height="38" rx="9" fill="#e0a64a" stroke="#2b1d12" stroke-width="3"/></svg>`,
+};
+const THEMES = [
+  { name: "Slow Mornings", out: "#c58b4a", out2: "#a8713a", in: "#f7efe2", pat: "#e7d6bd", bg: "#f1e9dc", items: ["mug", "book", "candle"], note: "pour something warm,<br>start slow" },
+  { name: "Night Owl", out: "#26304f", out2: "#1b2340", in: "#f2c14e", pat: "#e0ab2e", bg: "#e7e5ee", items: ["lamp", "book", "tea"], note: "for the hours<br>after midnight" },
+  { name: "Green Thumb", out: "#6f8a5a", out2: "#5a7348", in: "#f3efe0", pat: "#dfe5c9", bg: "#eef0e2", items: ["seeds", "pot", "trowel"], note: "plant it,<br>then wait" },
+];
+const themes = document.querySelector(".themes"), itemsBox = document.querySelector(".items");
+themes.innerHTML = THEMES.map((t, i) => `<button aria-pressed="${i === 0}">${t.name}</button>`).join("");
+let items = [];
+function theme(i) {
+  const t = THEMES[i], r = document.documentElement.style;
+  r.setProperty("--out", t.out); r.setProperty("--out2", t.out2); r.setProperty("--in", t.in); r.setProperty("--inPat", t.pat); r.setProperty("--bg", t.bg);
+  document.querySelector("[data-theme-name]").textContent = t.name; document.querySelector("[data-note]").innerHTML = t.note;
+  itemsBox.innerHTML = t.items.map(k => `<div class="item">${ART[k]}</div>`).join("");
+  items = [...itemsBox.children].map((el, j) => ({ el, j }));
+  themes.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+  wob = 1;
+}
+let wob = 0;
+themes.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => theme(i)));
+theme(0);
+
+const STEPS = [
+  [0, "No.12 · this month", "A box of good things.", "Three hand-picked things, posted on the first of every month. Scroll to open it."],
+  [.16, "Inside", "Lift the lid.", "Every box is packed by one person, who signs the note under the lid."],
+  [.5, "The box itself", "Flat-packed, folds in one go.", "No tape, no glue, no plastic. It folds from a single sheet of recycled card."],
+  [.82, "Keep it", "Then it's a box for life.", "Most people keep theirs. Pick next month's theme below and watch it reprint."],
+];
+const copy = document.querySelector(".copy");
+copy.innerHTML = STEPS.map(([, a, b, c]) => `<article><small>${a}</small><h2>${b}</h2><p>${c}</p></article>`).join("");
+const arts = [...copy.children];
+
+const cam = document.querySelector(".cam"), fr = document.querySelector(".fr"), bk = document.querySelector(".bk"), lf = document.querySelector(".lf"), rt = document.querySelector(".rt"), lid = document.querySelector(".lid"), tuck = document.querySelector(".tuck"), floor = document.querySelector(".floor");
+const shadow = document.querySelector(".shadow");
+const folds = [...document.querySelectorAll(".fold")];
+let pT = 0, pV = 0, spin = 0;
+ScrollTrigger.create({ trigger: ".story", start: "top top", end: "bottom bottom", onUpdate: s => pT = s.progress });
+const px = v => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v));
+let W = px("--W"), D = px("--D"), H = px("--H");
+addEventListener("resize", () => { W = px("--W"); D = px("--D"); H = px("--H"); });
+
+loop((dt, t) => {
+  pV = ease(pV, pT, dt, 4.5);
+  const p = pV;
+  const open = ss(.1, .2, p) * (1 - ss(.9, .98, p));            // lid
+  const rise = ss(.18, .3, p) * (1 - ss(.42, .5, p));            // items out, then back in
+  const flat = ss(.54, .66, p) * (1 - ss(.78, .88, p));          // unfold to the dieline and back
+  const fold = 1 - flat;
+  // hinges
+  fr.style.transform = `rotateX(${fold * 90}deg)`;
+  bk.style.transform = `rotateX(${-fold * 90}deg)`;
+  lf.style.transform = `rotateY(${fold * 90}deg)`;
+  rt.style.transform = `rotateY(${-fold * 90}deg)`;
+  const lidA = Math.max(open, flat);                              // lid lies flat when the box is unfolded
+  lid.style.transform = `rotateX(${-(1 - lidA) * 90}deg)`;
+  tuck.style.transform = `rotateX(${-(1 - lidA) * 90}deg)`;
+  folds.forEach(f => f.classList.toggle("flat", flat > .9));
+  // camera: three-quarter view that slowly turns, top-down while flat
+  wob = ease(wob, 0, dt, 2.5);
+  spin += dt * (reduce ? 0 : 8) * (1 - flat);
+  const ry = lerp(-30 + spin + p * 140, Math.round((-30 + spin + p * 140) / 360) * 360, flat) + Math.sin(t * 9) * wob * 6;
+  const rx = lerp(-26, 84, flat);
+  shadow.style.opacity = 1 - ss(.1, .4, flat);
+  const sc = lerp(mobile() ? .85 : 1, mobile() ? .5 : .6, flat) * (1 + wob * .04);
+  cam.style.transform = `translateY(${-flat * (mobile() ? 70 : 0)}px) scale(${sc}) rotateX(${rx}deg) rotateY(${ry}deg) translateY(${lerp(H * .35, 0, flat)}px)`;
+  // items rise out of the box, always turned to face us
+  items.forEach(o => {
+    const r = ss(o.j * .15, .55 + o.j * .15, rise), x = (o.j - 1) * W * .34, z = (o.j % 2 ? -1 : 1) * D * .12;
+    o.el.style.transform = `translate3d(${x}px,${-r * (H * 1.25 + (o.j === 1 ? H * .3 : 0))}px,${z}px) rotateY(${-ry}deg) rotateX(${-rx}deg) scale(${.6 + r * .4})`;
+    o.el.style.opacity = ss(0, .25, r);
+  });
+  // copy
+  const k = STEPS.reduce((a, s, i) => (p >= s[0] - .02 ? i : a), 0);
+  arts.forEach((a, i) => { const o = i === k ? 1 : 0; const cur = +a.style.opacity || 0; const v = ease(cur, o, dt, 7); a.style.opacity = v;
+    a.style.transform = `${mobile() ? "" : "translateY(-50%)"} translateY(${(1 - v) * 18}px)`; });
+});
+</script>
+</body>
+</html>
