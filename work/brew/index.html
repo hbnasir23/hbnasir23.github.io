@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brew &amp; Bloom — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept coffee site for a made-up roaster: a 3D carousel of ceramic cups that turns with scroll or drag, with latte art and steam. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+  :root{--bg:#efe4d6;--ink:#2a1a10;--acc:#8a5a3b}
+  body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;transition:background-color 1s cubic-bezier(.6,0,.2,1)}
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw}
+  header b{font:700 22px/1 "Fraunces",serif;letter-spacing:-.02em}
+  header b i{font-weight:400;color:var(--acc)}
+  header a{font-size:14px;font-weight:600;text-decoration:none}
+  .ring{height:640vh;position:relative}
+  .ring .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  canvas#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+  canvas#gl:active{cursor:grabbing}
+  .intro{position:absolute;left:4vw;top:15vh;max-width:640px;pointer-events:none}
+  .intro h1{font:400 clamp(52px,7.6vw,128px)/.88 "Fraunces",serif;letter-spacing:-.035em;margin:0}
+  .intro h1 em{color:var(--acc)}
+  .panel{position:absolute;left:4vw;bottom:8vh;width:min(380px,86vw);pointer-events:none}
+  .panel .n{font:600 12px/1 "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+  .panel h2{font:700 clamp(38px,4vw,64px)/.95 "Fraunces",serif;margin:12px 0;letter-spacing:-.03em}
+  .panel p{margin:0 0 16px;line-height:1.55;font-size:16px;opacity:.8}
+  .panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px}
+  .panel dt{opacity:.55}.panel dd{margin:0;font-weight:600}
+  .dots{position:absolute;right:4vw;bottom:8vh;display:flex;gap:8px;pointer-events:auto}
+  .dots button{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;padding:0;cursor:pointer;transition:background .4s,transform .4s}
+  .dots button[aria-current="true"]{background:var(--ink);transform:scale(1.3)}
+  .hint{position:absolute;right:4vw;top:15vh;font-size:13px;opacity:.6;text-align:right}
+  .how{padding:16vh 4vw;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw;position:relative;z-index:2;background:var(--ink);color:var(--bg)}
+  .how h2{grid-column:1/-1;font:400 clamp(44px,6vw,100px)/.9 "Fraunces",serif;letter-spacing:-.03em;margin:0 0 6vh}
+  .how h2 em{color:#d9a679}
+  .how b{font:700 64px/1 "Fraunces",serif;color:#d9a679;display:block;margin-bottom:10px}
+  .how p{opacity:.75;line-height:1.6}
+  footer{padding:12vh 4vw 8vh;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;background:var(--ink);color:var(--bg);border-top:1px solid rgba(239,228,214,.15)}
+  footer p{font:400 italic clamp(40px,6vw,96px)/1 "Fraunces",serif;margin:0}
+  footer span{font-size:13px;opacity:.7;line-height:1.7}
+  @media (max-width:760px){.how{grid-template-columns:1fr}.intro{top:12vh}.panel{bottom:6vh}.panel p{display:none}.dots{bottom:calc(6vh + 150px);left:4vw;right:auto}.hint{display:none}}
+</style>
+</head>
+<body>
+<header><b>Brew <i>&amp;</i> Bloom</b><a href="#how">How we roast</a></header>
+<section class="ring" aria-label="Blends">
+  <div class="pin">
+    <canvas id="gl" aria-label="Carousel of coffee cups, drag or scroll to turn"></canvas>
+    <div class="intro"><h1 data-reveal="words">Six cups, <em>one</em> obsession.</h1></div>
+    <div class="hint">Scroll or drag<br>to turn the table</div>
+    <div class="panel" aria-live="polite"><span class="n"></span><h2></h2><p></p><dl></dl></div>
+    <div class="dots" role="group" aria-label="Pick a blend"></div>
+  </div>
+</section>
+<section class="how" id="how">
+  <h2 data-reveal="words">Roasted on <em>Tuesdays,</em> drunk by Friday.</h2>
+  <div data-reveal><b>01</b><h3>Small lots</h3><p>We buy 60-kilo bags from farms we've visited, never blends from a broker.</p></div>
+  <div data-reveal><b>02</b><h3>Light hand</h3><p>Each bean gets its own roast curve, stopped early so the fruit stays in.</p></div>
+  <div data-reveal><b>03</b><h3>Fresh door</h3><p>Shipped within 48 hours of roasting, in bags that let the CO₂ out and nothing in.</p></div>
+</section>
+<footer><p>Stay a while.</p><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile } from "../kit/kit.js";
+const lenis = smooth(); credit("Brew & Bloom"); reveals(); ready();
+
+const BLENDS = [
+  { name: "Morning Bloom", n: "Ethiopia · Yirgacheffe", d: "Jasmine, peach and a clean lemon finish. The one we drink first.", roast: "Light", notes: "Jasmine · peach", price: "$18", cup: "#f3efe8", bg: "#efe4d6", art: "heart" },
+  { name: "Night Owl", n: "Sumatra · Mandheling", d: "Thick and earthy, dark chocolate and cedar. Built for milk.", roast: "Dark", notes: "Cocoa · cedar", price: "$17", cup: "#2b2b2e", bg: "#d9cbbb", art: "rosetta" },
+  { name: "Honey Hour", n: "Costa Rica · Tarrazú", d: "Honey-processed, so it tastes like caramel and red apple.", roast: "Medium", notes: "Caramel · apple", price: "$19", cup: "#e8b44a", bg: "#f2dfb8", art: "tulip" },
+  { name: "Red Earth", n: "Kenya · Nyeri", d: "Bright, juicy and a little wild. Blackcurrant and tomato leaf.", roast: "Light", notes: "Blackcurrant · grapefruit", price: "$21", cup: "#b5483b", bg: "#efd3c8", art: "heart" },
+  { name: "Slow Sunday", n: "Colombia · Huila", d: "Round and sweet, like a milk chocolate bar. Hard to get wrong.", roast: "Medium", notes: "Milk chocolate · plum", price: "$16", cup: "#6b8f4e", bg: "#dfe3cf", art: "rosetta" },
+  { name: "Blue Hour", n: "Guatemala · Antigua", d: "Smoky cocoa and orange peel, with a long sweet finish.", roast: "Medium-dark", notes: "Orange peel · smoke", price: "$18", cup: "#3f5a8a", bg: "#d6dbe6", art: "tulip" },
+];
+const N = BLENDS.length;
+
+// ---------- scene ----------
+const cv = document.getElementById("gl");
+const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+const sun = new THREE.DirectionalLight(0xfff1de, 2.4); sun.position.set(4, 9, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a6a50, .6));
+
+// wooden turntable
+const table = new THREE.Group(); scene.add(table);
+const woodC = document.createElement("canvas"); woodC.width = woodC.height = 512; const wg = woodC.getContext("2d");
+wg.fillStyle = "#b98a5e"; wg.fillRect(0, 0, 512, 512);
+for (let i = 0; i < 90; i++) { wg.strokeStyle = `rgba(${90 + Math.random() * 40},${55 + Math.random() * 25},30,${.08 + Math.random() * .12})`; wg.lineWidth = 1 + Math.random() * 3; wg.beginPath(); wg.arc(256, 256, Math.random() * 256, 0, 7); wg.stroke(); }
+const woodT = new THREE.CanvasTexture(woodC); woodT.colorSpace = THREE.SRGBColorSpace;
+const disc = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.4, .4, 96), new THREE.MeshStandardMaterial({ map: woodT, roughness: .6 }));
+disc.position.y = -.2; disc.receiveShadow = true; table.add(disc);
+
+// latte art drawn on a canvas
+function artTex(kind) {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  const grad = g.createRadialGradient(128, 128, 10, 128, 128, 128); grad.addColorStop(0, "#c58a55"); grad.addColorStop(.75, "#8a5230"); grad.addColorStop(1, "#5a3018");
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256); g.fillStyle = "#f6eadb";
+  if (kind === "heart") { g.beginPath(); g.moveTo(128, 196); g.bezierCurveTo(30, 130, 70, 50, 128, 96); g.bezierCurveTo(186, 50, 226, 130, 128, 196); g.fill(); }
+  if (kind === "tulip") [[128, 176, 46], [128, 128, 38], [128, 88, 28]].forEach(([x, y, s]) => { g.beginPath(); g.ellipse(x, y, s, s * .62, 0, 0, 7); g.fill(); g.fillStyle = "#8a5230"; g.beginPath(); g.ellipse(x, y + s * .3, s * .8, s * .4, 0, 0, 7); g.fill(); g.fillStyle = "#f6eadb"; });
+  if (kind === "rosetta") { for (let i = 0; i < 8; i++) { const y = 200 - i * 17, w = 70 - i * 7; g.beginPath(); g.ellipse(128, y, w, 9, 0, Math.PI, 0); g.lineWidth = 7; g.strokeStyle = "#f6eadb"; g.stroke(); } g.fillRect(126, 60, 4, 150); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// one ceramic cup + saucer from lathe profiles
+const cupProfile = [[0, 0], [.62, 0], [.7, .06], [.82, .5], [.95, 1.12], [1, 1.2], [.94, 1.2], [.88, 1.12], [.76, .5], [.6, .1], [0, .1]].map(([x, y]) => new THREE.Vector2(x, y));
+const saucerProfile = [[0, 0], [1.1, 0], [1.55, .14], [1.7, .22], [1.6, .24], [1.1, .1], [0, .1]].map(([x, y]) => new THREE.Vector2(x, y));
+const cups = BLENDS.map((b, i) => {
+  const grp = new THREE.Group();
+  const glaze = new THREE.MeshPhysicalMaterial({ color: b.cup, roughness: .25, clearcoat: 1, clearcoatRoughness: .15 });
+  const white = new THREE.MeshPhysicalMaterial({ color: "#f6f1ea", roughness: .3, clearcoat: .6 });
+  const cup = new THREE.Mesh(new THREE.LatheGeometry(cupProfile, 64), glaze); cup.position.y = .24; cup.castShadow = true;
+  const saucer = new THREE.Mesh(new THREE.LatheGeometry(saucerProfile, 64), white); saucer.castShadow = saucer.receiveShadow = true;
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.3, .07, 16, 32, Math.PI * 1.25), glaze); handle.position.set(.98, .9, 0); handle.rotation.z = -Math.PI * .62; handle.castShadow = true;
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(.9, 48), new THREE.MeshStandardMaterial({ map: artTex(b.art), roughness: .35 }));
+  coffee.rotation.x = -Math.PI / 2; coffee.position.y = 1.32;
+  grp.add(cup, saucer, handle, coffee);
+  const a = i / N * Math.PI * 2; grp.position.set(Math.sin(a) * 4.6, 0, Math.cos(a) * 4.6); grp.rotation.y = a + 1.2;
+  table.add(grp); return grp;
+});
+
+// steam: soft sprites that rise and fade above the front cup
+const sc = document.createElement("canvas"); sc.width = sc.height = 128; const sg = sc.getContext("2d");
+const rg = sg.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, "rgba(255,255,255,.55)"); rg.addColorStop(1, "rgba(255,255,255,0)"); sg.fillStyle = rg; sg.fillRect(0, 0, 128, 128);
+const steamMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sc), depthWrite: false, transparent: true });
+const puffs = Array.from({ length: 14 }, (_, i) => { const s = new THREE.Sprite(steamMat.clone()); s.userData.o = i / 14; scene.add(s); return s; });
+
+// ---------- motion ----------
+const S = eased({ rot: 0, lift: 0, cx: 0 }, 5);
+let index = 0, drag = 0;
+const panel = document.querySelector(".panel"), dots = document.querySelector(".dots");
+dots.innerHTML = BLENDS.map((b, i) => `<button aria-label="${b.name}" data-i="${i}"></button>`).join("");
+function show(i) {
+  index = i; const b = BLENDS[i];
+  document.body.style.backgroundColor = b.bg;
+  dots.querySelectorAll("button").forEach((d, k) => d.setAttribute("aria-current", k === i));
+  const fill = () => { panel.querySelector(".n").textContent = `${String(i + 1).padStart(2, "0")} / 0${N} · ${b.n}`; panel.querySelector("h2").textContent = b.name; panel.querySelector("p").textContent = b.d;
+    panel.querySelector("dl").innerHTML = `<dt>Roast</dt><dd>${b.roast}</dd><dt>Tastes like</dt><dd>${b.notes}</dd><dt>250 g</dt><dd>${b.price}</dd>`; };
+  if (reduce) return fill();
+  gsap.timeline({ overwrite: true }).to(panel.children, { y: -14, autoAlpha: 0, duration: .25, stagger: .03, ease: "power2.in" }).add(fill)
+    .fromTo(panel.children, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .06, ease: "expo.out" });
+}
+let prog = 0;
+ScrollTrigger.create({ trigger: ".ring", start: "top top", end: "bottom bottom", onUpdate: st => { prog = st.progress; const i = Math.min(N - 1, Math.round(prog * (N - 1))); if (i !== index) show(i); } });
+dots.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const st = ScrollTrigger.getAll().find(s => s.trigger === document.querySelector(".ring"));
+  const y = st.start + (st.end - st.start) * (+b.dataset.i / (N - 1)); lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo(0, y); });
+// drag turns the table; on release it snaps to the nearest cup by scrolling there
+let dragging = false, sx = 0;
+cv.addEventListener("pointerdown", e => { dragging = true; sx = e.clientX; });
+addEventListener("pointermove", e => { if (!dragging) return; drag = (e.clientX - sx) / innerWidth * 3.2; });
+addEventListener("pointerup", () => { if (!dragging) return; dragging = false;
+  const steps = Math.round(-drag / (Math.PI * 2 / N)); drag = 0;
+  if (steps) { const i = Math.max(0, Math.min(N - 1, index + steps)); dots.querySelectorAll("button")[i].click(); } });
+show(0);
+gsap.set(".intro", { autoAlpha: 1 });
+ScrollTrigger.create({ trigger: ".ring", start: "top top", end: "8% top", scrub: true, animation: gsap.to(".intro", { autoAlpha: 0, y: -40, ease: "none" }) });
+
+function resize() { const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+const front = new THREE.Vector3();
+loop((dt, t) => {
+  // continuous rotation follows scroll progress, so it moves between cups smoothly instead of jumping
+  S.t.rot = -prog * (N - 1) * (Math.PI * 2 / N) + drag;
+  S.t.cx = mobile() ? 0 : 2.4;
+  S.step(dt);
+  table.rotation.y = S.v.rot;
+  cups.forEach((c, i) => { const a = i / N * Math.PI * 2 + S.v.rot; const f = Math.max(0, Math.cos(a)); c.position.y = Math.pow(f, 8) * .5 + Math.sin(t * 1.4 + i) * .02; });
+  const m = mobile();
+  cam.position.set(0, m ? 7 : 4.6, m ? 21 : 15); cam.lookAt(0, m ? -1.2 : .9, 0);
+  table.position.x = S.v.cx;
+  // steam above whichever cup is in front
+  cups[index].getWorldPosition(front);
+  puffs.forEach(p => { const k = (t * .25 + p.userData.o) % 1; p.position.set(front.x + Math.sin(k * 9 + p.userData.o * 20) * .25, front.y + 1.6 + k * 2.4, front.z);
+    p.scale.setScalar(.5 + k * 1.3); p.material.opacity = Math.sin(k * Math.PI) * .5; });
+  r.render(scene, cam);
+});
+</script>
+</body>
+</html>
