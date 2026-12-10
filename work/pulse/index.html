@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse Fitness — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept gym site: a 3D drum of class names that turns as you scroll and snaps to each class, then a tunnel of words you fly through. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#0b0b0b;--ink:#f4f1ec;--red:#ff3b3b;--fs:clamp(72px,11vw,170px)}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",sans-serif}
+  header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;pointer-events:none}
+  header b{font:400 26px/1 Anton;letter-spacing:.02em}
+  header b i{font-style:normal;color:var(--red)}
+  header span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+  .drumsec{height:620vh;position:relative}
+  .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  .scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 50%}
+  .drum{position:absolute;left:0;right:0;top:50%;height:0;transform-style:preserve-3d;will-change:transform}
+  .face{position:absolute;left:0;right:0;top:0;height:var(--fs);margin-top:calc(var(--fs)*-.5);text-align:center;font:400 var(--fs)/1 Anton;letter-spacing:.01em;text-transform:uppercase;backface-visibility:hidden;white-space:nowrap}
+  .face span{color:transparent;-webkit-text-stroke:1.5px rgba(244,241,236,.45)}
+  .face.on span{color:var(--red);-webkit-text-stroke:0}
+  .meta{position:absolute;left:4vw;bottom:7vh;display:grid;grid-template-columns:repeat(3,auto);gap:3vw;font-size:13px}
+  .meta div{min-width:110px}
+  .meta small{display:block;opacity:.55;letter-spacing:.14em;text-transform:uppercase;font-size:10px;margin-bottom:6px}
+  .meta b{font:400 28px/1 Anton;letter-spacing:.02em}
+  .count{position:absolute;right:4vw;bottom:7vh;font:400 64px/1 Anton;opacity:.9}
+  .count small{font-size:20px;opacity:.5}
+  .intro{position:absolute;left:4vw;top:16vh;max-width:330px;line-height:1.6;font-size:15px;opacity:.75}
+  .bar{position:absolute;left:4vw;right:4vw;bottom:4vh;height:2px;background:rgba(244,241,236,.12)}
+  .bar i{display:block;height:100%;width:0;background:var(--red)}
+
+  .tunnel{height:420vh;position:relative}
+  .tunnel .pin{perspective:700px;display:grid;place-items:center}
+  .beat{position:absolute;left:50%;top:50%;width:40vmin;height:40vmin;margin:-20vmin;border-radius:50%;border:2px solid var(--red);opacity:0}
+  .tw{position:absolute;left:50%;top:50%;font:400 clamp(60px,10vw,150px)/1 Anton;text-transform:uppercase;white-space:nowrap;will-change:transform,opacity}
+  .tw.r{color:var(--red)}
+
+  .plans{padding:18vh 4vw;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .plans h2{grid-column:1/-1;font:400 clamp(56px,8vw,140px)/.9 Anton;text-transform:uppercase;margin:0 0 4vh}
+  .plans h2 i{font-style:normal;color:var(--red)}
+  .plan{border:1px solid rgba(244,241,236,.18);padding:28px;border-radius:4px;transition:border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .plan:hover{border-color:var(--red);transform:translateY(-6px)}
+  .plan h3{margin:0;font:400 30px/1 Anton;text-transform:uppercase;letter-spacing:.02em}
+  .plan b{display:block;font:400 64px/1 Anton;margin:22px 0 4px}
+  .plan b small{font:400 15px/1 "Inter Tight";opacity:.6}
+  .plan ul{padding:0;list-style:none;line-height:2;opacity:.75;margin:18px 0 0}
+  .plan.hot{background:var(--red);border-color:var(--red);color:#0b0b0b}
+  footer{padding:0 4vw 6vh;font-size:13px;opacity:.55;line-height:1.7}
+  @media (max-width:760px){
+    :root{--fs:clamp(48px,15vw,90px)}
+    .meta{grid-template-columns:1fr 1fr;gap:14px 24px;bottom:12vh}.meta b{font-size:22px}
+    .count{font-size:40px;top:14vh;bottom:auto}
+    .intro{top:auto;bottom:calc(12vh + 130px);display:none}
+    .plans{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header><b>PULSE<i>.</i></b><span>open 5am – midnight</span></header>
+<section class="drumsec" aria-label="Classes">
+  <div class="pin">
+    <p class="intro">Eight classes, one membership, no contracts. Scroll to turn the wheel.</p>
+    <div class="scene"><div class="drum"></div></div>
+    <div class="meta" aria-live="polite"><div><small>Length</small><b data-m="0"></b></div><div><small>Intensity</small><b data-m="1"></b></div><div><small>Coach</small><b data-m="2"></b></div></div>
+    <div class="count"></div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+<section class="tunnel" aria-label="Our promise">
+  <div class="pin"><div class="beat"></div></div>
+</section>
+<section class="plans" aria-label="Memberships">
+  <h2 data-reveal="words">Join the <i>beat.</i></h2>
+  <div class="plan"><h3>Off-peak</h3><b>$29<small>/mo</small></b><ul><li>10am – 4pm, any day</li><li>All classes</li><li>No joining fee</li></ul></div>
+  <div class="plan hot"><h3>All hours</h3><b>$45<small>/mo</small></b><ul><li>5am – midnight</li><li>All classes, booked first</li><li>One guest a month</li></ul></div>
+  <div class="plan"><h3>Ten pass</h3><b>$90<small> once</small></b><ul><li>Ten visits, no expiry</li><li>Any class</li><li>Share with a friend</li></ul></div>
+</section>
+<footer data-credit></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
+smooth(); credit("Pulse"); reveals(); ready();
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+// ---------- drum of classes ----------
+const CL = [["Sprint", "30 min", "High", "Ama"], ["Lift", "50 min", "Medium", "Bilal"], ["Box", "45 min", "High", "Rania"], ["Row", "40 min", "Medium", "Theo"], ["Climb", "60 min", "Medium", "Sana"], ["Ride", "45 min", "High", "Omar"], ["Stretch", "30 min", "Low", "Mei"], ["Rest", "∞", "None", "You"]];
+const N = CL.length, STEP = 360 / N;
+const drum = document.querySelector(".drum");
+drum.innerHTML = CL.map(c => `<div class="face"><span>${c[0]}</span></div>`).join("");
+const faces = [...drum.children];
+const meta = [...document.querySelectorAll("[data-m]")], count = document.querySelector(".count"), bar = document.querySelector(".bar i");
+let R = 0;
+function layout() { const fs = faces[0].offsetHeight; R = fs * N * 1.3 / (2 * Math.PI); faces.forEach((f, i) => f.style.transform = `rotateX(${-i * STEP}deg) translateZ(${R}px)`); }
+layout(); addEventListener("resize", layout); document.fonts.ready.then(layout);
+let pT = 0, rot = 0, cur = -1;
+ScrollTrigger.create({ trigger: ".drumsec", start: "top top", end: "bottom bottom", onUpdate: s => pT = s.progress });
+
+// ---------- tunnel of words ----------
+const WORDS = ["One", "more", "rep.", "Then", "one", "more.", "Show up", "tired.", "Leave", "lighter."];
+const tpin = document.querySelector(".tunnel .pin"), beat = document.querySelector(".beat");
+const GAP = 700;
+const tw = WORDS.map((w, i) => { const el = document.createElement("div"); el.className = "tw" + (i % 3 === 2 ? " r" : ""); el.textContent = w; tpin.appendChild(el);
+  const a = i * 2.1; return { el, z: -i * GAP, x: Math.cos(a) * (mobile() ? 50 : 260), y: Math.sin(a) * (mobile() ? 120 : 140), r: Math.sin(a) * 8 }; });
+let tT = 0, tV = 0;
+ScrollTrigger.create({ trigger: ".tunnel", start: "top top", end: "bottom bottom", onUpdate: s => tT = s.progress });
+
+loop((dt, t) => {
+  // drum: ease toward the scroll angle, with a soft magnet to the nearest class
+  const raw = ss(.04, .96, pT) * (N - 1) * STEP, near = Math.round(raw / STEP) * STEP;
+  const tgt = raw + (near - raw) * .65;
+  rot = ease(rot, tgt, dt, 5);
+  drum.style.transform = `translateZ(${-R}px) rotateX(${rot}deg)`;
+  const k = clamp(Math.round(rot / STEP), 0, N - 1);
+  faces.forEach((f, i) => { const d = Math.abs(i * STEP - rot); f.style.opacity = clamp(1 - (d - STEP * .4) / (STEP * 1.6), .03, 1); });
+  if (k !== cur) {
+    if (cur >= 0) faces[cur].classList.remove("on"); faces[k].classList.add("on"); cur = k;
+    meta.forEach((m, i) => { m.textContent = CL[k][i + 1]; gsap.fromTo(m, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .5, ease: "expo.out", delay: i * .05, overwrite: true }); });
+    count.innerHTML = `0${k + 1}<small> / 0${N}</small>`;
+  }
+  bar.style.width = pT * 100 + "%";
+
+  // tunnel: camera flies forward through the words
+  tV = ease(tV, tT, dt, 4);
+  const camZ = tV * (WORDS.length - .3) * GAP;
+  tw.forEach(o => { const z = o.z + camZ;               // >0 means it's behind us
+    const op = ss(-GAP * 4, -GAP * 2.2, z) * (1 - ss(-60, 300, z));
+    o.el.style.opacity = op; o.el.style.visibility = op < .01 ? "hidden" : "visible";
+    if (op > .01) o.el.style.transform = `translate(-50%,-50%) translate3d(${o.x}px,${o.y}px,${z}px) rotate(${o.r}deg)`; });
+  // the beat: 120bpm ring
+  const ph = (t * 2) % 1; beat.style.transform = `scale(${.6 + ph * 1.6})`; beat.style.opacity = (1 - ph) * .5 * ss(.0, .05, tT) * (1 - ss(.95, 1, tT));
+});
+</script>
+</body>
+</html>
