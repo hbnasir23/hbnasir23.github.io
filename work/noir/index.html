@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velour Noir — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept perfume site for a made-up brand: WebGL liquid satin that changes with each scent note and a bottle whose liquid sloshes as you scroll. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--gold:#c9a06b;--ink:#f4ece0;--mute:#a99a86}
+  body{background:#0a0806;color:var(--ink);font-family:"Manrope",sans-serif}
+  canvas#silk{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+  .grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw}
+  header b{font:500 22px/1 "Cormorant Garamond",serif;letter-spacing:.32em}
+  header a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  main{position:relative;z-index:2}
+  .bottle{position:fixed;left:50%;top:52%;width:min(300px,52vw);z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+  .bottle svg{width:100%;height:auto;overflow:visible}
+  .hero{height:100vh;display:grid;place-items:center;text-align:center;position:relative}
+  .hero h1{font:300 clamp(64px,13vw,220px)/.82 "Cormorant Garamond",serif;margin:0;letter-spacing:-.02em;position:absolute;inset:0;z-index:1}
+  .hero h1 span{position:absolute;left:5vw;top:13vh}
+  .hero h1 em{position:absolute;right:5vw;bottom:14vh}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero .sub{position:absolute;bottom:8vh;left:0;right:0;display:flex;justify-content:space-between;padding:0 5vw;font-size:13px;color:var(--mute)}
+  .note{height:150vh;position:relative}
+  .note .in{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 7vw}
+  .note .txt{max-width:380px}
+  .note.r .txt{margin-left:auto;text-align:right}
+  .note h2{font:300 clamp(54px,7vw,120px)/.9 "Cormorant Garamond",serif;margin:16px 0 18px}
+  .note h2 em{font-style:italic;color:var(--gold)}
+  .note .txt{text-shadow:0 2px 18px rgba(0,0,0,.8)}
+  .note p{color:var(--mute);line-height:1.7;font-size:16px;margin:0 0 20px}
+  .note ul{list-style:none;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
+  .note.r ul{justify-content:flex-end}
+  .note li{border:1px solid rgba(201,160,107,.4);padding:8px 14px;border-radius:999px;font-size:13px}
+  .buy{min-height:100vh;display:grid;align-items:center;padding:0 7vw}
+  .buy>div{max-width:560px}
+  .buy h2{font:300 clamp(48px,7vw,120px)/.9 "Cormorant Garamond",serif;margin:16px 0 34px}
+  .sizes{display:flex;gap:12px;flex-wrap:wrap}
+  .sizes button{background:rgba(10,8,6,.55);backdrop-filter:blur(8px);color:var(--ink);border:1px solid rgba(201,160,107,.45);padding:18px 26px;border-radius:2px;font:500 14px/1.4 "Manrope";cursor:pointer;min-width:140px;transition:background .4s,color .4s}
+  .sizes button b{display:block;font:500 26px/1 "Cormorant Garamond",serif}
+  .sizes button[aria-pressed="true"]{background:var(--gold);color:#0a0806}
+  footer{position:relative;z-index:2;padding:12vh 5vw 8vh;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;background:linear-gradient(transparent,#0a0806 40%)}
+  footer p{font:300 italic clamp(36px,5vw,80px)/1 "Cormorant Garamond",serif;margin:0}
+  footer span{font-size:12px;color:var(--mute);line-height:1.7}
+  @media (max-width:760px){.bottle{top:40%;width:42vw}.note .in{align-items:flex-end;padding-bottom:10vh}.note.r .txt{text-align:left;margin-left:0}.note.r ul{justify-content:flex-start}.hero .sub{flex-direction:column;gap:6px;text-align:center}.hero h1 span{top:16vh}.hero h1 em{bottom:30vh}.buy{align-items:end;padding-bottom:12vh}}
+</style>
+</head>
+<body>
+<canvas id="silk" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header><b>VELOUR</b><a href="#buy">Discover</a></header>
+
+<div class="bottle" aria-hidden="true">
+<svg viewBox="0 0 300 470">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="juice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b071"/><stop offset="1" stop-color="#6b3a12"/></linearGradient>
+    <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#1a1410"/><stop offset=".35" stop-color="#4a3a2a"/><stop offset=".55" stop-color="#140f0b"/><stop offset="1" stop-color="#2a2018"/></linearGradient>
+    <clipPath id="body"><path d="M40 150 Q40 128 62 126 L238 126 Q260 128 260 150 L268 420 Q268 452 236 452 L64 452 Q32 452 32 420 Z"/></clipPath>
+  </defs>
+  <!-- cap -->
+  <rect x="102" y="20" width="96" height="78" rx="6" fill="url(#cap)"/>
+  <rect x="102" y="20" width="96" height="6" rx="3" fill="#c9a06b" opacity=".8"/>
+  <rect x="118" y="96" width="64" height="32" fill="#1a1410"/>
+  <!-- liquid -->
+  <g clip-path="url(#body)">
+    <rect x="0" y="0" width="300" height="470" fill="#000" opacity=".25"/>
+    <path id="liq" d="" fill="url(#juice)" opacity=".92"/>
+    <path id="liq2" d="" fill="#f3d39b" opacity=".35"/>
+  </g>
+  <!-- glass -->
+  <path d="M40 150 Q40 128 62 126 L238 126 Q260 128 260 150 L268 420 Q268 452 236 452 L64 452 Q32 452 32 420 Z" fill="url(#glass)" stroke="rgba(255,240,220,.45)" stroke-width="2"/>
+  <path d="M58 160 L52 410" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M246 170 L250 300" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+  <!-- label -->
+  <rect x="90" y="262" width="120" height="96" fill="#0a0806" opacity=".82"/>
+  <text x="150" y="300" text-anchor="middle" font-family="Cormorant Garamond" font-size="22" letter-spacing="6" fill="#f4ece0">VELOUR</text>
+  <text x="150" y="322" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="16" fill="#c9a06b">Noir</text>
+  <text x="150" y="344" text-anchor="middle" font-family="Manrope" font-size="7" letter-spacing="3" fill="#a99a86">EAU DE PARFUM · 50 ML</text>
+</svg>
+</div>
+
+<main>
+  <section class="hero"><h1><span>Velour</span> <em>Noir</em></h1><div class="sub"><span>Eau de parfum · 50 ml</span><span>Move your cursor through the silk</span><span>Scroll to smell it ↓</span></div></section>
+  <section class="note" data-n="1"><div class="in"><div class="txt"><span class="eyebrow">I · Top notes</span><h2 data-reveal="words">Bright, then <em>gone.</em></h2><p>The first ten minutes. Sharp citrus and a flicker of pepper to wake the skin.</p><ul><li>Bergamot</li><li>Pink pepper</li><li>Mandarin</li></ul></div></div></section>
+  <section class="note r" data-n="2"><div class="in"><div class="txt"><span class="eyebrow">II · Heart notes</span><h2 data-reveal="words">Powder and <em>smoke.</em></h2><p>The part people remember. Cool iris over a slow-burning oud.</p><ul><li>Iris</li><li>Oud</li><li>Black rose</li></ul></div></div></section>
+  <section class="note" data-n="3"><div class="in"><div class="txt"><span class="eyebrow">III · Base notes</span><h2 data-reveal="words">Warm until <em>morning.</em></h2><p>What's left on your collar the next day. Amber, vanilla and a little leather.</p><ul><li>Amber</li><li>Vanilla</li><li>Suede</li></ul></div></div></section>
+  <section class="buy" id="buy"><div><span class="eyebrow">Choose your size</span><h2 data-reveal="words">Wear it like a <em style="font-style:italic;color:var(--gold)">secret.</em></h2>
+    <div class="sizes" role="group" aria-label="Size"><button aria-pressed="false" data-s=".7"><b>30 ml</b>$95</button><button aria-pressed="true" data-s="1"><b>50 ml</b>$140</button><button aria-pressed="false" data-s="1.2"><b>100 ml</b>$210</button></div></div></section>
+</main>
+<footer><p>Velour Noir.</p><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
+const lenis = smooth(); credit("Velour Noir"); reveals(); ready();
+
+// ---------- liquid satin shader (raw WebGL, one full-screen triangle) ----------
+const cv = document.getElementById("silk"), gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+const VS = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const FS = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c1;uniform vec3 c2;uniform float push;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/r; vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
+  vec2 d=p-m; float dm=exp(-dot(d,d)*6.)*push;            // cursor pushes the silk
+  p+=normalize(d+1e-4)*dm*.18;
+  vec2 q=vec2(fbm(p*1.4+t*.05),fbm(p*1.4+vec2(5.2,1.3)-t*.04));
+  vec2 w=vec2(fbm(p*1.6+q*2.+vec2(1.7,9.2)+t*.03),fbm(p*1.6+q*2.+vec2(8.3,2.8)));
+  float f=fbm(p*1.2+w*1.8);
+  float folds=sin(f*14.+w.x*6.);                           // satin folds
+  float shine=pow(max(0.,folds),6.)*.9+pow(max(0.,folds),40.)*.8;
+  vec3 col=mix(vec3(.02,.015,.01),c1*.35,smoothstep(.2,.9,f));
+  col+=c2*shine*(.35+.65*f);
+  col*=1.-.55*length(uv-.5);                                // vignette
+  gl_FragColor=vec4(col,1.);
+}`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = k => gl.getUniformLocation(pr, k);
+const DPR = Math.min(devicePixelRatio, 1.5) * .6;            // render the silk at lower res: it's soft anyway, keeps it 60fps
+function size() { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; gl.viewport(0, 0, cv.width, cv.height); }
+size(); addEventListener("resize", size);
+
+// palette per section: [body colour, sheen colour]
+const PAL = [[[.55, .36, .18], [1, .78, .48]], [[.85, .55, .25], [1, .9, .6]], [[.45, .22, .3], [.95, .7, .75]], [[.6, .3, .1], [1, .7, .35]], [[.55, .36, .18], [1, .78, .48]]];
+const S = eased({ r1: .55, g1: .36, b1: .18, r2: 1, g2: .78, b2: .48, mx: 0, my: 0, push: 0, level: .62, tilt: 0, size: 1, rot: 0, bx: 0, by: 0, bs: 1 }, 3);
+let section = 0;
+document.querySelectorAll("[data-n]").forEach(el => ScrollTrigger.create({ trigger: el, start: "top 60%", end: "bottom 60%", onToggle: st => { if (st.isActive) section = +el.dataset.n; } }));
+ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom 60%", onToggle: st => { if (st.isActive) section = 0; } });
+ScrollTrigger.create({ trigger: ".buy", start: "top 60%", onToggle: st => { if (st.isActive) section = 4; } });
+
+let px = 0, py = 0, moved = 0;
+addEventListener("pointermove", e => { px = (e.clientX - innerWidth / 2) / innerHeight; py = -(e.clientY - innerHeight / 2) / innerHeight; moved = 1; });
+
+// bottle liquid: a spring driven by scroll velocity so it sloshes and settles
+const liq = document.getElementById("liq"), liq2 = document.getElementById("liq2"), bottle = document.querySelector(".bottle");
+let slosh = 0, sloshV = 0, lastY = scrollY;
+const sizes = document.querySelector(".sizes"); let chosen = 1;
+sizes.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; chosen = +b.dataset.s; sloshV += .9;
+  sizes.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+
+loop((dt, t) => {
+  const [c1, c2] = PAL[section];
+  Object.assign(S.t, { r1: c1[0], g1: c1[1], b1: c1[2], r2: c2[0], g2: c2[1], b2: c2[2], mx: px, my: py, push: moved ? 1 : 0 });
+  // the bottle turns a little per section and grows/shrinks with the chosen size
+  S.t.rot = [0, -8, 8, -5, 0][section];
+  const m = mobile();
+  S.t.bx = m ? (section ? 22 : 0) : [0, 18, -18, 18, 22][section];   // vw
+  S.t.by = m ? (section ? -24 : 0) : 0;                                // vh
+  S.t.bs = m && section ? .62 : 1; S.t.size = section === 4 ? chosen : 1;
+  S.t.level = .62 + (section === 4 ? (chosen - 1) * .3 : 0);
+  S.step(dt);
+  const v = S.v;
+  gl.uniform2f(U("r"), cv.width, cv.height); gl.uniform1f(U("t"), reduce ? 0 : t);
+  gl.uniform2f(U("m"), v.mx, v.my); gl.uniform1f(U("push"), v.push);
+  gl.uniform3f(U("c1"), v.r1, v.g1, v.b1); gl.uniform3f(U("c2"), v.r2, v.g2, v.b2);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  // scroll velocity -> slosh spring (damped)
+  const y = lenis ? lenis.scroll : scrollY; const vel = (y - lastY) / Math.max(dt, .001); lastY = y;
+  sloshV += (clamp(vel / 1800, -1, 1) * 2.2 - slosh * 14) * dt - sloshV * 3.2 * dt + px * .02;
+  slosh += sloshV * dt * 6;
+  const top = 452 - (452 - 150) * v.level, tilt = slosh * 26 + v.mx * 10;
+  const wave = (ph, amp) => { let d = `M0 ${top - tilt}`; for (let x = 0; x <= 300; x += 15) { const yy = top - tilt + (tilt * 2) * (x / 300) + Math.sin(x / 38 + t * 2 + ph) * amp * (1 + Math.abs(slosh) * 3); d += ` L${x} ${yy.toFixed(1)}`; } return d + " L300 470 L0 470 Z"; };
+  liq.setAttribute("d", wave(0, 2.2)); liq2.setAttribute("d", wave(1.7, 3).replace(/ L300 470 L0 470 Z$/, "") + " L300 " + (top + 10) + " L0 " + (top + 10) + " Z");
+  const bob = Math.sin(t * .9) * 8;
+  bottle.style.transform = `translate(-50%,-50%) translate(calc(${v.bx}vw + ${v.mx * 18}px), calc(${v.by}vh + ${bob - v.my * 12}px)) rotate(${v.rot + slosh * -4}deg) scale(${v.bs * v.size})`;
+});
+</script>
+</body>
+</html>
