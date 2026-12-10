@@ -66,7 +66,7 @@ export const demos = [
   { slug: "stride", name: "Stride Lab", fx: "Sneaker configurator", hue: "#c6f432", live: true },
   { slug: "noir", name: "Velour Noir", fx: "Liquid perfume", hue: "#c9a06b", live: true },
   { slug: "brew", name: "Brew & Bloom", fx: "3D coffee carousel", hue: "#8a5a3b", live: true },
-  { slug: "tempo", name: "Tempo Watch", fx: "3D rotation on scroll", hue: "#2f3b52" },
+  { slug: "tempo", name: "Tempo Watch", fx: "3D rotation on scroll", hue: "#2f3b52", live: true },
   { slug: "loop", name: "Loop Lookbook", fx: "Infinite fashion gallery", hue: "#e8dcc8" },
   { slug: "dew", name: "Dew Skin", fx: "Sticky grid story", hue: "#f2b8c6" },
   { slug: "volt", name: "Volt EV", fx: "Cinematic fly-through", hue: "#3d7bff" },
