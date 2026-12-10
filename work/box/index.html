@@ -103,7 +103,7 @@
 
 <script type="module">
 import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
-smooth(); credit("Boxed Monthly"); reveals(); ready();
+const lenis = smooth(); credit("Boxed Monthly"); reveals(); ready();
 const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
@@ -135,7 +135,12 @@ function theme(i) {
   wob = 1;
 }
 let wob = 0;
-themes.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => theme(i)));
+themes.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
+  theme(i);
+  // reprinted box: glide back to the start so the whole open/unfold story plays again in the new colours
+  const top = document.querySelector(".story").offsetTop;
+  if (lenis) lenis.scrollTo(top, { duration: 1.6 }); else scrollTo({ top, behavior: "smooth" });
+}));
 theme(0);
 
 const STEPS = [
