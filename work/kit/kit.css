@@ -3,12 +3,18 @@ html,body{margin:0}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* no flash of fallback fonts: the page fades in once its web fonts are ready (kit.js adds .kit-in);
+   the animation is a safety net so the page shows after 3s even if the script never runs */
+body{opacity:0;animation:kit-show .6s ease 3s forwards}
+html.kit-in body{opacity:1;animation:none;transition:opacity .6s ease}
+@keyframes kit-show{to{opacity:1}}
 img,svg,canvas{display:block}
 a{color:inherit}
-[data-reveal="chars"] .w,[data-reveal="words"] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+[data-reveal="chars"] .w,[data-reveal="words"] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .2em;margin:-.04em 0 -.2em}
 [data-reveal="chars"] .c{display:inline-block}
 [data-reveal="words"] .w{will-change:transform}
 .kit-back{position:fixed;left:16px;bottom:16px;z-index:50;font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-decoration:none;padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;backdrop-filter:blur(6px)}
 .kit-back:hover{background:#000}
 .kit-back:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.kit-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

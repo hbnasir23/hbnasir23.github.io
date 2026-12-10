@@ -4,18 +4,40 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Velour Noir — concept by Haris Bin Nasir</title>
 <meta name="description" content="Concept perfume site for a made-up brand: WebGL liquid satin that changes with each scent note and a bottle whose liquid sloshes as you scroll. Design and build by Haris Bin Nasir.">
+<!-- seo -->
+<link rel="canonical" href="https://hbnasir23.github.io/work/noir/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Haris Bin Nasir">
+<meta name="theme-color" content="#c9a06b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c9a06b'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haris Bin Nasir">
+<meta property="og:title" content="Velour Noir — concept by Haris Bin Nasir">
+<meta property="og:description" content="Concept perfume site for a made-up brand: WebGL liquid satin that changes with each scent note and a bottle whose liquid sloshes as you scroll. Design and build by Haris Bin Nasir.">
+<meta property="og:url" content="https://hbnasir23.github.io/work/noir/">
+<meta property="og:image" content="https://hbnasir23.github.io/work/noir/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Velour Noir concept website, liquid perfume">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Velour Noir — concept by Haris Bin Nasir">
+<meta name="twitter:description" content="Concept perfume site for a made-up brand: WebGL liquid satin that changes with each scent note and a bottle whose liquid sloshes as you scroll. Design and build by Haris Bin Nasir.">
+<meta name="twitter:image" content="https://hbnasir23.github.io/work/noir/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Velour Noir — Liquid perfume concept site", "headline": "Velour Noir — concept by Haris Bin Nasir", "description": "Concept perfume site for a made-up brand: WebGL liquid satin that changes with each scent note and a bottle whose liquid sloshes as you scroll. Design and build by Haris Bin Nasir.", "url": "https://hbnasir23.github.io/work/noir/", "image": "https://hbnasir23.github.io/work/noir/og.jpg", "inLanguage": "en", "genre": "Web design concept", "keywords": "Liquid perfume, web design, interactive website, GSAP, WebGL, portfolio", "author": {"@type": "Person", "name": "Haris Bin Nasir", "url": "https://hbnasir23.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Haris Bin Nasir — Portfolio", "url": "https://hbnasir23.github.io/"}}</script>
+<noscript><style>body{opacity:1!important;animation:none!important}</style></noscript>
+<!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <style>
   :root{--gold:#c9a06b;--ink:#f4ece0;--mute:#a99a86}
   body{background:#0a0806;color:var(--ink);font-family:"Manrope",sans-serif}
   canvas#silk{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
   .grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw}
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;background:linear-gradient(rgba(10,8,6,.7),transparent);text-shadow:0 1px 3px rgba(0,0,0,.8)}
   header b{font:500 22px/1 "Cormorant Garamond",serif;letter-spacing:.32em}
   header a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
   .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
@@ -23,23 +45,26 @@
   .bottle{position:fixed;left:50%;top:52%;width:min(300px,52vw);z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
   .bottle svg{width:100%;height:auto;overflow:visible}
   .hero{height:100vh;display:grid;place-items:center;text-align:center;position:relative}
-  .hero h1{font:300 clamp(64px,13vw,220px)/.82 "Cormorant Garamond",serif;margin:0;letter-spacing:-.02em;position:absolute;inset:0;z-index:1}
+  .hero h1{text-shadow:0 2px 30px rgba(0,0,0,.6);font:300 clamp(64px,13vw,220px)/.82 "Cormorant Garamond",serif;margin:0;letter-spacing:-.02em;position:absolute;inset:0;z-index:1}
   .hero h1 span{position:absolute;left:5vw;top:13vh}
   .hero h1 em{position:absolute;right:5vw;bottom:14vh}
   .hero h1 em{font-style:italic;color:var(--gold)}
-  .hero .sub{position:absolute;bottom:8vh;left:0;right:0;display:flex;justify-content:space-between;padding:0 5vw;font-size:13px;color:var(--mute)}
+  .hero .sub{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:10vh 5vw 8vh;font-size:13px;font-weight:500;color:#e2d6c4;text-shadow:0 1px 2px rgba(0,0,0,.9);background:linear-gradient(transparent,rgba(10,8,6,.75))}
   .note{height:150vh;position:relative}
   .note .in{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 7vw}
   .note .txt{max-width:380px}
   .note.r .txt{margin-left:auto;text-align:right}
   .note h2{font:300 clamp(54px,7vw,120px)/.9 "Cormorant Garamond",serif;margin:16px 0 18px}
   .note h2 em{font-style:italic;color:var(--gold)}
-  .note .txt{text-shadow:0 2px 18px rgba(0,0,0,.8)}
-  .note p{color:var(--mute);line-height:1.7;font-size:16px;margin:0 0 20px}
+  /* a soft dark pool behind each block of copy, so light text never sits on bright silk */
+  .note .in::before,.buy::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 48% 60% at 22% 50%,rgba(10,8,6,.78),rgba(10,8,6,.35) 55%,transparent 80%)}
+  .note.r .in::before{background:radial-gradient(ellipse 48% 60% at 78% 50%,rgba(10,8,6,.78),rgba(10,8,6,.35) 55%,transparent 80%)}
+  .note .txt,.buy>div{position:relative;text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.8)}
+  .note p{color:#e2d6c4;line-height:1.7;font-size:16px;margin:0 0 20px;font-weight:500}
   .note ul{list-style:none;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
   .note.r ul{justify-content:flex-end}
-  .note li{border:1px solid rgba(201,160,107,.4);padding:8px 14px;border-radius:999px;font-size:13px}
-  .buy{min-height:100vh;display:grid;align-items:center;padding:0 7vw}
+  .note li{background:rgba(10,8,6,.6);border:1px solid rgba(201,160,107,.5);padding:8px 14px;border-radius:999px;font-size:13px}
+  .buy{min-height:100vh;display:grid;align-items:center;padding:0 7vw;position:relative}
   .buy>div{max-width:560px}
   .buy h2{font:300 clamp(48px,7vw,120px)/.9 "Cormorant Garamond",serif;margin:16px 0 34px}
   .sizes{display:flex;gap:12px;flex-wrap:wrap}
@@ -49,7 +74,7 @@
   footer{position:relative;z-index:2;padding:12vh 5vw 8vh;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;background:linear-gradient(transparent,#0a0806 40%)}
   footer p{font:300 italic clamp(36px,5vw,80px)/1 "Cormorant Garamond",serif;margin:0}
   footer span{font-size:12px;color:var(--mute);line-height:1.7}
-  @media (max-width:760px){.bottle{top:40%;width:42vw}.note .in{align-items:flex-end;padding-bottom:10vh}.note.r .txt{text-align:left;margin-left:0}.note.r ul{justify-content:flex-start}.hero .sub{flex-direction:column;gap:6px;text-align:center}.hero h1 span{top:16vh}.hero h1 em{bottom:30vh}.buy{align-items:end;padding-bottom:12vh}}
+  @media (max-width:760px){.note .in::before,.note.r .in::before,.buy::before{background:linear-gradient(transparent 30%,rgba(10,8,6,.88) 75%)}.bottle{top:40%;width:42vw}.note .in{align-items:flex-end;padding-bottom:10vh}.note.r .txt{text-align:left;margin-left:0}.note.r ul{justify-content:flex-start}.hero .sub{flex-direction:column;gap:6px;text-align:center}.hero h1 span{top:16vh}.hero h1 em{bottom:30vh}.buy{align-items:end;padding-bottom:12vh}}
 </style>
 </head>
 <body>

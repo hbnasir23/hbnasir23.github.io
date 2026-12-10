@@ -6,7 +6,7 @@ export const me = {
   city: "Karachi, Pakistan",
   line: "I design and build websites, apps and automations that look good and actually work.",
   about: "Software engineer finishing a BE in Software Engineering at NED University (CGPA 3.55). About 1.5 years of professional work across PHP, WordPress, React, Vue and Flutter, plus AI and automation projects on the side.",
-  photo: "images/haris-photo1.png",
+  photo: "images/haris-photo1.webp",
   email: "hbnasir23@gmail.com",
   whatsapp: "https://wa.me/923318115853",
   links: [
@@ -26,7 +26,7 @@ export const me = {
 // Live sites built for clients / employers
 export const clients = [
   { id: "rnp", name: "Remote Nurse Practitioners", kind: "Job board", url: "https://remotenursepractitioners.com/",
-    img: "images/work/rnp.png", tags: ["Next.js", "Prisma", "PostgreSQL"],
+    img: "images/work/rnp.webp", tags: ["Next.js", "Prisma", "PostgreSQL"],
     blurb: "Niche job board with 597+ remote NP jobs, filters by state and specialty, built end to end from a designer's screens." },
   { id: "panto", name: "Pantoglasses", kind: "E-commerce", url: "https://pantoglasses.com/",
     img: "images/clients/pantoglasses.webp", tags: ["WordPress", "WooCommerce", "PHP plugins"],
@@ -41,21 +41,21 @@ export const clients = [
 
 // Things I built myself
 export const projects = [
-  { id: "seo", name: "SEONeuralyze", kind: "AI SEO tool", url: "https://seo-neuralyze-frontend.vercel.app/", img: "images/work/seo.png",
+  { id: "seo", name: "SEONeuralyze", kind: "AI SEO tool", url: "https://seo-neuralyze-frontend.vercel.app/", img: "images/work/seo.webp",
     tags: ["Python", "SBERT", "Playwright", "React"], blurb: "Finds pages competing for the same Google search. Sentence-Transformers model, 85% accuracy, with a stealth crawler." },
-  { id: "pneumo", name: "PneumoScan", kind: "AI healthcare", url: "https://pneumo-scan-theta.vercel.app/", img: "images/work/pneumo.png",
+  { id: "pneumo", name: "PneumoScan", kind: "AI healthcare", url: "https://pneumo-scan-theta.vercel.app/", img: "images/work/pneumo.webp",
     tags: ["Python", "FastAPI", "Deep learning", "React"], blurb: "Chest X-ray + symptoms to flag pneumonia at 97.8% sensitivity, with a guardrail for non-medical images." },
   { id: "spacia", name: "Spacia", kind: "AR furniture app", url: "https://github.com/hbnasir23/Spacia", img: null,
     tags: ["Flutter", "Firebase", "Stripe"], blurb: "Shop furniture and preview it in your room with AR. Customer, business and admin dashboards." },
-  { id: "healthlab", name: "HealthLab", kind: "Health app", url: "https://github.com/hbnasir23/heath_lab", img: "images/healthlab-logo.png",
+  { id: "healthlab", name: "HealthLab", kind: "Health app", url: "https://github.com/hbnasir23/heath_lab", img: "images/healthlab-logo.webp",
     tags: ["Flutter", "Supabase"], blurb: "Wearable band vitals, telehealth, appointment booking and a pharmacy module." },
   { id: "blog", name: "AI Blog Automation", kind: "n8n pipeline", url: null, img: null,
     tags: ["n8n", "OpenAI", "WordPress"], blurb: "Researches, writes, links and publishes long-form posts to WordPress with SEO metadata." },
-  { id: "dizz", name: "Dizzables", kind: "Sign language app", url: "projects/dizzables-details.html", img: "images/dizzables-logo.png",
+  { id: "dizz", name: "Dizzables", kind: "Sign language app", url: "projects/dizzables-details.html", img: "images/dizzables-logo.webp",
     tags: ["Flutter", "BLE", "ESP32"], blurb: "Talks to ESP32 smart gloves over Bluetooth and translates gestures in real time." },
-  { id: "travel", name: "Lets Travel", kind: "Travel app", url: "https://github.com/hbnasir23/newww", img: "images/lets-travel-logo.png",
+  { id: "travel", name: "Lets Travel", kind: "Travel app", url: "https://github.com/hbnasir23/newww", img: "images/lets-travel-logo.webp",
     tags: ["Flutter", "Firebase"], blurb: "Destinations, hotels and rooms with reviews and booking info." },
-  { id: "oreon", name: "Oreon Recipes", kind: "Desktop app", url: "https://github.com/AunZaidii/Oreon-Recipes", img: "images/oreon-recipes-logo.png",
+  { id: "oreon", name: "Oreon Recipes", kind: "Desktop app", url: "https://github.com/AunZaidii/Oreon-Recipes", img: "images/oreon-recipes-logo.webp",
     tags: ["C#", "WinForms"], blurb: "Desktop recipe manager with logins, categories and video tutorials." },
 ];
 
@@ -96,8 +96,8 @@ export const experience = [
 ];
 
 export const awards = [
-  { t: "1st place — DevDay25 SQL Saga", s: "ACM NUCES, FAST Karachi · 35+ teams", img: "images/devday25-certificate.jpg" },
-  { t: "1st place — EVOLVE'25 AI/ML", s: "TE-Links, NED University", img: "images/ned-evolve25-certificate.jpg" },
+  { t: "1st place — DevDay25 SQL Saga", s: "ACM NUCES, FAST Karachi · 35+ teams", img: "images/devday25-certificate.webp" },
+  { t: "1st place — EVOLVE'25 AI/ML", s: "TE-Links, NED University", img: "images/ned-evolve25-certificate.webp" },
 ];
 
 export const skills = ["React", "Next.js", "TypeScript", "Vue.js", "Node.js", "PHP", "Laravel", "WordPress", "Shopify", "Python", "FastAPI", "PostgreSQL", "MongoDB", "Supabase", "Firebase", "Flutter", "n8n", "Three.js", "GSAP", "Figma"];

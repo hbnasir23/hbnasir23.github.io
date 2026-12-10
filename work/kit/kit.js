@@ -34,16 +34,35 @@ export function loop(fn) {
 }
 
 // split text into spans (words or chars) for staggered reveals
+// reveal the page once fonts are in (capped at 1.6s), two frames later so canvases have drawn once
+{
+  const show = () => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("kit-in")));
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  Promise.race([fonts, new Promise(r => setTimeout(r, 1600))]).then(show, show);
+}
+
 export function split(el, mode = "chars") {
-  const text = el.textContent; el.setAttribute("aria-label", text); el.textContent = "";
-  const words = text.split(" ");
+  // keeps inline markup (<em>, <span>, <br>) so styled words stay styled after splitting
+  el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
   const out = [];
-  words.forEach((w, wi) => {
-    const ws = document.createElement("span"); ws.className = "w"; ws.setAttribute("aria-hidden", "true");
-    if (mode === "words") { ws.textContent = w; out.push(ws); }
-    else [...w].forEach(ch => { const c = document.createElement("span"); c.className = "c"; c.textContent = ch; ws.appendChild(c); out.push(c); });
-    el.appendChild(ws); if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
-  });
+  const walk = (node, into) => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { into.appendChild(document.createTextNode(" ")); return; }
+          const ws = document.createElement("span"); ws.className = "w"; ws.setAttribute("aria-hidden", "true");
+          if (mode === "words") { ws.textContent = w; out.push(ws); }
+          else [...w].forEach(ch => { const c = document.createElement("span"); c.className = "c"; c.textContent = ch; ws.appendChild(c); out.push(c); });
+          into.appendChild(ws);
+        });
+      } else if (n.nodeType === 1) {
+        if (n.tagName === "BR") { into.appendChild(n.cloneNode()); return; }
+        const shell = n.cloneNode(false); into.appendChild(shell); walk(n, shell);
+      }
+    });
+  };
+  const src = el.cloneNode(true); el.textContent = ""; walk(src, el);
   return out;
 }
 

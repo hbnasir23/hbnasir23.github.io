@@ -7,7 +7,7 @@ const ART = [
   "────────────────────────────────────────"].join("\n");
 
 export function mount(stage, { me, clients, projects, demos, experience, awards, skills, services, allWork }) {
-  stage.innerHTML = `<div class="scan"></div>
+  stage.innerHTML = `<h1 class="sr">${esc(me.name)} — ${esc(me.role)}</h1><div class="scan"></div>
   <div class="win"><div class="bar"><i></i><i></i><i></i><span>haris@karachi: ~/portfolio</span></div>
     <div class="out" aria-live="polite"></div>
     <label class="line"><span class="p">haris@karachi:~$</span><input autocomplete="off" spellcheck="false" aria-label="Type a command"></label></div>
