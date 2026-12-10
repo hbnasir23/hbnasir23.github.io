@@ -62,7 +62,7 @@ export const projects = [
 // Concept product sites (fictional brands). `live:true` once built under /work/<slug>/
 export const demos = [
   { slug: "fizz", name: "Fizzwell Soda", fx: "Rolling cans", hue: "#ff5a36", live: true },
-  { slug: "aural", name: "Aural One", fx: "Exploded headphones", hue: "#9aa4b2" },
+  { slug: "aural", name: "Aural One", fx: "Exploded headphones", hue: "#9aa4b2", live: true },
   { slug: "stride", name: "Stride Lab", fx: "Sneaker configurator", hue: "#c6f432" },
   { slug: "noir", name: "Velour Noir", fx: "Liquid perfume", hue: "#c9a06b" },
   { slug: "brew", name: "Brew & Bloom", fx: "3D coffee carousel", hue: "#8a5a3b" },

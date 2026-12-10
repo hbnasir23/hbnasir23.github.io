@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aural One — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept product site for made-up headphones: a 3D exploded view that separates on scroll. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+  :root{--bg:#0c0d10;--ink:#eef0f3;--mute:#7d838f;--acc:#c9d2de}
+  *{box-sizing:border-box}html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",sans-serif;font-weight:300;overflow-x:hidden}
+  canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+  header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;font-size:13px;letter-spacing:.04em}
+  header b{font-weight:600;letter-spacing:.3em}
+  header a{color:inherit;text-decoration:none;opacity:.7}header a:hover{opacity:1}
+  .mono{font:400 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  section{position:relative;z-index:2}
+  .hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 10vh}
+  .hero h1{font-weight:300;font-size:clamp(56px,10vw,170px);line-height:.9;letter-spacing:-.04em;margin:0}
+  .hero h1 em{font-style:normal;font-weight:600}
+  .hero p{max-width:34ch;color:var(--mute);font-size:18px;line-height:1.5;margin:18px 0 0}
+  .explode{height:420vh}
+  .labels{position:fixed;inset:0;z-index:3;pointer-events:none}
+  .lab{position:absolute;left:6vw;top:50%;margin-top:-60px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;max-width:230px}
+  .lab.on{opacity:1;transform:none}
+  .lab b{display:block;font-weight:600;font-size:16px;margin:4px 0 4px}
+  .lab span{color:var(--mute);font-size:13px;line-height:1.45}
+  .lab{background:rgba(12,13,16,.7);backdrop-filter:blur(6px);padding:10px 12px;border-radius:10px;border:1px solid #23262d}
+  .spec{min-height:100vh;display:grid;place-items:center;padding:0 6vw}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:4vw 5vw;max-width:1100px;width:100%}
+  .grid b{display:block;font-weight:300;font-size:clamp(36px,4vw,64px);letter-spacing:-.03em}
+  .grid span{color:var(--mute);font-size:14px}
+  .colors{display:flex;gap:12px;margin-top:40px}
+  .colors button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+  .colors button[aria-pressed="true"]{border-color:var(--ink);outline:3px solid var(--bg);outline-offset:-5px}
+  footer{position:relative;z-index:2;padding:10vh 4vw 6vh;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;background:var(--bg)}
+  footer h2{font-weight:300;font-size:clamp(40px,6vw,90px);letter-spacing:-.04em;margin:0}
+  footer a{color:inherit}
+  @media (max-width:760px){.grid{grid-template-columns:1fr 1fr}.lab{max-width:none;top:auto;bottom:110px;margin-top:0;left:16px;right:16px}.lab span{display:none}.lab::before{display:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><b>AURAL</b><nav><a href="#specs">Specs</a> · <a href="../../#bento">Portfolio</a></nav></header>
+<section class="hero"><span class="mono">Aural One · wireless over-ear</span><h1>Silence,<br><em>engineered.</em></h1><p>Forty hours of battery, adaptive noise cancelling and a sound stage that feels like a room. Scroll to take it apart.</p></section>
+<section class="explode" aria-label="Exploded view"></section>
+<div class="labels" aria-live="polite">
+  <div class="lab l" data-k="band"><span class="mono">01</span><b>Memory-foam headband</b><span>Spreads the weight so it disappears after an hour.</span></div>
+  <div class="lab r" data-k="cushion"><span class="mono">02</span><b>Protein-leather cushions</b><span>Seal out the room without pressing on your glasses.</span></div>
+  <div class="lab l" data-k="driver"><span class="mono">03</span><b>40 mm beryllium driver</b><span>Fast, stiff and clean from deep bass to crisp highs.</span></div>
+  <div class="lab r" data-k="anc"><span class="mono">04</span><b>Six-mic noise cancelling</b><span>Listens to the world 50,000 times a second and cancels it.</span></div>
+  <div class="lab l" data-k="cup"><span class="mono">05</span><b>Aluminium cups</b><span>Machined from one block, cool to the touch.</span></div>
+</div>
+<section class="spec" id="specs"><div style="width:100%;max-width:1100px">
+  <span class="mono">specs</span>
+  <div class="grid" style="margin-top:24px"><div><b>40 h</b><span>battery with ANC on</span></div><div><b>250 g</b><span>weight</span></div><div><b>40 mm</b><span>beryllium drivers</span></div><div><b>5 min</b><span>charge = 4 h play</span></div></div>
+  <div class="colors" role="group" aria-label="Finish"></div></div></section>
+<footer><h2>Hear less. Feel more.</h2><span class="mono">Aural is a made-up brand.<br>Concept design &amp; build by <a href="../../#bento">Haris Bin Nasir</a>.</span></footer>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINISH = [["Graphite", 0x2b2e34], ["Silver", 0xc9ced6], ["Sand", 0xc8b49a], ["Midnight", 0x1d2a44]];
+
+const canvas = document.getElementById("gl");
+const r = new THREE.WebGLRenderer({ canvas, antialias: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight, false);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0d10);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, .1, 100); cam.position.set(0, .4, 13);
+const rim = new THREE.DirectionalLight(0x9fb4ff, 3); rim.position.set(-6, 4, -4); scene.add(rim);
+const keyL = new THREE.DirectionalLight(0xffffff, 1.6); keyL.position.set(5, 5, 6); scene.add(keyL);
+
+// materials
+const shell = new THREE.MeshStandardMaterial({ color: FINISH[0][1], metalness: .85, roughness: .3 });
+const soft = new THREE.MeshStandardMaterial({ color: 0x1a1b1f, roughness: .9 });
+const metal = new THREE.MeshStandardMaterial({ color: 0xd8dde4, metalness: 1, roughness: .2 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xc9a46a, metalness: 1, roughness: .35 });
+const pcb = new THREE.MeshStandardMaterial({ color: 0x1f5c3d, roughness: .6, metalness: .2 });
+const mesh = new THREE.MeshStandardMaterial({ color: 0x0f1012, roughness: .8, metalness: .3, wireframe: false });
+
+// one ear cup built from layers (outer -> inner along +x for the right cup)
+function cup(side) {
+  const g = new THREE.Group(); const parts = {};
+  const mk = (name, geo, mat, x) => { const m = new THREE.Mesh(geo, mat); m.rotation.z = Math.PI / 2; m.position.x = x * side; m.userData.base = x * side; g.add(m); (parts[name] = parts[name] || []).push(m); return m; };
+  mk("cup", new THREE.CylinderGeometry(1.25, 1.35, .55, 64), shell, .45);              // outer aluminium cup
+  mk("cup", new THREE.TorusGeometry(1.22, .05, 16, 64), metal, .72).rotation.set(0, Math.PI / 2, 0);
+  mk("anc", new THREE.CylinderGeometry(1.05, 1.05, .06, 48), pcb, .15);                // electronics board
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const m = mk("anc", new THREE.CylinderGeometry(.07, .07, .1, 16), gold, .2); m.position.y = Math.sin(a) * .8; m.position.z = Math.cos(a) * .8; }
+  mk("driver", new THREE.CylinderGeometry(.85, .85, .14, 64), metal, -.05);            // driver housing
+  mk("driver", new THREE.ConeGeometry(.75, .2, 64, 1, true), gold, -.16);               // diaphragm
+  mk("driver", new THREE.CylinderGeometry(1.1, 1.1, .03, 64), mesh, -.26);             // acoustic mesh
+  mk("cushion", new THREE.TorusGeometry(.95, .32, 24, 64), soft, -.45).rotation.set(0, Math.PI / 2, 0);
+  g.position.x = 2.1 * side; return { g, parts };
+}
+const L = cup(-1), R = cup(1);
+const head = new THREE.Group();
+const band = new THREE.Mesh(new THREE.TorusGeometry(2.25, .12, 20, 80, Math.PI), shell); band.position.y = 1.15;
+const bandPad = new THREE.Mesh(new THREE.TorusGeometry(2.1, .17, 20, 80, Math.PI * .7), soft); bandPad.rotation.z = Math.PI * .15; bandPad.position.y = 1.15;
+const yokeL = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.2, .3), metal); yokeL.position.set(-2.25, .7, 0);
+const yokeR = yokeL.clone(); yokeR.position.x = 2.25;
+head.add(band, bandPad, yokeL, yokeR, L.g, R.g); scene.add(head);
+const bandParts = [band, bandPad, yokeL, yokeR]; bandParts.forEach(m => m.userData.base = m.position.y);
+
+// explode amount drives every layer outward; labels appear per stage
+const state = { e: 0, turn: 0 };
+const order = ["band", "cushion", "driver", "anc", "cup"];
+function apply() {
+  const e = state.e;
+  [L, R].forEach((c, ci) => {
+    const s = ci ? 1 : -1;
+    order.forEach((k, ki) => (c.parts[k] || []).forEach(m => { m.position.x = m.userData.base + s * e * (ki === 0 ? 0 : (5 - ki) * .8); }));
+    c.g.position.x = (2.1 + e * .9) * s;
+  });
+  bandParts.forEach(m => { m.position.y = m.userData.base + e * .7; });
+  head.rotation.y = -.6 + state.turn; head.rotation.x = .12;
+}
+apply();
+const labs = [...document.querySelectorAll(".lab")];
+function place() {  // pin labels near their parts in screen space
+  const v = new THREE.Vector3();
+  const pos = { band: band, cushion: R.parts.cushion[0], driver: L.parts.driver[0], anc: R.parts.anc[0], cup: L.parts.cup[0] };
+  labs.forEach(l => { pos[l.dataset.k].getWorldPosition(v); v.project(cam);
+    const x = (v.x * .5 + .5) * innerWidth, y = (-v.y * .5 + .5) * innerHeight;
+    if (l.classList.contains("l")) { l.style.left = Math.max(12, x - 290) + "px"; } else { l.style.left = Math.min(innerWidth - 240, x + 60) + "px"; }
+    l.style.top = Math.max(70, y - 20) + "px"; });
+}
+if (!reduce) {
+  const tl = gsap.timeline({ scrollTrigger: { trigger: ".explode", start: "top bottom", end: "bottom bottom", scrub: 1,
+    onUpdate: s => { const p = s.progress, cur = Math.floor((p - .15) / .17); labs.forEach((l, i) => l.classList.toggle("on", i === cur && p > .15 && p < .99)); } } });
+  tl.to(state, { e: 1, turn: -.55, ease: "power1.inOut", onUpdate: apply });
+  gsap.to(state, { e: 0, turn: .25, ease: "power2.inOut", onUpdate: apply, scrollTrigger: { trigger: ".spec", start: "top bottom", end: "top top", scrub: 1 } });
+  gsap.to(head.position, { x: () => innerWidth < 760 ? 0 : 2.9, z: () => innerWidth < 760 ? -6 : -3.5, ease: "power2.inOut", scrollTrigger: { trigger: ".spec", start: "top bottom", end: "top top", scrub: 1 } });
+} else { state.e = .6; apply(); labs.forEach(l => l.classList.add("on")); }
+
+// finishes
+const cbox = document.querySelector(".colors");
+cbox.innerHTML = FINISH.map(([n, c], i) => `<button aria-label="${n}" aria-pressed="${i === 0}" style="background:#${c.toString(16).padStart(6, "0")}" data-i="${i}"></button>`).join("");
+cbox.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  cbox.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const to = new THREE.Color(FINISH[+b.dataset.i][1]); gsap.to(shell.color, { r: to.r, g: to.g, b: to.b, duration: .6 }); });
+
+let mx = 0, my = 0; addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+const clock = new THREE.Clock();
+(function loop() {
+  const t = clock.getElapsedTime();
+  head.position.y = Math.sin(t * 1.1) * .08 - Math.min(1, head.position.x / 2.9) * .5;
+  cam.position.x += (mx * 1.5 - cam.position.x) * .04; cam.position.y += (.4 - my - cam.position.y) * .04; cam.lookAt(0, .4, 0);
+  r.render(scene, cam); requestAnimationFrame(loop);
+})();
+addEventListener("resize", () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = 30; cam.position.z = innerWidth < 760 ? 36 : 13; cam.updateProjectionMatrix(); });
+dispatchEvent(new Event("resize"));
+</script>
+</body>
+</html>
