@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter+Tight:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <style>
   :root{--c:#ff5a36;--c2:#ffd3c4;--ink:#1a0f0b}
@@ -132,49 +133,62 @@ function makeCan(f) {
 
 // three cans: hero (centre) + two side cans
 const cans = [0, 1, 2].map(i => { const c = makeCan(FLAVOURS[i === 0 ? 0 : i]); scene.add(c); return c; });
-const home = () => {
-  const w = innerWidth < 700;
-  return [{ x: w ? 0 : 1.6, y: w ? .6 : 0, s: w ? .9 : 1 }, { x: w ? -2.2 : -2.4, y: w ? -1.2 : -.6, s: w ? .55 : .7 }, { x: w ? 2.2 : 5, y: w ? -1.4 : -.9, s: w ? .5 : .65 }];
-};
+const mob = () => innerWidth < 700;
+const home = () => { const w = mob();
+  return [{ x: w ? 0 : 1.6, y: w ? .6 : 0, z: 0, s: w ? .9 : 1 }, { x: w ? -2.2 : -2.4, y: w ? -1.2 : -.6, z: -.5, s: w ? .55 : .7 }, { x: w ? 2.2 : 5, y: w ? -1.4 : -.9, z: -1, s: w ? .5 : .65 }]; };
 let H = home();
-cans.forEach((c, i) => { c.scale.setScalar(H[i].s); });
 
-// intro: cans lie on their side off-screen right, roll in (spin around own axis), then stand up with a bounce
-const rollIn = () => {
-  const tl = gsap.timeline({ delay: .2 });
-  cans.forEach((c, i) => {
-    const h = H[i]; const dist = 12 + i * 3;
-    c.position.set(h.x + dist, h.y - 1.2, -i * .5); c.rotation.set(0, 0, Math.PI / 2);
-    tl.to(c.position, { x: h.x, duration: 1.4, ease: "power2.out" }, i * .18)
-      .to(c.rotation, { x: -dist / (1 * h.s), duration: 1.4, ease: "power2.out" }, i * .18) // rolling: angle = distance / radius
-      .to(c.rotation, { z: i === 0 ? -.12 : (i === 1 ? .18 : -.22), x: 0, duration: .7, ease: "back.out(2.2)" }, 1.3 + i * .18)
-      .to(c.position, { y: h.y, duration: .7, ease: "back.out(2.2)" }, 1.3 + i * .18);
+// motion model: scroll writes TARGET values, the render loop eases SHOWN toward them every frame (never jumps)
+const T = H.map(h => ({ ...h, spin: 0 })), S = T.map(t => ({ ...t }));
+const intro = cans.map(() => ({ dx: 0, roll: 0, rz: 0, lift: 0 }));   // additive intro offsets (independent of scroll)
+const bump = { y: 0 }, flip = { v: 0 };
+
+const lean = [-.12, .18, -.22];
+if (!reduce) {
+  cans.forEach((c, i) => { const d = 12 + i * 3; Object.assign(intro[i], { dx: d, roll: -d / H[i].s, rz: Math.PI / 2 - lean[i], lift: -1.2 }); });
+  const tl = gsap.timeline({ delay: .3 });
+  intro.forEach((o, i) => {
+    tl.to(o, { dx: 0, roll: 0, duration: 1.8, ease: "power3.out" }, i * .22)                // roll in: angle = distance / radius
+      .to(o, { rz: 0, lift: 0, duration: 1, ease: "back.out(1.6)" }, 1.45 + i * .22);       // stand up with a soft bounce
   });
-  return tl;
-};
-if (reduce) cans.forEach((c, i) => { c.position.set(H[i].x, H[i].y, -i * .5); c.rotation.set(0, 0, 0); }); else rollIn();
+}
+
+// one master timeline across the story: 1 unit = one screen of scrolling
+const vh = () => innerHeight;
+function build() {
+  const w = mob();
+  return gsap.timeline({ defaults: { ease: "sine.inOut" }, scrollTrigger: { trigger: ".story", start: "top bottom", endTrigger: ".flav", end: "top top", scrub: true, invalidateOnRefresh: true } })
+    .to(T[0], { spin: Math.PI * 4, ease: "none", duration: 4 }, 0)
+    // side cans drift back and away slowly, they don't shoot off
+    .to(T[1], { x: () => mob() ? -6 : -10, y: 2.5, z: -2, duration: .9, ease: "sine.in" }, 0)
+    .to(T[2], { x: () => mob() ? 6 : 12, y: 2, z: -2.5, duration: .9, ease: "sine.in" }, 0)
+    ;
+}
+// the hero can's place is decided by whichever section is active; the loop glides it there
+let mode = "hero";
+function heroTarget() {
+  const w = mob(), h = H[0];
+  if (mode === "hero") return { x: h.x, y: h.y, s: h.s };
+  if (mode === "flav") return { x: w ? 0 : 3, y: w ? 1.9 : 0, s: w ? .5 : 1.15 };
+  return { x: w ? 0 : (mode === "c1" ? -2.6 : 2.6), y: w ? 1.6 : 0, s: w ? .68 : 1.15 };
+}
+[[".hero", "hero"], ...[...document.querySelectorAll(".story .step")].map((el, i) => [el, "c" + i]), [".flav", "flav"]].forEach(([el, m]) =>
+  ScrollTrigger.create({ trigger: el, start: "top 70%", end: "bottom 70%", onToggle: st => { if (st.isActive) mode = m; } }));
+if (!reduce) {
+  const lenis = new Lenis({ lerp: .09 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  build();
+}
 
 // idle float + mouse tilt
 let mx = 0, my = 0;
 addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-
-// scroll story: hero can moves to the side and spins; side cans fly away; cards fade in
 const hero = cans[0];
-const spin = { y: 0 }, flip = { v: 0 };
-ScrollTrigger.create({ trigger: ".story", start: "top bottom", end: "bottom top", scrub: 1,
-  onUpdate: s => { spin.y = s.progress * Math.PI * 4; } });
-gsap.timeline({ scrollTrigger: { trigger: ".story", start: "top bottom", end: "top top", scrub: 1 } })
-  .to(cans[1].position, { x: -9, y: -4 }, 0).to(cans[2].position, { x: 10, y: -4 }, 0)
-  .to(hero.position, { x: () => innerWidth < 700 ? 0 : 2.6, y: 0 }, 0).to(hero.scale, { x: 1.15, y: 1.15, z: 1.15 }, 0);
-document.querySelectorAll(".story .card").forEach((card, i) => {
-  gsap.timeline({ scrollTrigger: { trigger: card.parentElement, start: "top 60%", end: "bottom 40%", scrub: true } })
-    .fromTo(card, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .3 }).to(card, { opacity: 0, y: -60, duration: .3 }, .7);
-  if (i === 1) gsap.to(hero.position, { x: () => innerWidth < 700 ? 0 : -2.6, scrollTrigger: { trigger: card.parentElement, start: "top 60%", end: "top 10%", scrub: 1 } });
-  if (i === 2) gsap.to(hero.position, { x: () => innerWidth < 700 ? 0 : 2.6, scrollTrigger: { trigger: card.parentElement, start: "top 60%", end: "top 10%", scrub: 1 } });
+document.querySelectorAll(".story .card").forEach(card => {
+  gsap.timeline({ scrollTrigger: { trigger: card.parentElement, start: "top 75%", end: "bottom 75%", scrub: true } })
+    .fromTo(card, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .3, ease: "power2.out" }).to(card, { opacity: 0, y: -50, duration: .3, ease: "power2.in" }, .7);
 });
-gsap.timeline({ scrollTrigger: { trigger: ".flav", start: "top bottom", end: "top top", scrub: 1 } })
-  .to(hero.position, { x: () => innerWidth < 700 ? 0 : 3, y: () => innerWidth < 700 ? -3.1 : 0 }, 0)
-  .to(hero.scale, { x: () => innerWidth < 700 ? .62 : 1.15, y: () => innerWidth < 700 ? .62 : 1.15, z: () => innerWidth < 700 ? .62 : 1.15 }, 0);
 
 // flavour picker: re-labels the hero can + re-themes the page
 const pick = document.querySelector(".pick");
@@ -187,24 +201,29 @@ function setFlavour(i) {
   if (reduce) { hero.userData.side.map = tex[i]; return; }
   gsap.to(flip, { v: "+=" + Math.PI * 2, duration: 1.1, ease: "back.inOut(1.4)" });
   gsap.delayedCall(.45, () => { hero.userData.side.map = tex[i]; hero.userData.side.needsUpdate = true; });
-  gsap.fromTo(hero.position, { y: hero.position.y }, { y: hero.position.y + .6, duration: .3, yoyo: true, repeat: 1, ease: "power2.out" });
+  gsap.fromTo(bump, { y: 0 }, { y: .6, duration: .35, yoyo: true, repeat: 1, ease: "sine.out" });
 }
 pick.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFlavour(+b.dataset.i); });
 
 // render loop
-const clock = new THREE.Clock();
+const clock = new THREE.Clock(); let prev = 0;
 function loop() {
-  const t = clock.getElapsedTime();
+  const t = clock.getElapsedTime(), dt = Math.min(.05, t - prev); prev = t;
+  const k = 1 - Math.exp(-dt * 6);                                  // frame-rate independent easing
   cans.forEach((c, i) => {
-    if (i === 0) { c.rotation.y += ((spin.y + flip.v + mx * .8 + t * .15) - c.rotation.y) * .12; }
-    c.position.y += Math.sin(t * 1.4 + i) * .0015;
+    const tg = T[i], sh = S[i], o = intro[i];
+    if (i === 0 && !reduce) Object.assign(tg, heroTarget());
+    for (const key in tg) sh[key] += (tg[key] - sh[key]) * (i === 0 && key !== "spin" ? k * .55 : k);
+    c.position.set(sh.x + o.dx, sh.y + o.lift + Math.sin(t * 1.3 + i * 2) * .06 + (i ? 0 : bump.y), sh.z);
+    c.scale.setScalar(sh.s);
+    c.rotation.set(o.roll + (i ? 0 : my * .15), (i ? t * .25 + i : sh.spin + flip.v + mx * .6 + t * .15), lean[i] + o.rz);
   });
-  cam.position.x += (mx * .8 - cam.position.x) * .05; cam.position.y += (-my * .5 - cam.position.y) * .05; cam.lookAt(0, 0, 0);
+  cam.position.x += (mx * .8 - cam.position.x) * k * .6; cam.position.y += (-my * .5 - cam.position.y) * k * .6; cam.lookAt(0, 0, 0);
   renderer.render(scene, cam); requestAnimationFrame(loop);
 }
 document.fonts.ready.then(() => { tex.forEach((t, i) => { tex[i] = labelTexture(FLAVOURS[i]); }); cans.forEach((c, i) => { c.userData.side.map = labelTexture(FLAVOURS[i === 0 ? 0 : i]); c.userData.side.needsUpdate = true; }); });
 loop();
-addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); H = home(); ScrollTrigger.refresh(); });
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); H = home(); if (reduce) H.forEach((h, i) => Object.assign(T[i], h)); ScrollTrigger.refresh(); });
 </script>
 </body>
 </html>
