@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kicks Grid — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept sneaker store: a 3D wall of sneakers that tilts with your cursor, ripples as you scroll, re-sorts itself when you filter and flies a pair to the front when you pick it. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+<style>
+  :root{--bg:#111;--ink:#fff}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+  canvas.gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;cursor:default}
+  header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4vw;background:linear-gradient(#111 30%,transparent)}
+  header b{font:800 20px/1 Unbounded;letter-spacing:-.02em}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .filters button{font:500 13px/1 Inter;padding:10px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(17,17,17,.6);color:#fff;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s,color .3s}
+  .filters button[aria-pressed=true]{background:#fff;color:#111}
+  .bag{font:500 13px/1 Inter;padding:10px 16px;border-radius:99px;background:#fff;color:#111;white-space:nowrap}
+  .spacer{position:relative;z-index:1;pointer-events:none}
+  .fade{position:fixed;inset:auto 0 0 0;height:60vh;z-index:4;pointer-events:none;background:linear-gradient(transparent,rgba(17,17,17,.92) 70%)}
+  .intro{position:fixed;left:4vw;bottom:6vh;z-index:5;max-width:420px;pointer-events:none;transition:opacity .5s}
+  .intro h1{font:800 clamp(34px,4.6vw,72px)/.92 Unbounded;margin:0;letter-spacing:-.04em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  .intro p{opacity:.7;line-height:1.6;margin:14px 0 0}
+  .detail{position:fixed;right:4vw;top:50%;transform:translateY(-50%);z-index:15;width:min(360px,38vw);opacity:0;pointer-events:none}
+  .detail small{opacity:.6;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+  .detail h2{font:800 clamp(30px,3.2vw,48px)/1 Unbounded;margin:10px 0 12px;letter-spacing:-.03em}
+  .detail p{opacity:.75;line-height:1.6;margin:0 0 18px}
+  .sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px}
+  .sizes button{font:500 13px/1 Inter;padding:12px 0;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;cursor:pointer}
+  .sizes button[aria-pressed=true]{background:#fff;color:#111}
+  .detail .row{display:flex;gap:10px}
+  .detail .add{flex:1;font:800 14px/1 Unbounded;padding:16px;border-radius:99px;border:0;background:#fff;color:#111;cursor:pointer}
+  .detail .x{font:500 14px/1 Inter;padding:16px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer}
+  .detail .price{font:500 22px/1 Unbounded;margin-bottom:16px}
+  footer{position:relative;z-index:1;padding:14vh 4vw 6vh;font-size:13px;opacity:.6;line-height:1.7;background:linear-gradient(transparent,#111 50%)}
+  @media (max-width:760px){
+    header{flex-wrap:wrap}.filters{order:3;width:100%;justify-content:flex-start}
+    .detail{left:5vw;right:5vw;width:auto;top:auto;bottom:4vh;transform:none;background:rgba(17,17,17,.9);padding:20px;border-radius:16px;backdrop-filter:blur(10px)}
+    .detail p{display:none}.detail h2{font-size:26px}
+    .intro{bottom:9vh}
+  }
+</style>
+</head>
+<body>
+<canvas class="gl" aria-hidden="true"></canvas>
+<header><b>KICKS/GRID</b><nav class="filters" aria-label="Filter"></nav><span class="bag">Bag · <span data-n>0</span></span></header>
+<div class="fade"></div><div class="intro"><h1>Twenty-four pairs. One wall.</h1><p>Tilt it with your cursor, scroll to ride it, pick a pair to bring it close.</p></div>
+<div class="spacer"></div>
+<aside class="detail" aria-live="polite"><small data-cat></small><h2 data-name></h2><p data-desc></p><div class="price" data-price></div><div class="sizes" role="group" aria-label="Size"></div><div class="row"><button class="add">Add to bag</button><button class="x">Back</button></div></aside>
+<footer data-credit></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import * as THREE from "three";
+import { smooth, loop, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
+const lenis = smooth(); credit("Kicks Grid"); ready();
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+
+// ---------- the catalogue ----------
+const CATS = ["Runner", "Court", "Trail"];
+const NAMES = ["Glide", "Halo", "Ridge", "Ember", "Static", "Drift", "Pace", "Kite", "Summit", "Loft", "Arc", "Volt", "Mesa", "Flux", "Orbit", "Tide", "Grit", "Nova", "Slate", "Pulse", "Crest", "Rally", "Dune", "Echo"];
+const PAL = [["#f2f2ee", "#ff5a36", "#1d1d1d"], ["#1d1d1f", "#e8ff3a", "#f2f2ee"], ["#2f6df6", "#ffffff", "#ffd23f"], ["#e9e1d3", "#2b6e4f", "#b9542f"], ["#ff6fa8", "#f2f2ee", "#3a2bd6"], ["#8fb8a8", "#1d1d1d", "#f2f2ee"], ["#f5c400", "#1d1d1d", "#ffffff"], ["#7a2fd6", "#ffb347", "#f2f2ee"]];
+const SH = NAMES.map((n, i) => ({ name: n, cat: CATS[i % 3], pal: PAL[(i * 5) % PAL.length], price: 90 + ((i * 37) % 9) * 10, bg: ["#ecebe7", "#e3e6ea", "#efe7dd", "#e6ece4"][i % 4] }));
+
+// draw a generic sneaker side-on (no real brand marks)
+function drawShoe(g, W, H, s) {
+  const [up, acc, sole] = s.pal, cat = s.cat;
+  g.fillStyle = s.bg; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W * .5, H * .48); const k = W / 520; g.scale(k, k);
+  const hi = cat === "Court" ? 1 : 0, trail = cat === "Trail" ? 1 : 0;
+  // shadow
+  g.fillStyle = "rgba(0,0,0,.12)"; g.beginPath(); g.ellipse(0, 112, 210, 16, 0, 0, Math.PI * 2); g.fill();
+  // sole
+  g.fillStyle = sole; g.beginPath();
+  g.moveTo(-215, 60); g.quadraticCurveTo(-225, 100, -180, 104); g.lineTo(190, 104); g.quadraticCurveTo(232, 100, 222, 58); g.closePath(); g.fill();
+  g.fillStyle = "rgba(255,255,255,.9)"; g.fillRect(-212, 60, 430, 18 + trail * 8);
+  if (trail) { g.fillStyle = sole; for (let x = -190; x < 200; x += 26) { g.beginPath(); g.moveTo(x, 104); g.lineTo(x + 10, 116); g.lineTo(x + 20, 104); g.fill(); } }
+  // upper
+  g.fillStyle = up; g.beginPath();
+  g.moveTo(-210, 62); g.quadraticCurveTo(-214, -20 - hi * 60, -170, -40 - hi * 80);
+  g.lineTo(-90, -46 - hi * 80); g.quadraticCurveTo(-60, -10, 10, -14); g.quadraticCurveTo(120, -20, 200, 30); g.quadraticCurveTo(225, 48, 218, 62); g.closePath(); g.fill();
+  g.strokeStyle = "rgba(0,0,0,.15)"; g.lineWidth = 3; g.stroke();
+  // toe cap + heel tab
+  g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.moveTo(120, -8); g.quadraticCurveTo(200, 10, 216, 60); g.lineTo(130, 60); g.quadraticCurveTo(110, 30, 120, -8); g.fill();
+  g.fillStyle = acc; g.beginPath(); g.moveTo(-212, 62); g.quadraticCurveTo(-216, 0 - hi * 40, -186, -30 - hi * 70); g.lineTo(-160, -30 - hi * 70); g.quadraticCurveTo(-180, 10, -170, 62); g.fill();
+  // side panel: one soft wave band + a round badge (deliberately not any real brand's mark)
+  g.fillStyle = acc; g.beginPath(); g.moveTo(-150, 46); g.bezierCurveTo(-90, 10, -30, 56, 40, 22); g.bezierCurveTo(90, 0, 130, 30, 170, 44);
+  g.lineTo(176, 58); g.bezierCurveTo(120, 46, 90, 24, 40, 42); g.bezierCurveTo(-30, 72, -90, 30, -150, 60); g.closePath(); g.fill();
+  g.beginPath(); g.arc(-120, 0 - hi * 30, 13, 0, Math.PI * 2); g.fill(); g.fillStyle = up; g.beginPath(); g.arc(-120, 0 - hi * 30, 5, 0, Math.PI * 2); g.fill();
+  // laces
+  g.strokeStyle = sole === "#1d1d1d" ? "#f2f2ee" : "#1d1d1d"; g.lineWidth = 5; g.lineCap = "round";
+  for (let i = 0; i < 5; i++) { const x = -70 + i * 30, y = -34 + i * 6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 22, y + 8); g.stroke(); }
+  g.restore();
+  g.fillStyle = "#111"; g.font = `800 ${W * .07}px Unbounded, Arial Black, sans-serif`; g.textBaseline = "top"; g.fillText(s.name.toUpperCase(), W * .07, H * .78);
+  g.font = `500 ${W * .045}px Inter, Arial, sans-serif`; g.globalAlpha = .6; g.fillText(`${s.cat} · $${s.price}`, W * .07, H * .88); g.globalAlpha = 1;
+}
+
+// ---------- three ----------
+const canvas = document.querySelector("canvas.gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x111111);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 200);
+const wall = new THREE.Group(); scene.add(wall);
+const CW = 1.6, CH = 2, GAP = .22;
+const cards = SH.map((s, i) => {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 640; drawShoe(c.getContext("2d"), 512, 640, s);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  m.userData = { i, c, tex, p: new THREE.Vector3(0, 0, -6), t: new THREE.Vector3(), lift: 0, liftT: 0, show: 0, showT: 1, rot: 0 };
+  wall.add(m); return m;
+});
+document.fonts.ready.then(() => cards.forEach(m => { drawShoe(m.userData.c.getContext("2d"), 512, 640, SH[m.userData.i]); m.userData.tex.needsUpdate = true; }));
+
+let COLS = 6, filter = "All", gridH = 0;
+function layout() {
+  COLS = innerWidth < 760 ? 3 : innerWidth < 1100 ? 4 : 6;
+  const vis = cards.filter(m => filter === "All" || SH[m.userData.i].cat === filter);
+  const rows = Math.ceil(vis.length / COLS); gridH = rows * (CH + GAP);
+  vis.forEach((m, j) => { const c = j % COLS, r = Math.floor(j / COLS);
+    m.userData.t.set((c - (COLS - 1) / 2) * (CW + GAP), -r * (CH + GAP), 0); m.userData.showT = 1; m.userData.delay = j * .03; });
+  cards.forEach(m => { if (!vis.includes(m)) { m.userData.showT = 0; } });
+  // page height so scrolling rides the whole wall
+  document.querySelector(".spacer").style.height = Math.max(innerHeight, ((rows - 1) * (CH + GAP) - 1) * pxPerUnit() + innerHeight * .55) + "px";
+  ScrollTrigger.refresh();
+}
+const pxPerUnit = () => innerHeight / (2 * camZ() * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+const camZ = () => innerWidth < 760 ? 23.5 : 15.5;
+function size() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); layout(); }
+
+// filters
+const fl = document.querySelector(".filters");
+fl.innerHTML = ["All", ...CATS].map((c, i) => `<button aria-pressed="${i === 0}">${c}</button>`).join("");
+fl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { if (sel) closeDetail(); filter = b.textContent; fl.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b)); layout(); lenis?.scrollTo(0, { duration: 1 }) ?? scrollTo(0, 0); }));
+
+// pointer: tilt + hover + click
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9);
+let tx = 0, ty = 0, tiltX = 0, tiltY = 0, hover = null, sel = null, down = null;
+addEventListener("pointermove", e => { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); tx = mouse.x; ty = mouse.y; });
+canvas.addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
+canvas.addEventListener("pointerup", e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return; down = null;
+  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(cards.filter(m => m.userData.show > .5))[0];
+  if (hit && hit.object !== sel) openDetail(hit.object); else if (sel) closeDetail(); });
+
+// detail
+const fade = document.querySelector(".fade");
+const det = document.querySelector(".detail"), intro = document.querySelector(".intro");
+const sizes = det.querySelector(".sizes"); sizes.innerHTML = [7, 8, 9, 10, 11].map((n, i) => `<button aria-pressed="${i === 2}">${n}</button>`).join("");
+sizes.addEventListener("click", e => { const b = e.target.closest("button"); if (b) sizes.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b)); });
+let bagN = 0;
+det.querySelector(".add").addEventListener("click", () => { bagN++; document.querySelector("[data-n]").textContent = bagN; gsap.fromTo(".bag", { scale: 1.15 }, { scale: 1, duration: .6, ease: "elastic.out(1,.4)" }); });
+det.querySelector(".x").addEventListener("click", () => closeDetail());
+addEventListener("keydown", e => e.key === "Escape" && closeDetail());
+function openDetail(m) {
+  sel = m; const s = SH[m.userData.i];
+  det.querySelector("[data-cat]").textContent = s.cat; det.querySelector("[data-name]").textContent = s.name;
+  det.querySelector("[data-price]").textContent = "$" + s.price;
+  det.querySelector("[data-desc]").textContent = { Runner: "Light foam, a rocker sole and a knit upper that breathes. Built for long, easy miles.", Court: "A padded high collar and a flat cupsole with plenty of grip for quick cuts.", Trail: "Deep lugs, a rock plate and a gusseted tongue that keeps the grit out." }[s.cat];
+  gsap.to(det, { opacity: 1, duration: .5, ease: "power2.out" }); det.style.pointerEvents = "auto"; intro.style.opacity = 0;
+}
+function closeDetail() { if (!sel) return; sel = null; gsap.to(det, { opacity: 0, duration: .3 }); det.style.pointerEvents = "none"; }
+
+size(); addEventListener("resize", size);
+let lastY = scrollY, vel = 0, sy = 0, intro0 = 0;
+loop((dt, t) => {
+  const v = (scrollY - lastY) / Math.max(dt, 1 / 120); lastY = scrollY; vel = ease(vel, reduce ? 0 : v, dt, 5);
+  tiltX = ease(tiltX, reduce ? 0 : ty * .12, dt, 4); tiltY = ease(tiltY, reduce ? 0 : tx * .18, dt, 4);
+  intro0 = ease(intro0, 1, dt, 1.4);
+  const wy = scrollY / pxPerUnit();                     // how far down the wall we've scrolled, in world units
+  sy = ease(sy, wy, dt, 10);
+  camera.position.set(0, 0, camZ()); camera.lookAt(0, 0, 0);
+  wall.rotation.set(-.28 + tiltX + (1 - intro0) * -.6, tiltY, 0);
+  wall.position.set(0, sy + (innerWidth < 760 ? 1.5 : 2.2), 0);
+  if (!sel) intro.style.opacity = clamp(1 - scrollY / 300, 0, 1);
+  fade.style.opacity = sel ? 0 : clamp(1 - scrollY / 300, 0, 1);
+  // hover
+  ray.setFromCamera(mouse, camera);
+  const h = sel ? null : ray.intersectObjects(cards.filter(m => m.userData.show > .5))[0]?.object || null;
+  if (h !== hover) { hover = h; canvas.style.cursor = h ? "pointer" : "default"; }
+  cards.forEach(m => {
+    const u = m.userData;
+    u.show = ease(u.show, u.showT, dt, 5);
+    u.liftT = m === hover ? 1 : 0; u.lift = ease(u.lift, u.liftT, dt, 8);
+    let x = u.t.x, y = u.t.y, z = u.t.z;
+    // scroll ripple: cards bow in depth with scroll speed, a wave across the columns
+    z += Math.sin(x * .7 + y * .4 + t * 2) * Math.min(Math.abs(vel) * .0012, .9);
+    z += u.lift * .6 - (1 - u.show) * 4;
+    y -= (1 - u.show) * 1.5;
+    let s = (1 - u.lift * -.06) * (.4 + u.show * .6), rx = (1 - u.show) * -1.2, ry = 0;
+    if (m === sel) {   // fly to the front, centred in the free half of the screen
+      const inv = wall.matrixWorld.clone().invert();
+      const target = new THREE.Vector3(innerWidth < 760 ? 0 : -1.7, innerWidth < 760 ? 1.1 : 0, camZ() - (innerWidth < 760 ? 11 : 9)).applyMatrix4(inv);
+      x = target.x; y = target.y; z = target.z; s = 1; rx = -wall.rotation.x; ry = -wall.rotation.y + Math.sin(t * 1.2) * .12;
+    }
+    const k = m === sel ? 6 : 7;
+    u.p.x = ease(u.p.x, x, dt, k); u.p.y = ease(u.p.y, y, dt, k); u.p.z = ease(u.p.z, z, dt, k);
+    m.position.copy(u.p); m.scale.setScalar(ease(m.scale.x, s, dt, 8));
+    m.rotation.x = ease(m.rotation.x, rx, dt, 6); m.rotation.y = ease(m.rotation.y, ry, dt, 6);
+    m.material.opacity = sel && m !== sel ? ease(m.material.opacity, .12, dt, 6) : ease(m.material.opacity, clamp(u.show * 1.4, 0, 1), dt, 6);
+    m.renderOrder = m === sel ? 10 : 0; m.visible = m.material.opacity > .01;
+  });
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
