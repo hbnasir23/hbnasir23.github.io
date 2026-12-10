@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Jewels — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept jewellery site for a made-up brand: a 3D ring with a refractive gem over a water surface that ripples under your cursor. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+  :root{--gold:#d4af37;--ink:#f3efe6;--mute:#9b968a}
+  body{background:#0d0f14;color:var(--ink);font-family:"Jost",sans-serif;font-weight:300}
+  canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:24px 5vw}
+  header b{font:400 italic 26px/1 "Bodoni Moda",serif}
+  header nav{display:flex;gap:28px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  header a{text-decoration:none}
+  main{position:relative;z-index:2}
+  .hero{height:100vh;display:flex;align-items:flex-end;justify-content:space-between;padding:0 5vw 9vh;pointer-events:none}
+  .hero h1{font:400 clamp(56px,9vw,160px)/.9 "Bodoni Moda",serif;margin:0;letter-spacing:-.02em}
+  .hero h1 em{color:var(--gold)}
+  .hero p{max-width:30ch;line-height:1.7;margin:0;color:#cfc9bc}
+  .stone{min-height:110vh;display:flex;align-items:center;padding:0 5vw}
+  .stone .card{max-width:400px}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .stone h2{font:400 clamp(44px,5.4vw,92px)/.95 "Bodoni Moda",serif;margin:14px 0 18px}
+  .stone p{line-height:1.7;color:#cfc9bc;margin:0 0 26px}
+  .picks{display:flex;gap:12px;flex-wrap:wrap}
+  .picks button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);cursor:pointer;font:400 12px/1 "Jost";letter-spacing:.12em;text-transform:uppercase;padding:6px}
+  .picks i{width:40px;height:40px;transform:rotate(45deg);border-radius:6px;border:1px solid rgba(255,255,255,.4);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+  .picks button[aria-pressed="true"] i{transform:rotate(45deg) scale(1.25);border-color:#fff;box-shadow:0 0 24px currentColor}
+  .coll{padding:16vh 5vw;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;background:linear-gradient(transparent,#0d0f14 12%)}
+  .coll h2{grid-column:1/-1;font:400 clamp(40px,5vw,84px)/1 "Bodoni Moda",serif;margin:0 0 4vh}
+  .piece{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:radial-gradient(120% 90% at 50% 30%,#232838,#11131a);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;cursor:pointer;isolation:isolate}
+  .piece svg{position:absolute;inset:12% 18% auto;width:64%;z-index:-1;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+  .piece:hover svg{transform:translateY(-6px) rotate(-6deg) scale(1.04)}
+  .piece b{font:400 26px/1.1 "Bodoni Moda",serif}
+  .piece span{font-size:13px;color:var(--mute);margin-top:6px}
+  .ripple{position:absolute;border-radius:50%;border:1px solid rgba(212,175,55,.8);pointer-events:none;transform:translate(-50%,-50%);z-index:-1}
+  footer{position:relative;z-index:2;background:#0d0f14;padding:10vh 5vw 8vh;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;border-top:1px solid #1d212b}
+  footer p{font:400 italic clamp(36px,5vw,80px)/1 "Bodoni Moda",serif;margin:0}
+  footer span{font-size:13px;color:var(--mute);line-height:1.7}
+  @media (max-width:760px){header nav{display:none}.hero{flex-direction:column;align-items:start;justify-content:flex-end;gap:18px}.coll{grid-template-columns:1fr}.stone{align-items:flex-end;padding-bottom:10vh;min-height:100vh}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><b>Orbit</b><nav><a href="#stone">Stones</a><a href="#coll">Collection</a></nav></header>
+<main>
+  <section class="hero"><h1 data-reveal="words">Light, <em>held</em> still.</h1><p>Solitaire rings in recycled gold. Move across the water and watch it catch the light.</p></section>
+  <section class="stone" id="stone"><div class="card"><span class="eyebrow">Choose a stone</span><h2 data-reveal="words">Four stones, one setting.</h2>
+    <p>Each stone is cut with 57 facets, then set by hand in a four-claw crown. The band is 18k gold from recycled sources.</p>
+    <div class="picks" role="group" aria-label="Stone"></div></div></section>
+</main>
+<section class="coll" id="coll" aria-label="Collection" style="position:relative;z-index:2">
+  <h2 data-reveal="words">The collection</h2>
+</section>
+<footer><p>Orbit.</p><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile } from "../kit/kit.js";
+smooth(); credit("Orbit");
+
+const STONES = [["Diamond", "#ffffff", 0x000000], ["Sapphire", "#3a6dff", 0x0a1a66], ["Emerald", "#1fbf7a", 0x05391f], ["Ruby", "#ff2d55", 0x4a0010]];
+
+// ---------- collection cards (SVG rings) + ripple hover ----------
+const coll = document.querySelector(".coll");
+const PIECES = [["Halo", "Diamond · 1.0 ct", "#fff"], ["Nova", "Sapphire · 0.8 ct", "#3a6dff"], ["Fern", "Emerald · 0.9 ct", "#1fbf7a"], ["Ember", "Ruby · 0.7 ct", "#ff2d55"], ["Twin", "Two diamonds", "#fff"], ["Eclipse", "Black spinel", "#5a5f70"]];
+coll.insertAdjacentHTML("beforeend", PIECES.map(([n, s, c], i) => `<div class="piece" data-reveal tabindex="0"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".5" stop-color="#c9982e"/><stop offset="1" stop-color="#8a6417"/></linearGradient></defs>
+  <ellipse cx="100" cy="128" rx="62" ry="58" fill="none" stroke="url(#g${n})" stroke-width="12"/><path d="M78 64 L100 40 L122 64 L100 92 Z" fill="${c}" opacity=".9"/><path d="M78 64 L122 64 L100 92 Z" fill="#000" opacity=".25"/><path d="M90 52 L100 40 L104 60 Z" fill="#fff" opacity=".7"/></svg><b>${n}</b><span>${s} · from $${[2400, 1850, 1990, 1700, 3100, 1450][i].toLocaleString()}</span></div>`).join(""));
+reveals(); ready();
+coll.querySelectorAll(".piece").forEach(p => {
+  let last = 0;
+  p.addEventListener("pointermove", e => { const now = performance.now(); if (now - last < 90 || reduce) return; last = now;
+    const r = p.getBoundingClientRect(), d = document.createElement("i"); d.className = "ripple"; d.style.left = e.clientX - r.left + "px"; d.style.top = e.clientY - r.top + "px"; p.appendChild(d);
+    gsap.fromTo(d, { width: 0, height: 0, opacity: .9 }, { width: 260, height: 260, opacity: 0, duration: 1.4, ease: "expo.out", onComplete: () => d.remove() }); });
+});
+
+// ---------- scene ----------
+const cv = document.getElementById("gl");
+const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), .02).texture;
+const cam = new THREE.PerspectiveCamera(32, 1, .1, 100); cam.position.set(0, 0, 10);
+
+// water: full-screen shader plane behind the ring; ripples spawn where the pointer moves
+const MAXR = 24;
+const ripples = Array.from({ length: MAXR }, () => new THREE.Vector3(0, 0, -99));   // x, y (uv), start time
+const water = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  depthWrite: false, depthTest: false,
+  uniforms: { t: { value: 0 }, rp: { value: ripples }, asp: { value: 1 }, tint: { value: new THREE.Color("#0d0f14") }, glow: { value: new THREE.Color("#ffffff") } },
+  vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader: `varying vec2 v;uniform float t;uniform vec3 rp[${MAXR}];uniform float asp;uniform vec3 tint;uniform vec3 glow;
+  void main(){
+    vec2 p=v; p.x*=asp; float h=0.;
+    for(int i=0;i<${MAXR};i++){ vec3 r=rp[i]; float age=t-r.z; if(age<0.||age>3.)continue;
+      vec2 c=r.xy; c.x*=asp; float d=distance(p,c); float front=age*.32;
+      h+=sin((d-front)*60.)*exp(-pow((d-front)*9.,2.))*exp(-age*1.3)*.6; }
+    // gentle standing swell so it's never dead still
+    h+=sin(p.x*7.+t*.6)*sin(p.y*9.-t*.5)*.05;
+    float l=.5+h; vec3 col=tint*1.6+glow*pow(max(0.,h),1.5)*.55+vec3(.04,.05,.07)*(1.-v.y);
+    col*=1.-.45*length(v-vec2(.5,.45));
+    gl_FragColor=vec4(col,1.);
+  }` }));
+water.frustumCulled = false; water.renderOrder = -1; scene.add(water);
+
+// the ring: gold band + crown + faceted gem
+const gold = new THREE.MeshPhysicalMaterial({ color: 0xd4af37, metalness: 1, roughness: .16, clearcoat: .6 });
+const ring = new THREE.Group(); scene.add(ring);
+const band = new THREE.Mesh(new THREE.TorusGeometry(1.15, .13, 48, 160), gold); ring.add(band);
+const crown = new THREE.Mesh(new THREE.CylinderGeometry(.34, .18, .32, 24), gold); crown.position.y = 1.32; ring.add(crown);
+for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + Math.PI / 4; const claw = new THREE.Mesh(new THREE.CylinderGeometry(.035, .05, .5, 8), gold); claw.position.set(Math.cos(a) * .36, 1.58, Math.sin(a) * .36); claw.rotation.set(Math.sin(a) * .35, 0, -Math.cos(a) * .35); ring.add(claw); }
+// brilliant-ish cut: lathe with few segments -> facets
+const cut = [[0, -.55], [.62, .02], [.66, .1], [.42, .3], [0, .32]].map(([x, y]) => new THREE.Vector2(x, y));
+const gemGeo = new THREE.LatheGeometry(cut, 16).toNonIndexed(); gemGeo.computeVertexNormals();
+const gemMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0, transmission: 1, thickness: 1.2, ior: 2.4, dispersion: 5, iridescence: .6, specularIntensity: 1, envMapIntensity: 2.2, flatShading: true });
+const gem = new THREE.Mesh(gemGeo, gemMat); gem.position.y = 1.86; ring.add(gem);
+const spark = new THREE.PointLight(0xffffff, 6, 6); spark.position.set(1.5, 2.6, 2.4); scene.add(spark);
+
+// stone picker
+const picks = document.querySelector(".picks");
+picks.innerHTML = STONES.map(([n, c], i) => `<button aria-pressed="${i === 0}" data-i="${i}" style="color:${c}"><i style="background:linear-gradient(135deg,#fff,${c})"></i><span style="color:var(--ink)">${n}</span></button>`).join("");
+let gemTarget = new THREE.Color("#ffffff"), tintTarget = new THREE.Color("#0d0f14"), spinKick = 0;
+picks.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = STONES[+b.dataset.i];
+  picks.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  gemTarget = new THREE.Color(s[1]); tintTarget = new THREE.Color("#0d0f14").lerp(new THREE.Color(s[1]), .12); spinKick += Math.PI * 2; });
+
+// poses
+const POSE = { hero: { x: 1.9, y: -.25, s: 1.05, tilt: .35 }, stone: { x: 2.2, y: -.45, s: .95, tilt: .2 } };
+const MPOSE = { hero: { x: 0, y: .9, s: .62, tilt: .35 }, stone: { x: 0, y: 2.1, s: .5, tilt: .2 } };
+let pose = "hero";
+ScrollTrigger.create({ trigger: ".stone", start: "top 55%", end: "bottom 55%", onToggle: st => pose = st.isActive ? "stone" : "hero" });
+const R = eased({ x: 1.9, y: -.25, s: 1.05, tilt: .35, spin: 0 }, 3);
+
+// pointer -> ripples (uv space)
+let ri = 0, lastSpawn = 0, px = .5, py = .5, mx = 0, my = 0;
+function spawn(x, y, t) { ripples[ri].set(x, y, t); ri = (ri + 1) % MAXR; }
+addEventListener("pointermove", e => { px = e.clientX / innerWidth; py = 1 - e.clientY / innerHeight; mx = px - .5; my = py - .5; });
+function resize() { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); water.material.uniforms.asp.value = cam.aspect; }
+addEventListener("resize", resize); resize();
+let lx = .5, ly = .5, idle = 0;
+loop((dt, t) => {
+  water.material.uniforms.t.value = t;
+  const moved = Math.hypot(px - lx, py - ly);
+  if (!reduce && moved > .02 && t - lastSpawn > .06) { spawn(px, py, t); lastSpawn = t; lx = px; ly = py; idle = 0; }
+  idle += dt; if (!reduce && idle > 2.2) { spawn(.3 + Math.random() * .4, .3 + Math.random() * .4, t); idle = 0; }   // the odd drop when nobody's moving
+  Object.assign(R.t, (mobile() ? MPOSE : POSE)[pose]); R.t.spin = spinKick; R.step(dt);
+  ring.position.set(R.v.x, R.v.y + Math.sin(t * .9) * .08, 0); ring.scale.setScalar(R.v.s);
+  ring.rotation.set(R.v.tilt + my * .3, t * .35 + R.v.spin + mx * .6, .12);
+  gemMat.color.lerp(gemTarget, 1 - Math.exp(-dt * 4)); gemMat.attenuationColor = gemMat.color;
+  water.material.uniforms.tint.value.lerp(tintTarget, 1 - Math.exp(-dt * 3));
+  water.material.uniforms.glow.value.lerp(gemTarget, 1 - Math.exp(-dt * 3));
+  r.render(scene, cam);
+});
+</script>
+</body>
+</html>
