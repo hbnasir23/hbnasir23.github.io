@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crumb Bakery — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept bakery site for a made-up bakery: scattered polaroids of hand-drawn pastries you can throw around the table, with inertia and swing. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@500;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#f4ead8;--ink:#3a2414;--honey:#e3a857;--red:#c8553d;--mute:#8a6f58}
+  body{background:var(--bg);color:var(--ink);font-family:"Work Sans",sans-serif}
+  header{position:absolute;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;pointer-events:none}
+  header b{font:400 28px/1 "Caprasimo",serif;pointer-events:auto}
+  header span{font:700 22px/1 "Caveat",cursive;color:var(--red)}
+  .table{height:100vh;position:relative;overflow:hidden;touch-action:pan-y;
+    background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.35),transparent 60%),repeating-linear-gradient(90deg,rgba(58,36,20,.03) 0 2px,transparent 2px 7px),repeating-linear-gradient(0deg,rgba(58,36,20,.025) 0 2px,transparent 2px 9px),var(--bg)}
+  .title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:1}
+  .title h1{font:400 clamp(64px,12vw,210px)/.85 "Caprasimo",serif;margin:0;color:var(--ink)}
+  .title p{font:700 clamp(22px,2.4vw,34px)/1 "Caveat",cursive;color:var(--red);margin:14px 0 0}
+  .pol{position:absolute;left:0;top:0;width:var(--pw);background:#fffdf8;padding:12px 12px 0;box-shadow:0 1px 1px rgba(0,0,0,.08),0 12px 28px -10px rgba(58,36,20,.45);cursor:grab;user-select:none;touch-action:none;z-index:2;will-change:transform}
+  .pol:active{cursor:grabbing}
+  .pol .ph{aspect-ratio:1;overflow:hidden}
+  .pol .ph svg{width:100%;height:100%;display:block}
+  .pol figcaption{font:700 clamp(18px,1.6vw,26px)/1 "Caveat",cursive;text-align:center;padding:10px 0 14px}
+  .pol::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:22px;margin-left:-32px;background:rgba(227,168,87,.55);transform:rotate(-3deg)}
+  .hint{position:absolute;right:4vw;bottom:5vh;font:700 22px/1 "Caveat",cursive;color:var(--mute);z-index:1;pointer-events:none}
+  .menu{padding:16vh 4vw;display:grid;grid-template-columns:1fr 1.3fr;gap:5vw;background:var(--ink);color:var(--bg)}
+  .menu h2{font:400 clamp(48px,6vw,104px)/.9 "Caprasimo",serif;margin:0}
+  .menu h2 span{color:var(--honey)}
+  .menu .note{font:700 26px/1.2 "Caveat",cursive;color:var(--honey);margin-top:20px}
+  .menu ul{list-style:none;margin:0;padding:0}
+  .menu li{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed rgba(244,234,216,.3);font-size:18px}
+  .menu li i{flex:1;border-bottom:1px dotted rgba(244,234,216,.35);transform:translateY(-4px)}
+  .menu li b{font-weight:500}
+  .menu li small{display:block;font-size:13px;opacity:.6;margin-top:3px}
+  .visit{padding:14vh 4vw;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .visit h2{font:400 clamp(40px,5vw,84px)/.95 "Caprasimo",serif;margin:0}
+  .visit p{line-height:1.7;margin:0}
+  footer{padding:0 4vw 6vh;font-size:13px;color:var(--mute);line-height:1.7}
+  @media (max-width:760px){.pol{padding:8px 8px 0}.pol figcaption{font-size:16px;padding:6px 0 9px}.menu{grid-template-columns:1fr}.hint{bottom:3vh}}
+</style>
+</head>
+<body>
+<header><b>Crumb</b><span>open 7am · till sold out</span></header>
+<section class="table" aria-label="Today's bakes. Drag the photos around.">
+  <div class="title"><h1>Crumb.</h1><p>baked before you woke up</p></div>
+  <span class="hint">drag them around, throw them!</span>
+</section>
+<section class="menu" aria-label="Menu">
+  <div><h2 data-reveal="words">Today's <span>bakes.</span></h2><p class="note">everything's gone by 2pm, honestly</p></div>
+  <ul></ul>
+</section>
+<section class="visit" aria-label="Visit"><h2 data-reveal="words">Come say hi.</h2><p>12 Baker Lane, Clifton<br>Tue–Sun · 7am until we run out</p></section>
+<footer data-credit></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
+smooth(); credit("Crumb");
+
+// ---------- pastries drawn in SVG ----------
+const BG = ["#f6d9b8", "#e9e0f2", "#d9ecdf", "#fbe1d9", "#dfe8f3", "#f3ecd0", "#f6dfe6", "#e6efd9"];
+const BAKES = [
+  ["Butter croissant", 4.2, "Laminated for three days", () => `<path d="M30 120 Q50 60 100 56 Q150 60 170 120 Q150 110 140 130 Q120 96 100 96 Q80 96 60 130 Q50 110 30 120Z" fill="#d88a3a"/>${[50, 75, 100, 125, 150].map(x => `<path d="M${x} ${x === 100 ? 58 : 70} Q${x + (x - 100) * .1} 100 ${x} ${x === 100 ? 120 : 115}" stroke="#a75e22" stroke-width="4" fill="none"/>`).join("")}<path d="M60 76 Q100 62 140 76" stroke="#f2b46b" stroke-width="6" fill="none" opacity=".7"/>`],
+  ["Cinnamon knot", 4.8, "Cardamom sugar on top", () => `<circle cx="100" cy="100" r="58" fill="#c97b3a"/>${[46, 34, 22, 10].map((r, i) => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="${i % 2 ? "#e9a35a" : "#8f4f22"}" stroke-width="7"/>`).join("")}<path d="M60 70 Q100 50 140 70 Q120 96 140 130 Q100 150 60 130 Q80 100 60 70" fill="none" stroke="#fff6e6" stroke-width="5" opacity=".85"/>`],
+  ["Sourdough loaf", 9, "48-hour ferment", () => `<ellipse cx="100" cy="112" rx="72" ry="50" fill="#b9733a"/><ellipse cx="100" cy="104" rx="66" ry="40" fill="#cf8a48"/><path d="M50 96 Q100 70 150 100" stroke="#f3d9ae" stroke-width="7" fill="none"/>${[60, 80, 100, 120, 140].map(x => `<circle cx="${x}" cy="${118 + Math.sin(x) * 6}" r="2" fill="#f6e6c6"/>`).join("")}`],
+  ["Pistachio éclair", 5.5, "Sicilian pistachio cream", () => `<rect x="28" y="84" width="144" height="44" rx="22" fill="#d39a5a"/><rect x="34" y="76" width="132" height="22" rx="11" fill="#9bc16a"/>${Array.from({ length: 14 }, (_, i) => `<circle cx="${42 + i * 9}" cy="${80 + (i % 3) * 4}" r="2.5" fill="#5e8a3a"/>`).join("")}`],
+  ["Strawberry tart", 6, "Vanilla custard, local berries", () => `<path d="M30 110 L50 150 L150 150 L170 110Z" fill="#d79a52"/><ellipse cx="100" cy="110" rx="70" ry="18" fill="#fff0c9"/>${[[70, 104], [96, 100], [122, 104], [84, 114], [110, 114], [140, 110], [58, 112]].map(([x, y]) => `<path d="M${x} ${y - 10} Q${x + 12} ${y - 8} ${x + 9} ${y + 6} Q${x} ${y + 12} ${x - 9} ${y + 6} Q${x - 12} ${y - 8} ${x} ${y - 10}Z" fill="#d7263d"/><path d="M${x - 4} ${y - 11} l4 -5 l4 5" fill="#4f8a3a"/>`).join("")}`],
+  ["Glazed doughnut", 3.5, "Brown butter glaze", () => `<circle cx="100" cy="100" r="62" fill="#d9944a"/><path d="M42 96 Q50 46 100 40 Q156 44 160 100 Q150 90 140 110 Q120 96 104 118 Q86 100 70 116 Q60 96 42 96Z" fill="#f6b8c9"/><circle cx="100" cy="100" r="18" fill="${"$BG"}"/>${Array.from({ length: 16 }, (_, i) => `<rect x="${60 + (i * 37) % 80}" y="${52 + (i * 53) % 50}" width="9" height="3" rx="1.5" fill="${["#ffd23f", "#3d7bff", "#fff", "#2fbf8f"][i % 4]}" transform="rotate(${i * 40} ${64 + (i * 37) % 80} ${54 + (i * 53) % 50})"/>`).join("")}`],
+  ["Lemon loaf", 4, "Sliced, with thick icing", () => `<path d="M40 80 L160 80 L150 150 L50 150Z" fill="#f2cf6a"/><path d="M40 80 Q100 60 160 80 Q150 96 120 92 Q100 104 80 92 Q50 96 40 80Z" fill="#fffaf0"/>${[60, 90, 120, 140].map(x => `<circle cx="${x}" cy="${110 + (x % 3) * 10}" r="2" fill="#d6a531"/>`).join("")}`],
+  ["Chocolate chip cookie", 2.8, "Sea salt, gooey middle", () => `<circle cx="100" cy="100" r="64" fill="#c98a4b"/><circle cx="100" cy="100" r="64" fill="none" stroke="#a96a33" stroke-width="5" opacity=".6"/>${[[78, 80], [118, 74], [96, 108], [132, 112], [70, 122], [108, 138], [86, 92]].map(([x, y]) => `<path d="M${x} ${y} l7 -4 l5 6 l-6 6 l-7 -3z" fill="#3a2414"/>`).join("")}${[[90, 70], [126, 96], [74, 104]].map(([x, y]) => `<rect x="${x}" y="${y}" width="4" height="4" fill="#fff" opacity=".8"/>`).join("")}`],
+];
+const table = document.querySelector(".table");
+const pols = BAKES.map(([n], i) => {
+  const f = document.createElement("figure"); f.className = "pol"; f.style.setProperty("--pw", mobile() ? "96px" : "clamp(170px,15vw,240px)");
+  f.innerHTML = `<div class="ph" style="background:${BG[i]}"><svg viewBox="0 0 200 200" aria-hidden="true">${BAKES[i][3]().replaceAll("$BG", BG[i])}</svg></div><figcaption>${n.toLowerCase()}</figcaption>`;
+  f.setAttribute("aria-label", n); table.appendChild(f); return f;
+});
+document.querySelector(".menu ul").innerHTML = BAKES.map(([n, p, d]) => `<li><span><b>${n}</b><small>${d}</small></span><i></i><b>$${p.toFixed(2)}</b></li>`).join("");
+reveals(); ready();
+
+// ---------- physics-lite: each polaroid has position, velocity, rotation; drag + throw + friction ----------
+const W = () => table.clientWidth, H = () => table.clientHeight;
+const st = pols.map((el, i) => {
+  const a = i / pols.length * Math.PI * 2, rx = W() * .36, ry = H() * .3;
+  // on phones keep the middle band clear for the title: two loose rows, top and bottom
+  const mx = [.04, .3, .56, .8][i % 4] * W() - 10 + (i % 2) * 8, my = (i < 4 ? .1 + (i % 2) * .06 : .62 + (i % 2) * .07) * H();
+  return { el, x: mobile() ? mx : W() / 2 + Math.cos(a) * rx - el.offsetWidth / 2, y: mobile() ? my : H() / 2 + Math.sin(a) * ry - el.offsetHeight / 2, vx: 0, vy: 0, rot: (Math.random() - .5) * 24, vr: 0, drop: 1, drag: false, sc: 1, sct: 1 };
+});
+let zTop = 10;
+// drop in from above, one after another
+st.forEach((s, i) => { s.drop = 1; if (reduce) s.drop = 0; else gsap.to(s, { drop: 0, duration: 1.1, delay: .2 + i * .12, ease: "bounce.out" }); });
+st.forEach(s => {
+  let ox = 0, oy = 0, lx = 0, ly = 0, lt = 0;
+  s.el.addEventListener("pointerdown", e => { s.drag = true; s.el.setPointerCapture(e.pointerId); s.el.style.zIndex = ++zTop;
+    ox = e.clientX - s.x; oy = e.clientY - s.y; lx = e.clientX; ly = e.clientY; lt = performance.now(); s.vx = s.vy = 0;
+    s.sct = 1.07; });
+  s.el.addEventListener("pointermove", e => { if (!s.drag) return; const now = performance.now(), dt = Math.max(1, now - lt) / 1000;
+    s.vx = s.vx * .6 + (e.clientX - lx) / dt * .4; s.vy = s.vy * .6 + (e.clientY - ly) / dt * .4;
+    s.x = e.clientX - ox; s.y = e.clientY - oy; s.vr += (e.clientX - lx) * .06;   // swings as you drag
+    lx = e.clientX; ly = e.clientY; lt = now; });
+  const up = () => { if (!s.drag) return; s.drag = false; s.sct = 1; };
+  s.el.addEventListener("pointerup", up); s.el.addEventListener("pointercancel", up);
+});
+loop(dt => {
+  st.forEach(s => {
+    if (!s.drag) { s.x += s.vx * dt; s.y += s.vy * dt; const f = Math.exp(-dt * 3.2); s.vx *= f; s.vy *= f;    // slide and slow down
+      const w = s.el.offsetWidth, h = s.el.offsetHeight;
+      if (s.x < -w * .3) { s.x = -w * .3; s.vx = Math.abs(s.vx) * .5; } if (s.x > W() - w * .7) { s.x = W() - w * .7; s.vx = -Math.abs(s.vx) * .5; }
+      if (s.y < 40) { s.y = 40; s.vy = Math.abs(s.vy) * .5; } if (s.y > H() - h * .6) { s.y = H() - h * .6; s.vy = -Math.abs(s.vy) * .5; } }
+    s.vr += (-s.vr * 6) * dt; s.rot += s.vr * dt * 4 + (s.drag ? 0 : s.vx * dt * .02); s.rot = clamp(s.rot, -40, 40);
+    s.sc += (s.sct - s.sc) * (1 - Math.exp(-dt * 14));
+    const yDrop = s.drop * -(H() + 300);
+    s.el.style.transform = `translate3d(${s.x}px,${s.y + yDrop}px,0) rotate(${s.rot + s.drop * 30}deg) scale(${s.sc})`;
+  });
+});
+</script>
+</body>
+</html>

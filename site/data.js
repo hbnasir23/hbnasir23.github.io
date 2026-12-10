@@ -77,7 +77,7 @@ export const demos = [
   { slug: "stay", name: "Stay Kyoto", fx: "WebGL page transitions", hue: "#b5483b", live: true },
   { slug: "gem", name: "Orbit Jewels", fx: "Ripple hover", hue: "#d4af37", live: true },
   { slug: "leaf", name: "Leaf & Pot", fx: "Stack to grid", hue: "#3f7d4e", live: true },
-  { slug: "crumb", name: "Crumb Bakery", fx: "Scattered polaroids", hue: "#e3a857" },
+  { slug: "crumb", name: "Crumb Bakery", fx: "Scattered polaroids", hue: "#e3a857", live: true },
   { slug: "steep", name: "Steep Tea", fx: "Letter animations", hue: "#6b8f4e" },
   { slug: "prism", name: "Prism Phone", fx: "Layered zoom", hue: "#ff7a00" },
   { slug: "table", name: "Table Nine", fx: "Wavy infinite text", hue: "#a0332c" },
