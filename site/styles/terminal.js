@@ -29,7 +29,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
   <span class="p">skills</span>      stack
   <span class="p">contact</span>     how to reach me
   <span class="p">open</span> &lt;name&gt;  open a project, e.g. open pneumoscan
-  <span class="p">style</span> &lt;name&gt; switch design: bento dust infinite scatter kinetic cinematic editorial
+  <span class="p">style</span> &lt;name&gt; switch design: bento dust infinite scatter kinetic cinematic editorial road os
   <span class="p">clear</span>       clear the screen`),
     about: () => print(`${esc(me.name)} — ${esc(me.role)}, ${esc(me.city)}\n${esc(me.about)}\n\n${me.stats.map(s => `  ${esc(s.n).padEnd(9)} ${esc(s.t)}`).join("\n")}`),
     clients: () => print(list(clients)),
