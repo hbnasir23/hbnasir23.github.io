@@ -1,0 +1,27 @@
+.style-road{--sky:#f6d8b8;--ink:#2a1d14;--acc:#e4572e;--cur:#e4572e;background:#f6d8b8;color:var(--ink)}
+body[data-style="road"]{background:#f6d8b8}
+.style-road canvas.gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.style-road .runway{position:relative;z-index:1;pointer-events:none}
+.style-road .intro{position:fixed;left:5vw;top:12vh;z-index:3;max-width:560px;transition:opacity .5s,transform .5s;pointer-events:none}
+.style-road .intro h1{font:800 clamp(46px,7vw,104px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:0;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.style-road .intro p{font-size:clamp(16px,1.5vw,20px);line-height:1.45;margin:14px 0 0;max-width:36ch}
+.style-road .intro .go{display:inline-block;margin-top:22px;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;background:var(--ink);color:#f6d8b8;padding:10px 14px;border-radius:999px}
+.style-road .intro.hide{opacity:0;transform:translateY(-20px)}
+.style-road .card{position:fixed;right:4vw;top:50%;transform:translateY(-50%);z-index:3;width:min(380px,88vw);background:#fffaf2;border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(60,30,10,.25);opacity:0;transition:opacity .35s, transform .35s}
+.style-road .card.on{opacity:1}
+.style-road .card .yr{font:600 12px/1 "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.12em}
+.style-road .card h2{font:800 30px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:8px 0 8px}
+.style-road .card p{margin:0 0 12px;line-height:1.5;color:#5a4a3c}
+.style-road .card a{display:inline-block;padding:9px 14px;border-radius:999px;background:var(--ink);color:#fffaf2;text-decoration:none;font-size:14px;pointer-events:auto}
+.style-road .card .kind{display:inline-block;font:500 11px/1 "JetBrains Mono",monospace;border:1px solid currentColor;border-radius:999px;padding:4px 8px;margin-bottom:10px;opacity:.7}
+.style-road .meter{position:fixed;left:5vw;right:5vw;bottom:86px;z-index:3;height:4px;background:rgba(42,29,20,.25);border-radius:4px;box-shadow:0 0 0 18px rgba(246,216,184,.0)}
+.style-road .meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:4px;width:0}
+.style-road .meter b{position:absolute;top:-24px;transform:translateX(-50%);font:600 10px/1 "JetBrains Mono",monospace;color:var(--ink);background:rgba(255,250,242,.85);padding:3px 5px;border-radius:4px}
+.style-road .end{position:relative;z-index:3;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw 140px;background:linear-gradient(transparent,#f6d8b8 35%)}
+.style-road .end h2{font:800 clamp(44px,7vw,110px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:0 0 28px}
+.style-road .end .links{display:flex;flex-wrap:wrap;gap:10px}
+.style-road .end .links a{padding:12px 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none}
+.style-road .end .links a:hover{background:var(--ink);color:#f6d8b8}
+.style-road .fallback{position:relative;z-index:3;padding:20vh 6vw 0}
+.style-road .fallback div{padding:18px 0;border-top:1px solid rgba(42,29,20,.2)}
+@media (max-width:700px){.style-road .card{right:auto;left:50%;top:auto;bottom:110px;transform:translateX(-50%)}.style-road .meter{bottom:84px}.style-road .meter b{display:none}}

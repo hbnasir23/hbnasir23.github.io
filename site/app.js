@@ -4,7 +4,7 @@ import { initCursor, refreshCursor } from "./cursor.js";
 
 export const STYLES = [
   ["bento", "Bento"], ["dust", "Dust"], ["infinite", "Infinite"], ["scatter", "Scatter"],
-  ["terminal", "Terminal"], ["kinetic", "Kinetic"], ["cinematic", "Cinematic"], ["editorial", "Editorial"],
+  ["terminal", "Terminal"], ["kinetic", "Kinetic"], ["cinematic", "Cinematic"], ["editorial", "Editorial"], ["road", "Road 3D"], ["os", "Haris OS"],
 ];
 let stage = document.getElementById("stage");
 const dock = document.querySelector(".dock");
