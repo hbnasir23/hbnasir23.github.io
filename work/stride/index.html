@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stride Lab — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept sneaker configurator for a made-up brand: scroll-driven camera over a vector sneaker and a live colour builder. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800;62..125,900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#0f100d;--ink:#eef0e6;--lime:#c6f432;--mute:#8b8f80}
+  body{background:var(--bg);color:var(--ink);font-family:"Archivo",sans-serif}
+  .mono{font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;mix-blend-mode:difference}
+  header b{font-weight:900;font-stretch:125%;letter-spacing:-.02em;font-size:18px}
+  header a{text-decoration:none;font-size:13px;font-weight:500}
+  .stage{height:520vh;position:relative}
+  .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  .giant{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:900;font-stretch:125%;font-size:clamp(90px,23vw,380px);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #2b2e25;white-space:nowrap;pointer-events:none;line-height:.8}
+  .giant span{color:var(--lime);-webkit-text-stroke:0}
+  .pin .shoe-slot{position:absolute;left:0;right:0;top:7vh;height:62vh;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent)}
+  svg.shoe{width:100%;height:100%}
+  .shoe .part{transition:fill .7s cubic-bezier(.6,0,.2,1)}
+  .copy{position:absolute;left:5vw;bottom:9vh;max-width:430px}
+  .copy h1,.step h2{font-weight:800;font-stretch:80%;font-size:clamp(46px,6.4vw,104px);line-height:.86;letter-spacing:-.02em;margin:12px 0 14px;text-transform:uppercase}
+  .copy p,.step p{color:#b9bdae;font-size:17px;line-height:1.5;margin:0}
+  .step{position:absolute;left:5vw;bottom:9vh;max-width:400px;opacity:0;visibility:hidden}
+  .step.r{left:auto;right:5vw;text-align:right}
+  .tick{position:absolute;right:4vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+  .tick i{width:3px;height:26px;background:#2e3128;border-radius:3px;transition:background .4s,height .4s}
+  .tick i.on{background:var(--lime);height:44px}
+  /* configurator */
+  .build{min-height:100vh;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:3vw;padding:12vh 5vw}
+  .build .view{position:relative;aspect-ratio:2/1.15;border-radius:28px;background:radial-gradient(120% 90% at 50% 80%,#1d2018,#0f100d)}
+  .build .view svg{width:100%;height:100%}
+  .build h2{font-weight:800;font-stretch:80%;font-size:clamp(44px,5vw,84px);line-height:.88;text-transform:uppercase;margin:10px 0 24px}
+  .parts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .parts button,.presets button{background:none;border:1px solid #34382c;color:var(--ink);padding:10px 14px;border-radius:999px;font:600 14px/1 "Archivo";cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+  .parts button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .sw{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;max-width:420px}
+  .sw button{aspect-ratio:1;border-radius:50%;border:2px solid #0f100d;outline:1px solid #34382c;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .sw button:hover{transform:scale(1.15)}
+  .sw button[aria-pressed="true"]{outline:2px solid var(--ink)}
+  .presets{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:34px;padding-top:20px;border-top:1px solid #2a2d24}
+  .total b{font-size:34px;font-weight:800}
+  .total a{background:var(--lime);color:#111;text-decoration:none;font-weight:800;padding:16px 26px;border-radius:999px}
+  footer{padding:14vh 5vw 8vh;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;border-top:1px solid #20231b}
+  footer h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,8vw,130px);letter-spacing:-.04em;margin:0;line-height:.85}
+  footer h2 span{color:var(--lime)}
+  @media (max-width:760px){.build{grid-template-columns:1fr}.copy,.step,.step.r{left:6vw;right:6vw;text-align:left;bottom:7vh}.tick{display:none}.pin .shoe-slot{left:0;right:0;top:14vh;height:44vh}.sw{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head>
+<body>
+<header><b>STRIDE/LAB</b><nav><a href="#build">Build yours →</a></nav></header>
+
+<section class="stage" aria-label="Product tour">
+  <div class="pin">
+    <div class="giant" aria-hidden="true">ST<span>R</span>IDE</div>
+    <div class="shoe-slot" data-shoe="hero"></div>
+    <div class="copy"><span class="mono">Stride Lab · Runner 01</span><h1>Built by<br>you.</h1><p>A daily runner you design part by part. Scroll for the tour, or skip to the builder.</p></div>
+    <div class="step r" data-i="1"><span class="mono">01 · midsole</span><h2 class="copy-h">Cloud foam.</h2><p>Supercritical foam that gives back 82% of every step. Light enough to forget.</p></div>
+    <div class="step" data-i="2"><span class="mono">02 · heel</span><h2 class="copy-h">Locked in.</h2><p>A moulded heel counter holds you without a single hot spot.</p></div>
+    <div class="step r" data-i="3"><span class="mono">03 · upper</span><h2 class="copy-h">One-piece knit.</h2><p>Woven in a single pass. Stretches where your foot moves, firm where it doesn't.</p></div>
+    <div class="tick" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="build" id="build" aria-label="Builder">
+  <div class="view"><div class="shoe-slot" data-shoe="build"></div></div>
+  <div>
+    <span class="mono">build your pair</span>
+    <h2 data-reveal="words">Your colours, your shoe.</h2>
+    <div class="parts" role="group" aria-label="Part"></div>
+    <div class="sw" role="group" aria-label="Colour"></div>
+    <div class="presets" role="group" aria-label="Presets"></div>
+    <div class="total"><div><span class="mono">your pair</span><br><b>$148</b></div><a href="#build">Add to bag</a></div>
+  </div>
+</section>
+
+<footer><h2>RUN <span>YOURS</span>.</h2><span class="mono" data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<template id="shoe">
+<svg class="shoe" viewBox="0 0 900 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Stride Runner 01 sneaker">
+  <defs>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="knit" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 Q2.5 0 5 4 T10 4" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="1.2"/></pattern>
+    <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="450" cy="402" rx="350" ry="22" fill="url(#shadow)"/>
+  <g class="float">
+    <!-- outsole -->
+    <path class="part" data-p="outsole" d="M95 352 C92 372 110 384 150 384 L760 384 C800 384 818 368 814 346 L810 340 L98 344 Z" fill="#1b1d17"/>
+    <!-- midsole -->
+    <path class="part" data-p="sole" d="M88 300 C80 330 92 352 130 352 L770 352 C805 352 820 335 812 312 C806 296 790 288 770 288 L560 292 C470 294 380 300 300 300 L120 294 C104 293 92 294 88 300 Z" fill="#f1f1ea"/>
+    <path d="M140 330 C300 336 520 334 760 326" stroke="#000" stroke-opacity=".12" stroke-width="3" fill="none"/>
+    <!-- upper -->
+    <path class="part" data-p="upper" d="M96 298 C86 250 92 200 108 168 C120 146 150 132 178 136 L236 146 C262 152 284 168 300 186 L340 214 C380 236 450 244 520 248 C620 254 700 262 760 280 C792 290 806 300 800 310 L780 300 C700 296 600 296 520 298 C420 300 300 304 200 302 Z" fill="#c6f432"/>
+    <path d="M96 298 C86 250 92 200 108 168 C120 146 150 132 178 136 L236 146 C262 152 284 168 300 186 L340 214 C380 236 450 244 520 248 C620 254 700 262 760 280 C792 290 806 300 800 310 L780 300 C700 296 600 296 520 298 C420 300 300 304 200 302 Z" fill="url(#knit)"/>
+    <!-- toe cap -->
+    <path class="part" data-p="accent" d="M640 262 C700 268 760 278 790 292 C804 300 806 306 800 310 L780 300 C730 296 690 296 640 297 C628 284 628 272 640 262 Z" fill="#1b1d17"/>
+    <!-- heel counter -->
+    <path class="part" data-p="accent" d="M96 298 C86 250 92 200 108 168 C116 154 128 146 142 142 C150 190 158 240 172 300 Z" fill="#1b1d17"/>
+    <!-- tongue -->
+    <path class="part" data-p="tongue" d="M240 148 C246 124 262 112 284 112 C300 112 308 122 306 136 L300 190 C286 174 266 158 240 148 Z" fill="#1b1d17"/>
+    <!-- side stripe: two sweeping bolts -->
+    <path class="part" data-p="stripe" d="M200 286 C300 250 400 214 520 200 L548 206 C440 228 330 262 238 292 Z" fill="#1b1d17"/>
+    <path class="part" data-p="stripe" d="M262 292 C360 262 460 236 566 226 L588 234 C496 246 398 270 304 296 Z" fill="#1b1d17"/>
+    <!-- eyestay + laces -->
+    <path d="M250 158 C290 176 330 204 372 226 C392 236 420 242 446 244" stroke="#000" stroke-opacity=".35" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <g class="part-lace">
+      <path class="part" data-p="laces" d="M262 150 L300 132" stroke="#f1f1ea" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path class="part" data-p="laces" d="M290 170 L322 146" stroke="#f1f1ea" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path class="part" data-p="laces" d="M320 192 L346 166" stroke="#f1f1ea" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path class="part" data-p="laces" d="M352 212 L372 186" stroke="#f1f1ea" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path class="part" data-p="laces" d="M386 228 L400 204" stroke="#f1f1ea" stroke-width="9" stroke-linecap="round" fill="none"/>
+    </g>
+    <!-- heel pull tab -->
+    <path class="part" data-p="stripe" d="M120 150 C114 124 126 108 146 110 L152 142 Z" fill="#1b1d17"/>
+    <path d="M96 298 C86 250 92 200 108 168 C120 146 150 132 178 136 L236 146 C262 152 284 168 300 186 L340 214 C380 236 450 244 520 248 C620 254 700 262 760 280" fill="none" stroke="url(#shine)" stroke-width="18" opacity=".6"/>
+    <text x="684" y="337" font-family="Archivo" font-weight="900" font-size="17" letter-spacing="2" fill="#000" fill-opacity=".35">STRIDE/LAB</text>
+  </g>
+</svg>
+</template>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile } from "../kit/kit.js";
+smooth(); credit("Stride Lab");
+
+// two copies of the vector sneaker: the tour stage and the builder
+const tpl = document.getElementById("shoe");
+document.querySelectorAll(".shoe-slot").forEach(s => s.appendChild(tpl.content.cloneNode(true)));
+const [heroSvg, buildSvg] = document.querySelectorAll("svg.shoe");
+reveals();
+
+// --- scroll "camera" over the shoe: the viewBox eases between framed shots ---
+const SHOTS = [
+  { x: 0, y: 0, w: 900 },        // whole shoe
+  { x: 330, y: 230, w: 520 },    // midsole
+  { x: 10, y: 90, w: 470 },      // heel
+  { x: 260, y: 60, w: 560 },     // upper / laces
+];
+const cam = eased({ x: 0, y: 0, w: 900, tilt: 0, lift: 0 }, 5);
+const steps = [...document.querySelectorAll(".step")], copy = document.querySelector(".copy"), ticks = [...document.querySelectorAll(".tick i")];
+let shot = 0;
+function setShot(i) {
+  if (i === shot) return; shot = i;
+  ticks.forEach((t, k) => t.classList.toggle("on", k === i));
+  gsap.to(copy, { autoAlpha: i === 0 ? 1 : 0, y: i === 0 ? 0 : -20, duration: .6, ease: "power2.out", overwrite: true });
+  steps.forEach(s => { const on = +s.dataset.i === i;
+    gsap.to(s, { autoAlpha: on ? 1 : 0, y: on ? 0 : 24, duration: on ? .8 : .4, delay: on ? .25 : 0, ease: on ? "expo.out" : "power2.in", overwrite: true }); });
+}
+if (!reduce) {
+  ScrollTrigger.create({ trigger: ".stage", start: "top top", end: "bottom bottom",
+    onUpdate: st => setShot(Math.min(3, Math.floor(st.progress * 4.4))) });
+}
+gsap.set(steps, { autoAlpha: 0, y: 24 });
+
+let mx = 0, my = 0; addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+const heroFloat = heroSvg.querySelector(".float"), buildFloat = buildSvg.querySelector(".float");
+loop((dt, t) => {
+  const s = SHOTS[shot];
+  // on phones the frame is tall, so widen the shot a little
+  const w = s.w * (mobile() ? 1.0 : 1);
+  Object.assign(cam.t, { x: s.x, y: s.y + (mobile() ? -60 : 0), w, tilt: mx * 4, lift: Math.sin(t * 1.2) * 6 });
+  cam.step(dt);
+  const v = cam.v, h = v.w * 480 / 900;
+  heroSvg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${h}`);
+  heroFloat.setAttribute("transform", `translate(0 ${v.lift}) rotate(${v.tilt - 2} 450 300)`);
+  buildFloat.setAttribute("transform", `translate(0 ${Math.sin(t * 1.2 + 1) * 6}) rotate(${-2 + mx * 3} 450 300)`);
+});
+
+// --- builder ---
+const PARTS = [["upper", "Upper"], ["stripe", "Stripes"], ["accent", "Toe & heel"], ["sole", "Midsole"], ["laces", "Laces"], ["tongue", "Tongue"]];
+const COLORS = ["#c6f432", "#f1f1ea", "#1b1d17", "#ff5b2e", "#3d7bff", "#ff8fb8", "#7a5cff", "#e8c547", "#2fbf8f", "#8a5a3b", "#9aa4b2", "#d7263d", "#0e3b2e", "#f6d2b5", "#5a6340", "#00c2ff"];
+const PRESETS = { "Volt": { upper: "#c6f432", stripe: "#1b1d17", accent: "#f1f1ea", sole: "#f1f1ea", laces: "#f1f1ea", tongue: "#1b1d17" },
+  "Blackout": { upper: "#1b1d17", stripe: "#3a3d33", accent: "#2b2e25", sole: "#1b1d17", laces: "#1b1d17", tongue: "#2b2e25" },
+  "Ember": { upper: "#ff5b2e", stripe: "#f1f1ea", accent: "#d7263d", sole: "#f6d2b5", laces: "#f1f1ea", tongue: "#1b1d17" },
+  "Glacier": { upper: "#f1f1ea", stripe: "#3d7bff", accent: "#9aa4b2", sole: "#f1f1ea", laces: "#3d7bff", tongue: "#00c2ff" } };
+const state = { ...PRESETS.Volt };
+let part = "upper";
+const partsEl = document.querySelector(".parts"), swEl = document.querySelector(".sw"), preEl = document.querySelector(".presets");
+partsEl.innerHTML = PARTS.map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === part}">${n}</button>`).join("");
+swEl.innerHTML = COLORS.map(c => `<button data-c="${c}" aria-label="${c}" style="background:${c}"></button>`).join("");
+preEl.innerHTML = `<span class="mono" style="width:100%">presets</span>` + Object.keys(PRESETS).map(n => `<button data-p="${n}">${n}</button>`).join("");
+function paint() {
+  [heroSvg, buildSvg].forEach(svg => svg.querySelectorAll(".part").forEach(el => {
+    const c = state[el.dataset.p]; if (!c) return;
+    if (el.dataset.p === "laces") el.style.stroke = c; else el.style.fill = c;
+  }));
+  swEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === state[part]));
+}
+function pulse() { if (!reduce) gsap.fromTo(buildSvg.querySelector(".float"), { scale: 1 }, { scale: 1.03, duration: .25, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "50% 60%" }); }
+partsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; part = b.dataset.k;
+  partsEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); paint();
+  // flash the selected part so you can see what you're editing
+  buildSvg.querySelectorAll(`[data-p="${part}"]`).forEach(el => gsap.fromTo(el, { opacity: .35 }, { opacity: 1, duration: .6, ease: "sine.out" })); });
+swEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state[part] = b.dataset.c; paint(); pulse(); });
+preEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; Object.assign(state, PRESETS[b.dataset.p]); paint(); pulse(); });
+paint(); ready();
+</script>
+</body>
+</html>

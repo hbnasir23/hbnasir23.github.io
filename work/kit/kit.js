@@ -1,0 +1,79 @@
+// Shared helpers for the demo sites. Every demo uses the same motion model:
+// scroll / input writes TARGET values, a render loop eases SHOWN values toward them (frame-rate independent),
+// and Lenis smooths the scroll itself. That keeps everything smooth no matter how fast someone scrolls.
+export const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const mobile = () => innerWidth < 760;
+export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const smoothstep = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+let lenis = null;
+export function smooth() {
+  if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  if (reduce || !window.Lenis) return null;
+  lenis = new Lenis({ lerp: .09, smoothWheel: true });
+  if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
+  if (window.gsap) { gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  else { const f = t => { lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
+    const el = document.querySelector(a.getAttribute("href")); if (el) { e.preventDefault(); lenis.scrollTo(el, { duration: 1.4 }); } });
+  return lenis;
+}
+
+// eased value store: set .t (targets), read .v (shown); call step(dt) each frame
+export function eased(init, speed = 6) {
+  const t = { ...init }, v = { ...init };
+  return { t, v, step(dt) { const k = 1 - Math.exp(-dt * speed); for (const key in t) v[key] += (t[key] - v[key]) * k; }, snap() { Object.assign(v, t); } };
+}
+
+// rAF loop with dt in seconds (clamped so a background tab doesn't cause a jump)
+export function loop(fn) {
+  let prev = performance.now();
+  const f = now => { const dt = Math.min(.05, (now - prev) / 1000); prev = now; fn(dt, now / 1000); requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+// split text into spans (words or chars) for staggered reveals
+export function split(el, mode = "chars") {
+  const text = el.textContent; el.setAttribute("aria-label", text); el.textContent = "";
+  const words = text.split(" ");
+  const out = [];
+  words.forEach((w, wi) => {
+    const ws = document.createElement("span"); ws.className = "w"; ws.setAttribute("aria-hidden", "true");
+    if (mode === "words") { ws.textContent = w; out.push(ws); }
+    else [...w].forEach(ch => { const c = document.createElement("span"); c.className = "c"; c.textContent = ch; ws.appendChild(c); out.push(c); });
+    el.appendChild(ws); if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
+  });
+  return out;
+}
+
+// [data-reveal] elements rise in when they enter the viewport (and go back when scrolled above)
+export function reveals(root = document) {
+  if (!window.gsap) return;
+  root.querySelectorAll("[data-reveal]").forEach(el => {
+    if (reduce) return;
+    const kind = el.dataset.reveal;
+    if (kind === "chars" || kind === "words") {
+      const parts = split(el, kind);
+      gsap.set(parts, { yPercent: 110, opacity: 0 });
+      ScrollTrigger.create({ trigger: el, start: "top 88%", onEnter: () => gsap.to(parts, { yPercent: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: kind === "chars" ? .025 : .06, overwrite: true }),
+        onLeaveBack: () => gsap.to(parts, { yPercent: 110, opacity: 0, duration: .4, ease: "power2.in", overwrite: true }) });
+    } else {
+      gsap.set(el, { y: 40, opacity: 0 });
+      ScrollTrigger.create({ trigger: el, start: "top 90%", onEnter: () => gsap.to(el, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", overwrite: true }),
+        onLeaveBack: () => gsap.to(el, { y: 40, opacity: 0, duration: .4, overwrite: true }) });
+    }
+  });
+}
+
+// standard footer line for every demo
+export function credit(brand) {
+  const f = document.querySelector("[data-credit]");
+  if (f) f.innerHTML = `${brand} is a made-up brand.<br>Concept design &amp; build by <a href="../../#bento">Haris Bin Nasir</a>.`;
+}
+
+// call after fonts/images so ScrollTrigger measures the final layout
+export function ready() {
+  const r = () => window.ScrollTrigger && ScrollTrigger.refresh();
+  document.fonts && document.fonts.ready.then(r); addEventListener("load", r);
+}

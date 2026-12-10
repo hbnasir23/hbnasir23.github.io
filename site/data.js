@@ -63,7 +63,7 @@ export const projects = [
 export const demos = [
   { slug: "fizz", name: "Fizzwell Soda", fx: "Rolling cans", hue: "#ff5a36", live: true },
   { slug: "aural", name: "Aural One", fx: "Exploded headphones", hue: "#9aa4b2", live: true },
-  { slug: "stride", name: "Stride Lab", fx: "Sneaker configurator", hue: "#c6f432" },
+  { slug: "stride", name: "Stride Lab", fx: "Sneaker configurator", hue: "#c6f432", live: true },
   { slug: "noir", name: "Velour Noir", fx: "Liquid perfume", hue: "#c9a06b" },
   { slug: "brew", name: "Brew & Bloom", fx: "3D coffee carousel", hue: "#8a5a3b" },
   { slug: "tempo", name: "Tempo Watch", fx: "3D rotation on scroll", hue: "#2f3b52" },
