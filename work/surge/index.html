@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surge Energy — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept energy drink site: a can made of thousands of particles that dissolves into dust and re-forms as a bolt, a word and a new flavour as you scroll. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+<style>
+  :root{--bg:#05070b;--ink:#eaf6ff;--acc:#00e5ff}
+  body{background:var(--bg);color:var(--ink);font-family:Archivo,sans-serif}
+  canvas.gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+  header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;pointer-events:none}
+  header b{font:800 20px/1 Archivo;font-stretch:125%;letter-spacing:.04em}
+  header span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+  main{position:relative;z-index:1}
+  .panel{height:150vh;display:flex;align-items:center;padding:0 6vw;pointer-events:none}
+  .panel:first-child{height:120vh;align-items:flex-start;padding-top:22vh}
+  .panel .t{max-width:440px;pointer-events:auto}
+  .panel.r{justify-content:flex-end;text-align:right}
+  .panel.r .t{margin-left:auto}
+  h1,h2{font:800 clamp(52px,8vw,132px)/.86 Archivo;font-stretch:125%;margin:0;letter-spacing:-.02em;text-transform:uppercase}
+  h1 em,h2 em{font-style:normal;color:var(--acc);transition:color .6s}
+  .t p{line-height:1.6;opacity:.75;margin:22px 0 0;font-size:16px}
+  .stats{display:flex;gap:28px;margin-top:26px;justify-content:inherit}
+  .panel.r .stats{justify-content:flex-end}
+  .stats b{display:block;font:800 40px/1 Archivo;font-stretch:125%;color:var(--acc);transition:color .6s}
+  .stats small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  .flav{height:160vh;display:flex;align-items:flex-end;padding:0 6vw 12vh;pointer-events:none}
+  .flav .t{pointer-events:auto;max-width:none;width:100%;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+  .flav .pick{display:flex;gap:10px;flex-wrap:wrap}
+  .flav button{font:500 14px/1 Archivo;padding:14px 20px;border-radius:99px;border:1px solid rgba(234,246,255,.3);background:rgba(5,7,11,.4);color:var(--ink);cursor:pointer;backdrop-filter:blur(6px);transition:background .4s,color .4s,border-color .4s}
+  .flav button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#05070b}
+  .hint{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.5;z-index:2;pointer-events:none;transition:opacity .5s}
+  footer{position:relative;z-index:1;padding:8vh 6vw 6vh;font-size:13px;opacity:.6;line-height:1.7;background:linear-gradient(transparent,var(--bg) 40%)}
+  @media (max-width:760px){
+    .panel{align-items:flex-end;padding-bottom:16vh}
+    .panel:first-child{padding-top:14vh}
+    .panel.r{justify-content:flex-start;text-align:left}.panel.r .t{margin-left:0}.panel.r .stats{justify-content:flex-start}
+    .stats b{font-size:30px}
+    .flav{padding-bottom:10vh}
+  }
+</style>
+</head>
+<body>
+<canvas class="gl" aria-hidden="true"></canvas>
+<header><b>SURGE</b><span>energy · zero sugar</span></header>
+<main>
+  <section class="panel" aria-label="Surge">
+    <div class="t"><h1>Charge <em>up.</em></h1><p>Clean energy with a loud flavour. 160mg of caffeine, nothing you can't pronounce.</p></div>
+  </section>
+  <section class="panel r" aria-label="What's in it">
+    <div class="t"><h2>No <em>crash.</em></h2><p>Green tea caffeine with L-theanine, so it lands slow and lifts off just as slow.</p>
+      <div class="stats"><div><b>160</b><small>mg caffeine</small></div><div><b>0</b><small>g sugar</small></div><div><b>10</b><small>calories</small></div></div></div>
+  </section>
+  <section class="panel" aria-label="The name">
+    <div class="t"><h2>All <em>signal.</em></h2><p>Made for the last hour of a long shift and the first mile of a long run.</p></div>
+  </section>
+  <section class="flav" aria-label="Flavours">
+    <div class="t"><h2>Pick a<br><em>charge.</em></h2><div class="pick" role="group" aria-label="Flavour"></div></div>
+  </section>
+</main>
+<div class="hint">scroll to dissolve · move to blow the dust</div>
+<footer data-credit></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import * as THREE from "three";
+import { smooth, loop, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
+smooth(); credit("Surge"); ready();
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+const canvas = document.querySelector("canvas.gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x05070b);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
+camera.position.set(0, 0, 11);
+
+const N = mobile() ? 9000 : 18000;
+// ---------- shapes: each particle gets a home in every shape ----------
+const can = new Float32Array(N * 3), bolt = new Float32Array(N * 3), word = new Float32Array(N * 3), rnd = new Float32Array(N * 4), band = new Float32Array(N);
+for (let i = 0; i < N; i++) {          // can: cylinder wall + rims, a little thickness
+  const r = Math.random();
+  let x, y, z, a = Math.random() * Math.PI * 2;
+  if (r < .86) { const h = (Math.random() - .5) * 3.4; const rad = 1.05 + (Math.abs(h) > 1.5 ? -.08 * (Math.abs(h) - 1.5) * 10 : 0); x = Math.cos(a) * rad; z = Math.sin(a) * rad; y = h; band[i] = Math.abs(h - .2) < .55 ? 1 : 0; }
+  else { const top = Math.random() < .5 ? 1 : -1, rr = Math.sqrt(Math.random()) * .9; x = Math.cos(a) * rr; z = Math.sin(a) * rr; y = top * 1.78; band[i] = .5; }
+  can.set([x, y, z], i * 3);
+  rnd.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
+}
+// bolt + word: sample filled pixels from a small offscreen canvas
+function sample(draw, w, h, scale, out) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h);
+  const d = g.getImageData(0, 0, w, h).data, pts = [];
+  for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x, y]);
+  for (let i = 0; i < N; i++) { const p = pts[Math.floor(Math.random() * pts.length)] || [w / 2, h / 2];
+    out.set([(p[0] - w / 2 + Math.random() * 2) * scale, -(p[1] - h / 2 + Math.random() * 2) * scale, (Math.random() - .5) * .25], i * 3); }
+}
+sample((g, w, h) => { g.fillStyle = "#fff"; g.beginPath(); [[210, 10], [70, 230], [165, 230], [110, 390], [270, 150], [175, 150], [240, 10]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); }, 340, 400, .0095, bolt);
+let wordReady = false;
+function buildWord() {
+  sample((g, w, h) => { g.fillStyle = "#fff"; g.font = "800 150px Archivo, Arial Black, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SURGE", w / 2, h / 2 + 8); }, 720, 200, mobile() ? .0052 : .0082, word);
+  if (geo) geo.attributes.aWord.needsUpdate = true; wordReady = true;
+}
+let geo;
+geo = new THREE.BufferGeometry();
+geo.setAttribute("position", new THREE.BufferAttribute(can, 3));
+geo.setAttribute("aBolt", new THREE.BufferAttribute(bolt, 3));
+geo.setAttribute("aWord", new THREE.BufferAttribute(word, 3));
+geo.setAttribute("aRnd", new THREE.BufferAttribute(rnd, 4));
+geo.setAttribute("aBand", new THREE.BufferAttribute(band, 1));
+buildWord(); document.fonts.load("800 150px Archivo").then(buildWord).catch(() => {});
+
+const uni = {
+  uStage: { value: 0 }, uTime: { value: 0 }, uSpin: { value: 0 }, uPx: { value: renderer.getPixelRatio() },
+  uMouse: { value: new THREE.Vector3(99, 99, 0) }, uPush: { value: 0 },
+  uC0: { value: new THREE.Color("#00e5ff") }, uC1: { value: new THREE.Color("#ffe14d") }, uC2: { value: new THREE.Color("#ff3d8b") }, uC3: { value: new THREE.Color("#00e5ff") },
+  uSize: { value: mobile() ? 2.6 : 2.6 }, uOffX: { value: 0 },
+};
+const mat = new THREE.ShaderMaterial({
+  uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    attribute vec3 aBolt; attribute vec3 aWord; attribute vec4 aRnd; attribute float aBand;
+    uniform float uStage, uTime, uSpin, uPx, uSize, uPush, uOffX; uniform vec3 uMouse, uC0, uC1, uC2, uC3;
+    varying vec3 vCol; varying float vA;
+    vec3 rotY(vec3 p, float a){ float c=cos(a), s=sin(a); return vec3(c*p.x+s*p.z, p.y, -s*p.x+c*p.z); }
+    vec3 shape(float k){
+      if(k < .5) return rotY(position, uSpin);
+      if(k < 1.5) return rotY(aBolt, sin(uTime*.6)*.35);
+      if(k < 2.5) return aWord;
+      return rotY(position, uSpin);
+    }
+    vec3 col(float k){ vec3 c = k<.5?uC0:k<1.5?uC1:k<2.5?uC2:uC3; return c; }
+    void main(){
+      float k = floor(clamp(uStage, 0., 2.999));
+      float f = uStage - k;
+      // dissolve sweeps across the shape: particles on the left go first
+      vec3 a = shape(k), b = shape(k+1.);
+      float delay = clamp((a.x + 2.)/4., 0., 1.)*.45 + aRnd.x*.2;
+      float t = smoothstep(0., 1., clamp((f - delay*.6)/.45, 0., 1.));
+      vec3 p = mix(a, b, t);
+      // the dust: a gusty drift up and to the right, strongest mid-flight
+      float mid = sin(3.14159*t);
+      vec3 gust = vec3(1.6 + aRnd.y*2.6, .6 + aRnd.z*1.8, (aRnd.w-.5)*3.);
+      gust += vec3(sin(uTime*1.3 + aRnd.x*30.), cos(uTime*1.1 + aRnd.y*30.), sin(uTime*.9+aRnd.z*30.))*.35;
+      p += gust * mid;
+      // idle shimmer
+      p += vec3(sin(uTime*2. + aRnd.x*40.), cos(uTime*1.7 + aRnd.y*40.), 0.)*.012;
+      // the cursor blows dust away
+      vec3 d = p - uMouse; float dl = length(d.xy);
+      p.xy += normalize(d.xy + 1e-4) * uPush * .9 * exp(-dl*dl*1.6);
+      p.x += uOffX;
+      vec4 mv = modelViewMatrix * vec4(p, 1.);
+      gl_Position = projectionMatrix * mv;
+      float sz = uSize * (1. + mid*.8) * (.6 + aRnd.w*.8);
+      gl_PointSize = sz * uPx * (10. / -mv.z);
+      vec3 ca = col(k), cb = col(k+1.);
+      vec3 c = mix(ca, cb, t);
+      // the label band on the can reads darker/brighter
+      float onCan = (k < .5 || k > 2.5) ? 1.-t : (k > 1.5 ? t : 0.);
+      c = mix(c, mix(c*.35, vec3(1.), .15), aBand * onCan * (aBand > .9 ? 1. : .4));
+      vCol = c * (1. + mid*1.2);
+      vA = .75 - mid*.35;
+    }`,
+  fragmentShader: `
+    varying vec3 vCol; varying float vA;
+    void main(){ vec2 q = gl_PointCoord - .5; float d = length(q); if(d > .5) discard; gl_FragColor = vec4(vCol, vA * smoothstep(.5, .1, d)); }`,
+});
+const pts = new THREE.Points(geo, mat); scene.add(pts);
+
+// ---------- scroll -> stage target; loop eases ----------
+let stT = 0, st = 0;
+ScrollTrigger.create({ trigger: "main", start: "top top", end: "bottom bottom", onUpdate: s => {
+  const u = s.progress * 3.25; const k = Math.floor(u), f = u - k;
+  stT = Math.min(3, k + ss(.3, .85, f));      // hold each shape, then dissolve to the next
+} });
+const hint = document.querySelector(".hint");
+// flavours recolour the final can
+const FL = [["Volt Lime", "#9dff3c"], ["Ice Blue", "#00e5ff"], ["Blood Orange", "#ff6a2b"], ["Grape Shock", "#b35cff"]];
+const pick = document.querySelector(".pick");
+pick.innerHTML = FL.map(([n, c], i) => `<button style="--c:${c}" aria-pressed="${i === 1}">${n}</button>`).join("");
+const cT = new THREE.Color("#00e5ff"); let flash = 0;
+pick.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
+  cT.set(FL[i][1]); flash = 1; document.documentElement.style.setProperty("--acc", FL[i][1]);
+  pick.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
+}));
+
+let pScale = 1, mxT = 99, myT = 99, mvx = 0, push = 0, pushT = 0, lx = 0, ly = 0;
+addEventListener("pointermove", e => {
+  const v = new THREE.Vector3((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1, .5).unproject(camera);
+  const dir = v.sub(camera.position).normalize(), dist = -camera.position.z / dir.z;
+  const w = camera.position.clone().add(dir.multiplyScalar(dist));
+  pushT = Math.min(1.6, pushT + Math.hypot(e.clientX - lx, e.clientY - ly) * .01); lx = e.clientX; ly = e.clientY;
+  mxT = w.x; myT = w.y;
+});
+function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.position.z = w < 760 ? 14 : 11; camera.updateProjectionMatrix(); }
+size(); addEventListener("resize", size);
+
+loop((dt, t) => {
+  st = ease(st, stT, dt, 3.2);
+  uni.uStage.value = st; uni.uTime.value = reduce ? 0 : t;
+  uni.uSpin.value += dt * (.35 + Math.abs(stT - st) * 2);
+  uni.uMouse.value.x = ease(uni.uMouse.value.x, mxT, dt, 10); uni.uMouse.value.y = ease(uni.uMouse.value.y, myT, dt, 10);
+  pushT = ease(pushT, 0, dt, 2); push = ease(push, reduce ? 0 : pushT, dt, 6); uni.uPush.value = push;
+  flash = ease(flash, 0, dt, 3); uni.uC3.value.lerp(cT, 1 - Math.exp(-dt * 5));
+  // nudge the shape away from the copy: right in panel 1 and 3, left in panel 2, centred for the flavours
+  const m = mobile();
+  const side = m ? 0 : [1.9, -1.9, 2.3, 3.1][Math.round(Math.min(stT, 3))];
+  uni.uOffX.value = ease(uni.uOffX.value, side, dt, 2.5);
+  pts.position.y = ease(pts.position.y, m ? [-1.4, 1.6, 1.9, 2.4][Math.round(Math.min(stT, 3))] : (Math.round(stT) === 3 ? .9 : 0), dt, 2.5);
+  pScale = ease(pScale, m && Math.round(stT) === 3 ? .72 : 1, dt, 3); pts.scale.setScalar(pScale * (1 + flash * .08));
+  hint.style.opacity = scrollY > 60 ? 0 : .5;
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
