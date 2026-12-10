@@ -1,0 +1,45 @@
+/* Shared shell: switcher, cursor, base reset. Each style adds its own css under .style-<name> */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--bg,#f4f1ea);color:var(--ink,#151513);-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent,#ff5a36);outline-offset:3px}
+
+/* style switcher dock */
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:900;display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;
+  background:rgba(20,20,18,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.25);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dock .lbl{color:#bdb9ad;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:0 8px 0 10px;white-space:nowrap}
+.dock button{border:0;background:transparent;color:#efece4;padding:9px 13px;border-radius:999px;cursor:pointer;font:500 13px/1 "Inter Tight",sans-serif;white-space:nowrap;transition:background .2s,color .2s}
+.dock button:hover{background:rgba(255,255,255,.12)}
+.dock button[aria-pressed="true"]{background:#efece4;color:#151513}
+@media (max-width:640px){.dock .lbl{display:none}.dock button{padding:8px 10px;font-size:12px}}
+
+/* stage + transition wipe */
+#stage{min-height:100vh}
+.wipe{position:fixed;inset:0;z-index:850;background:#151513;transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+
+/* custom cursor: dot + ring (+ label) */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;border-radius:50%;transform:translate(-50%,-50%)}
+.cur-dot{width:6px;height:6px;background:var(--cur,#ff5a36)}
+.cur-ring{width:36px;height:36px;border:1.5px solid var(--cur,#ff5a36);display:grid;place-items:center;transition:width .25s,height .25s,background .25s,border-color .25s}
+.cur-ring span{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#151513;opacity:0;transition:opacity .2s}
+.cur-ring.is-link{width:58px;height:58px;background:color-mix(in srgb,var(--cur,#ff5a36) 18%,transparent)}
+.cur-ring.is-drag{width:78px;height:78px;background:var(--cur,#ff5a36);border-color:transparent}
+.cur-ring.is-drag span{opacity:1}
+.cur-reveal{position:fixed;left:0;top:0;width:300px;aspect-ratio:16/10;pointer-events:none;z-index:950;border-radius:10px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.cur-reveal.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cur-reveal img{width:100%;height:100%;object-fit:cover}
+.cur-reveal .ph{width:100%;height:100%;display:grid;place-items:center;font:700 28px/1 "Bricolage Grotesque",sans-serif;color:#fff}
+canvas.cur-trail{position:fixed;inset:0;pointer-events:none;z-index:990}
+.spot{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),transparent 0,rgba(0,0,0,.72) 70%)}
+@media (hover:none),(pointer:coarse){.cur-dot,.cur-ring,.cur-reveal,canvas.cur-trail{display:none}}
+body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
+
+/* shared bits */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tag{display:inline-block;font:500 11px/1 "JetBrains Mono",monospace;padding:5px 8px;border-radius:999px;border:1px solid currentColor;opacity:.75;margin:0 4px 4px 0}
+.soon{opacity:.55}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

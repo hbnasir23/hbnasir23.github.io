@@ -1,0 +1,49 @@
+// Style switcher: loads ./styles/<name>.js (export mount(stage, data) -> cleanup) + ./styles/<name>.css
+import * as data from "./data.js";
+import { initCursor, refreshCursor } from "./cursor.js";
+
+export const STYLES = [
+  ["bento", "Bento"], ["dust", "Dust"], ["infinite", "Infinite"], ["scatter", "Scatter"],
+  ["terminal", "Terminal"], ["kinetic", "Kinetic"], ["cinematic", "Cinematic"], ["editorial", "Editorial"],
+];
+const stage = document.getElementById("stage");
+const dock = document.querySelector(".dock");
+const wipe = document.querySelector(".wipe");
+let cleanup = null, current = null, busy = false;
+
+function loadCss(name) {
+  if (document.getElementById("css-" + name)) return Promise.resolve();
+  return new Promise(res => {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.id = "css-" + name; l.href = `site/styles/${name}.css`;
+    l.onload = l.onerror = res; document.head.append(l);
+  });
+}
+
+async function show(name, first = false) {
+  if (busy || name === current) return; busy = true;
+  const [mod] = await Promise.all([import(`./styles/${name}.js`), loadCss(name)]);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!first && window.gsap && !reduce) await gsap.to(wipe, { scaleY: 1, transformOrigin: "bottom", duration: .45, ease: "power3.in" });
+  if (cleanup) { try { cleanup(); } catch (e) { console.warn(e); } }
+  if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.kill());
+  stage.innerHTML = ""; stage.className = "style-" + name; document.body.dataset.style = name;
+  scrollTo(0, 0);
+  cleanup = mod.mount(stage, data) || null;
+  current = name;
+  dock.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === name));
+  try { localStorage.setItem("pf-style", name); } catch (e) {}
+  history.replaceState(null, "", "#" + name);
+  refreshCursor(name);
+  if (!first && window.gsap && !reduce) await gsap.to(wipe, { scaleY: 0, transformOrigin: "top", duration: .55, ease: "power3.out" });
+  busy = false;
+}
+
+dock.innerHTML = `<span class="lbl">View as</span>` + STYLES.map(([k, l]) => `<button data-s="${k}" aria-pressed="false">${l}</button>`).join("");
+dock.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.s); });
+
+if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+initCursor();
+let start = location.hash.slice(1);
+if (!STYLES.some(s => s[0] === start)) { try { start = localStorage.getItem("pf-style"); } catch (e) {} }
+if (!STYLES.some(s => s[0] === start)) start = "bento";
+show(start, true);

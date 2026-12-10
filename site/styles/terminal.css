@@ -1,0 +1,19 @@
+.style-terminal{--bg:#0a0c0a;--ink:#c8f7c5;--mute:#5f7a5d;--hi:#ffcf5c;--cur:#7dff7a;background:var(--bg);color:var(--ink);min-height:100vh;font:400 15px/1.65 "JetBrains Mono",monospace;padding:28px 0 130px}
+body[data-style="terminal"]{background:#0a0c0a}
+.style-terminal .win{max-width:980px;margin:0 auto;border:1px solid #1f2a1f;border-radius:12px;overflow:hidden;background:#0c0f0c;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.5);position:relative;z-index:6}
+.style-terminal .bar{display:flex;gap:8px;align-items:center;padding:12px 14px;background:#111611;border-bottom:1px solid #1f2a1f;color:var(--mute);font-size:12px}
+.style-terminal .bar i{width:11px;height:11px;border-radius:50%;background:#2a332a}.style-terminal .bar i:nth-child(1){background:#ff5f57}.style-terminal .bar i:nth-child(2){background:#febc2e}.style-terminal .bar i:nth-child(3){background:#28c840}
+.style-terminal .bar span{margin-left:10px}
+.style-terminal .out{padding:20px 22px 8px;min-height:62vh;max-height:70vh;overflow:auto;text-shadow:0 0 8px rgba(125,255,122,.25)}
+.style-terminal .out pre{margin:0;white-space:pre-wrap;font:inherit}
+.style-terminal .out .art{color:#7dff7a;font-size:clamp(6px,1.25vw,12px);line-height:1.1}
+.style-terminal .p{color:var(--hi)}
+.style-terminal .m{color:var(--mute)}
+.style-terminal .out a{color:#7dff7a}
+.style-terminal .line{display:flex;gap:10px;padding:8px 22px 18px;align-items:center}
+.style-terminal input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;caret-color:#7dff7a}
+.style-terminal .chips{max-width:980px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:8px;padding:0 4px;position:relative;z-index:6}
+.style-terminal .chips button{background:#111611;border:1px solid #1f2a1f;color:var(--ink);border-radius:6px;padding:7px 11px;cursor:pointer;font:inherit;font-size:13px}
+.style-terminal .chips button:hover{border-color:#7dff7a;color:#7dff7a}
+.style-terminal .scan{position:fixed;inset:0;pointer-events:none;z-index:7;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+@media (max-width:640px){.style-terminal{font-size:13px;padding:12px 10px 120px}.style-terminal .out{max-height:60vh}}

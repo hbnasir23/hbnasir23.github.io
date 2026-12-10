@@ -1,0 +1,117 @@
+// Single source of truth for every portfolio style. Real facts only (see cv/Haris_Profile.md).
+export const me = {
+  name: "Haris Bin Nasir",
+  short: "Haris",
+  role: "Full-stack developer & designer",
+  city: "Karachi, Pakistan",
+  line: "I design and build websites, apps and automations that look good and actually work.",
+  about: "Software engineer finishing a BE in Software Engineering at NED University (CGPA 3.55). About 1.5 years of professional work across PHP, WordPress, React, Vue and Flutter, plus AI and automation projects on the side.",
+  photo: "images/haris-photo1.png",
+  email: "hbnasir23@gmail.com",
+  whatsapp: "https://wa.me/923318115853",
+  links: [
+    { label: "GitHub", url: "https://github.com/hbnasir23" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/haris-bin-nasir/" },
+    { label: "X", url: "https://x.com/haris_b_nasir" },
+    { label: "Resume", url: "assets/resume.pdf" },
+  ],
+  stats: [
+    { n: "1.5 yrs", t: "professional work" },
+    { n: "3", t: "companies" },
+    { n: "2× 1st", t: "DevDay25 · EVOLVE'25" },
+    { n: "3.55", t: "CGPA, NED" },
+  ],
+};
+
+// Live sites built for clients / employers
+export const clients = [
+  { id: "rnp", name: "Remote Nurse Practitioners", kind: "Job board", url: "https://remotenursepractitioners.com/",
+    img: "images/work/rnp.png", tags: ["Next.js", "Prisma", "PostgreSQL"],
+    blurb: "Niche job board with 597+ remote NP jobs, filters by state and specialty, built end to end from a designer's screens." },
+  { id: "panto", name: "Pantoglasses", kind: "E-commerce", url: "https://pantoglasses.com/",
+    img: "images/clients/pantoglasses.webp", tags: ["WordPress", "WooCommerce", "PHP plugins"],
+    blurb: "Eyewear store: custom WordPress plugins in PHP, backend features and on-page SEO across ~100 pages." },
+  { id: "pantob2b", name: "Panto B2B", kind: "Wholesale store", url: "https://pantob2b.com/",
+    img: "images/clients/pantob2b.webp", tags: ["WordPress", "PHP", "B2B"],
+    blurb: "The wholesale side of Pantoglasses, with tailored backend functionality for trade buyers." },
+  { id: "wonairah", name: "Wonairah", kind: "Shopify store", url: "https://wonairah.com/",
+    img: "images/clients/wonairah.webp", tags: ["Shopify", "Liquid", "Responsive"],
+    blurb: "Beauty and cosmetics store built at Techelix: theme customisation, page layouts and mobile polish." },
+];
+
+// Things I built myself
+export const projects = [
+  { id: "seo", name: "SEONeuralyze", kind: "AI SEO tool", url: "https://seo-neuralyze-frontend.vercel.app/", img: "images/work/seo.png",
+    tags: ["Python", "SBERT", "Playwright", "React"], blurb: "Finds pages competing for the same Google search. Sentence-Transformers model, 85% accuracy, with a stealth crawler." },
+  { id: "pneumo", name: "PneumoScan", kind: "AI healthcare", url: "https://pneumo-scan-theta.vercel.app/", img: "images/work/pneumo.png",
+    tags: ["Python", "FastAPI", "Deep learning", "React"], blurb: "Chest X-ray + symptoms to flag pneumonia at 97.8% sensitivity, with a guardrail for non-medical images." },
+  { id: "spacia", name: "Spacia", kind: "AR furniture app", url: "https://github.com/hbnasir23/Spacia", img: null,
+    tags: ["Flutter", "Firebase", "Stripe"], blurb: "Shop furniture and preview it in your room with AR. Customer, business and admin dashboards." },
+  { id: "healthlab", name: "HealthLab", kind: "Health app", url: "https://github.com/hbnasir23/heath_lab", img: "images/healthlab-logo.png",
+    tags: ["Flutter", "Supabase"], blurb: "Wearable band vitals, telehealth, appointment booking and a pharmacy module." },
+  { id: "blog", name: "AI Blog Automation", kind: "n8n pipeline", url: null, img: null,
+    tags: ["n8n", "OpenAI", "WordPress"], blurb: "Researches, writes, links and publishes long-form posts to WordPress with SEO metadata." },
+  { id: "dizz", name: "Dizzables", kind: "Sign language app", url: "projects/dizzables-details.html", img: "images/dizzables-logo.png",
+    tags: ["Flutter", "BLE", "ESP32"], blurb: "Talks to ESP32 smart gloves over Bluetooth and translates gestures in real time." },
+  { id: "travel", name: "Lets Travel", kind: "Travel app", url: "https://github.com/hbnasir23/newww", img: "images/lets-travel-logo.png",
+    tags: ["Flutter", "Firebase"], blurb: "Destinations, hotels and rooms with reviews and booking info." },
+  { id: "oreon", name: "Oreon Recipes", kind: "Desktop app", url: "https://github.com/AunZaidii/Oreon-Recipes", img: "images/oreon-recipes-logo.png",
+    tags: ["C#", "WinForms"], blurb: "Desktop recipe manager with logins, categories and video tutorials." },
+];
+
+// Concept product sites (fictional brands). `live:true` once built under /work/<slug>/
+export const demos = [
+  { slug: "fizz", name: "Fizzwell Soda", fx: "Rolling cans", hue: "#ff5a36", live: true },
+  { slug: "aural", name: "Aural One", fx: "Exploded headphones", hue: "#9aa4b2" },
+  { slug: "stride", name: "Stride Lab", fx: "Sneaker configurator", hue: "#c6f432" },
+  { slug: "noir", name: "Velour Noir", fx: "Liquid perfume", hue: "#c9a06b" },
+  { slug: "brew", name: "Brew & Bloom", fx: "3D coffee carousel", hue: "#8a5a3b" },
+  { slug: "tempo", name: "Tempo Watch", fx: "3D rotation on scroll", hue: "#2f3b52" },
+  { slug: "loop", name: "Loop Lookbook", fx: "Infinite fashion gallery", hue: "#e8dcc8" },
+  { slug: "dew", name: "Dew Skin", fx: "Sticky grid story", hue: "#f2b8c6" },
+  { slug: "volt", name: "Volt EV", fx: "Cinematic fly-through", hue: "#3d7bff" },
+  { slug: "lens", name: "Lumen Camera", fx: "3D gallery path", hue: "#111111" },
+  { slug: "keys", name: "Clack Keyboards", fx: "3D cube gallery", hue: "#7a5cff" },
+  { slug: "fest", name: "Static Fest", fx: "Kinetic typography", hue: "#ff2e88" },
+  { slug: "drop", name: "Drop Studio", fx: "Ghost-trail type", hue: "#00d084" },
+  { slug: "stay", name: "Stay Kyoto", fx: "WebGL page transitions", hue: "#b5483b" },
+  { slug: "gem", name: "Orbit Jewels", fx: "Ripple hover", hue: "#d4af37" },
+  { slug: "leaf", name: "Leaf & Pot", fx: "Stack to grid", hue: "#3f7d4e" },
+  { slug: "crumb", name: "Crumb Bakery", fx: "Scattered polaroids", hue: "#e3a857" },
+  { slug: "steep", name: "Steep Tea", fx: "Letter animations", hue: "#6b8f4e" },
+  { slug: "prism", name: "Prism Phone", fx: "Layered zoom", hue: "#ff7a00" },
+  { slug: "table", name: "Table Nine", fx: "Wavy infinite text", hue: "#a0332c" },
+  { slug: "surge", name: "Surge Energy", fx: "Dust dissolve", hue: "#00e5ff" },
+  { slug: "atelier", name: "Atelier Form", fx: "Infinite canvas", hue: "#d9d2c5" },
+  { slug: "pulse", name: "Pulse Fitness", fx: "3D scroll text", hue: "#ff3b3b" },
+  { slug: "box", name: "Boxed Monthly", fx: "Folding box", hue: "#c58b4a" },
+  { slug: "kicks", name: "Kicks Grid", fx: "3D product grid", hue: "#ffffff" },
+];
+
+export const experience = [
+  { when: "Jul 2026 – now", role: "Associate Software Engineer", org: "Inhouse Software", what: "PHP + Craft CMS backend, Vue.js frontend, async queue jobs." },
+  { when: "Dec 2025 – Jun 2026", role: "Backend Developer", org: "Pantoglasses", what: "Custom WordPress plugins in PHP for retail and B2B stores." },
+  { when: "Sep 2025 – Jan 2026", role: "Web Developer Intern", org: "Techelix", what: "React CMS with MongoDB; Shopify and SEO work." },
+  { when: "Earlier", role: "Website Developer & Manager", org: "HussainMustafa.com", what: "Site upkeep and SEO blogs on Flutter, Dart and Python." },
+];
+
+export const awards = [
+  { t: "1st place — DevDay25 SQL Saga", s: "ACM NUCES, FAST Karachi · 35+ teams", img: "images/devday25-certificate.jpg" },
+  { t: "1st place — EVOLVE'25 AI/ML", s: "TE-Links, NED University", img: "images/ned-evolve25-certificate.jpg" },
+];
+
+export const skills = ["React", "Next.js", "TypeScript", "Vue.js", "Node.js", "PHP", "Laravel", "WordPress", "Shopify", "Python", "FastAPI", "PostgreSQL", "MongoDB", "Supabase", "Firebase", "Flutter", "n8n", "Three.js", "GSAP", "Figma"];
+
+export const services = [
+  { t: "Website fixes & speed", p: "from $49" },
+  { t: "Websites & WordPress", p: "from $199" },
+  { t: "Mobile apps", p: "from $399" },
+  { t: "Automation & AI", p: "from $79" },
+];
+
+// every card in one list (for galleries)
+export const allWork = () => [
+  ...clients.map(c => ({ ...c, group: "Client site" })),
+  ...projects.map(p => ({ ...p, group: "Project" })),
+  ...demos.map(d => ({ id: d.slug, name: d.name, kind: d.fx, url: d.live ? `work/${d.slug}/` : null, img: null, hue: d.hue, group: "Demo site", soon: !d.live })),
+];
