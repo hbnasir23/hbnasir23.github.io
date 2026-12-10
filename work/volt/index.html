@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volt EV — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept electric-car site for a made-up brand: a cinematic camera fly-through around a 3D car on a night road, driven by scroll. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+  :root{--blue:#3d7bff;--ink:#e9eefb;--mute:#8691ab}
+  body{background:#05070c;color:var(--ink);font-family:"Inter",sans-serif}
+  canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+  .shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,7,12,.75),rgba(5,7,12,0) 45%),linear-gradient(0deg,rgba(5,7,12,.7),rgba(5,7,12,0) 35%)}
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw}
+  header b{font:700 20px/1 "Chakra Petch";letter-spacing:.3em}
+  header a{font:600 13px/1 "Chakra Petch";letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(233,238,251,.35);padding:10px 16px;border-radius:2px}
+  .hud{position:fixed;right:4vw;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px;font:600 11px/1 "Chakra Petch";letter-spacing:.14em;color:var(--mute)}
+  .hud span{display:flex;align-items:center;gap:10px;transition:color .4s}
+  .hud span::before{content:"";width:18px;height:1px;background:currentColor;transition:width .4s}
+  .hud span.on{color:var(--ink)}.hud span.on::before{width:40px;background:var(--blue)}
+  main{position:relative;z-index:2}
+  .ch{height:140vh;padding:0 5vw}
+  .ch .in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:10vh;max-width:520px}
+  .ch:first-child .in{justify-content:center}
+  .tag{font:600 12px/1 "Chakra Petch";letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
+  h1{font:700 clamp(64px,10vw,170px)/.82 "Chakra Petch";letter-spacing:-.02em;margin:14px 0 22px;text-transform:uppercase}
+  h2{font:700 clamp(40px,5vw,84px)/.9 "Chakra Petch";margin:12px 0 16px;text-transform:uppercase}
+  .ch p{color:#b6c0d8;line-height:1.6;margin:0;font-size:16px}
+  .stats{display:flex;gap:34px;margin-top:22px}
+  .stats b{display:block;font:700 40px/1 "Chakra Petch"}
+  .stats small{color:var(--mute);font-size:12px;letter-spacing:.06em}
+  .order{height:120vh}
+  .order .in{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center}
+  .order h2{font-size:clamp(48px,7vw,120px)}
+  .order a{display:inline-block;margin-top:20px;background:var(--blue);color:#fff;text-decoration:none;font:700 14px/1 "Chakra Petch";letter-spacing:.16em;text-transform:uppercase;padding:18px 30px;border-radius:2px}
+  footer{position:relative;z-index:2;background:#05070c;padding:10vh 5vw 8vh;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid #161b27;font-size:13px;color:var(--mute);line-height:1.7}
+  footer b{font:700 28px/1 "Chakra Petch";color:var(--ink);letter-spacing:.2em}
+  @media (max-width:760px){.hud{display:none}.shade{background:linear-gradient(0deg,rgba(5,7,12,.92),rgba(5,7,12,0) 55%)}.stats{gap:20px}.stats b{font-size:30px}.ch:first-child .in{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<header><b>VOLT</b><a href="#order">Reserve</a></header>
+<nav class="hud" aria-hidden="true"><span class="on">Arrive</span><span>Profile</span><span>Above</span><span>Signature</span><span>Drive</span></nav>
+<main>
+  <section class="ch"><div class="in"><span class="tag">Volt One · 2027</span><h1 data-reveal="chars">Quiet speed.</h1><p>An electric grand tourer that does 0–100 before you finish the sentence. Scroll to walk around it.</p></div></section>
+  <section class="ch"><div class="in"><span class="tag">01 · Profile</span><h2>Drag 0.19.</h2><p>One unbroken line from nose to tail. Air barely notices it's there, so the battery doesn't either.</p></div></section>
+  <section class="ch"><div class="in"><span class="tag">02 · Above</span><h2>A roof of glass.</h2><p>The whole cabin sits under one piece of tinted glass. Stars at night, shade by day.</p></div></section>
+  <section class="ch"><div class="in"><span class="tag">03 · Signature</span><h2>One light, end to end.</h2><p>A single LED bar across the tail. You'll know it in the rear-view mirror.</p></div></section>
+  <section class="ch"><div class="in"><span class="tag">04 · Drive</span><h2>620 km on a charge.</h2><p>And 300 km back in 15 minutes on a fast charger. Long trips, short stops.</p>
+    <div class="stats"><div><b>2.9 s</b><small>0–100 km/h</small></div><div><b>620 km</b><small>range (WLTP)</small></div><div><b>580 kW</b><small>peak power</small></div></div></div></section>
+  <section class="order" id="order"><div class="in"><div><span class="tag">Reservations open</span><h2>Yours from $79k.</h2><a href="#order">Reserve a Volt One</a></div></div></section>
+</main>
+<footer><b>VOLT</b><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
+smooth(); credit("Volt"); reveals(); ready();
+
+const cv = document.getElementById("gl");
+const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070c); scene.fog = new THREE.Fog(0x05070c, 14, 60);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .35;
+const cam = new THREE.PerspectiveCamera(36, 1, .1, 200);
+const moon = new THREE.DirectionalLight(0x9fb7ff, 1.2); moon.position.set(-6, 10, 4); scene.add(moon);
+const rim = new THREE.DirectionalLight(0x3d7bff, 1.1); rim.position.set(6, 3, -8); scene.add(rim);
+
+// ---------- car: body = extruded side profile; greenhouse = darker extrusion ----------
+function extrude(pts, width, mat, bevel = .14) {
+  const s = new THREE.Shape(); pts.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y));
+  const g = new THREE.ExtrudeGeometry(s, { depth: width, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 5, curveSegments: 24 });
+  g.translate(0, 0, -width / 2); g.rotateY(Math.PI / 2); return new THREE.Mesh(g, mat);
+}
+const paint = new THREE.MeshPhysicalMaterial({ color: 0x2d5fd6, metalness: .6, roughness: .28, clearcoat: 1, clearcoatRoughness: .05 });
+const glass = new THREE.MeshPhysicalMaterial({ color: 0x0a0d14, metalness: .2, roughness: .05, clearcoat: 1 });
+const car = new THREE.Group(); scene.add(car);
+const bodyPts = [[2.35, .36], [2.4, .62], [2.15, .82], [1.2, .98], [.4, 1.12], [-.9, 1.18], [-1.9, 1.06], [-2.35, .92], [-2.4, .5], [-2.25, .34], [-1.85, .34], [-1.7, .62], [-1.2, .62], [-1.05, .34], [1.05, .34], [1.2, .62], [1.7, .62], [1.85, .34]];
+car.add(extrude(bodyPts, 1.72, paint));
+car.add(extrude([[1.05, .98], [.25, 1.44], [-.95, 1.5], [-1.95, 1.08], [-1.7, 1.02], [.9, .98]], 1.5, glass, .12));
+// wheels with a bright rim ring
+const tyre = new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: .9 }), rimM = new THREE.MeshStandardMaterial({ color: 0x9aa4b8, metalness: 1, roughness: .25 });
+const wheels = [];
+[[-1.45, 1], [-1.45, -1], [1.45, 1], [1.45, -1]].forEach(([z, x]) => {
+  const w = new THREE.Group();
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .3, 40), tyre); t.rotation.z = Math.PI / 2; w.add(t);
+  const rr = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .32, 40), rimM); rr.rotation.z = Math.PI / 2; w.add(rr);
+  for (let i = 0; i < 5; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(.33, .05, .26), tyre); sp.rotation.x = i / 5 * Math.PI; w.add(sp); }
+  w.position.set(x * 1.02, .42, -z); car.add(w); wheels.push(w);
+});
+// light bars (emissive) + glow sprites
+const white = new THREE.MeshBasicMaterial({ color: 0xdfe9ff }), red = new THREE.MeshBasicMaterial({ color: 0xff2a3c });
+const front = new THREE.Mesh(new THREE.BoxGeometry(1.7, .035, .05), white); front.position.set(0, .8, -2.47); car.add(front);
+const rear = new THREE.Mesh(new THREE.BoxGeometry(1.9, .06, .05), red); rear.position.set(0, .92, 2.47); car.add(rear);
+function glow(color, size) { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, color); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false })); s.scale.set(size * 2.4, size * .7, 1); return s; }
+const rg = glow("rgba(255,40,60,.55)", 1.1); rg.position.set(0, .92, 2.6); car.add(rg);
+const fg = glow("rgba(200,220,255,.8)", 1.2); fg.position.set(0, .8, -2.6); car.add(fg);
+// headlight beams on the road
+const beam = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 9), new THREE.MeshBasicMaterial({ color: 0x9fb7ff, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false }));
+beam.rotation.x = -Math.PI / 2; beam.position.set(0, .02, -7); car.add(beam);
+// soft contact shadow
+const sh = document.createElement("canvas"); sh.width = sh.height = 128; { const g = sh.getContext("2d"); const gr = g.createRadialGradient(64, 64, 10, 64, 64, 64); gr.addColorStop(0, "rgba(0,0,0,.85)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 6.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = .015; car.add(shadow);
+
+// ---------- road, lane dashes and street lights (they scroll past while driving) ----------
+const road = new THREE.Mesh(new THREE.PlaneGeometry(14, 260), new THREE.MeshStandardMaterial({ color: 0x0b0e15, roughness: .55, metalness: .3 })); road.rotation.x = -Math.PI / 2; scene.add(road);
+const dashes = new THREE.InstancedMesh(new THREE.PlaneGeometry(.12, 1.6), new THREE.MeshBasicMaterial({ color: 0x5a6375 }), 60);
+const edgeL = new THREE.InstancedMesh(new THREE.PlaneGeometry(.08, 3), new THREE.MeshBasicMaterial({ color: 0x3d7bff }), 60), edgeR = edgeL.clone();
+const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(.05, .05, 5, 8), new THREE.MeshStandardMaterial({ color: 0x1a1f2b }), 24);
+const lamps = new THREE.InstancedMesh(new THREE.SphereGeometry(.16, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffd9a0 }), 24);
+[dashes, edgeL, edgeR, poles, lamps].forEach(m => scene.add(m));
+const dummy = new THREE.Object3D();
+function layout(off) {
+  for (let i = 0; i < 60; i++) { const z = ((i * 4 + off) % 240) - 200;
+    dummy.position.set(0, .012, z); dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); dashes.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(-3.6, .012, z); dummy.updateMatrix(); edgeL.setMatrixAt(i, dummy.matrix); dummy.position.set(3.6, .012, z); dummy.updateMatrix(); edgeR.setMatrixAt(i, dummy.matrix); }
+  for (let i = 0; i < 24; i++) { const z = ((i * 10 + off) % 240) - 200, side = i % 2 ? 1 : -1;
+    dummy.rotation.set(0, 0, 0); dummy.position.set(side * 6, 2.5, z); dummy.updateMatrix(); poles.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(side * 5.6, 5, z); dummy.updateMatrix(); lamps.setMatrixAt(i, dummy.matrix); }
+  [dashes, edgeL, edgeR, poles, lamps].forEach(m => m.instanceMatrix.needsUpdate = true);
+}
+
+// ---------- camera path: one smooth curve through five shots ----------
+const CAM = [[5.2, 1.3, -6.5], [8.4, 1.6, -.3], [1.2, 10.5, 1.5], [-3.6, 1.2, 7.2], [0, 2.3, 8.6]].map(p => new THREE.Vector3(...p));
+const LOOK = [[1.3, .8, -.5], [0, .8, 0], [0, 0, 0], [0, .9, 1.4], [0, .9, -6]].map(p => new THREE.Vector3(...p));
+const camCurve = new THREE.CatmullRomCurve3(CAM, false, "centripetal"), lookCurve = new THREE.CatmullRomCurve3(LOOK, false, "centripetal");
+const S = eased({ p: 0, speed: 0 }, 2.6);
+let prog = 0;
+const hud = [...document.querySelectorAll(".hud span")];
+ScrollTrigger.create({ trigger: "main", start: "top top", end: () => document.querySelector(".order").offsetTop - innerHeight * .2, onUpdate: st => {
+  prog = st.progress; const k = Math.min(4, Math.round(prog * 4)); hud.forEach((h, i) => h.classList.toggle("on", i === k)); } });
+let mx = 0, my = 0; addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+function resize() { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+let roadOff = 0;
+const P = new THREE.Vector3(), L = new THREE.Vector3();
+loop((dt, t) => {
+  S.t.p = prog; S.t.speed = clamp((prog - .72) / .2) * 38 + 1.2; S.step(dt);
+  const p = clamp(S.v.p);
+  camCurve.getPoint(p, P); lookCurve.getPoint(p, L);
+  // phones: back the camera off so the whole car fits a tall screen
+  if (mobile()) { P.sub(L).multiplyScalar(1.6).add(L); L.y -= 1.1; L.x *= .2; }
+  P.x += mx * .6; P.y += -my * .35;
+  cam.position.copy(P); cam.lookAt(L);
+  if (!reduce) roadOff += S.v.speed * dt;
+  layout(roadOff);
+  wheels.forEach(w => w.rotation.x -= S.v.speed * dt / .42);
+  car.position.y = Math.sin(t * 9) * .004 * S.v.speed / 10;        // tiny road buzz at speed
+  r.render(scene, cam);
+});
+</script>
+</body>
+</html>

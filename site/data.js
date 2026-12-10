@@ -69,7 +69,7 @@ export const demos = [
   { slug: "tempo", name: "Tempo Watch", fx: "3D rotation on scroll", hue: "#2f3b52", live: true },
   { slug: "loop", name: "Loop Lookbook", fx: "Infinite fashion gallery", hue: "#e8dcc8", live: true },
   { slug: "dew", name: "Dew Skin", fx: "Sticky grid story", hue: "#f2b8c6", live: true },
-  { slug: "volt", name: "Volt EV", fx: "Cinematic fly-through", hue: "#3d7bff" },
+  { slug: "volt", name: "Volt EV", fx: "Cinematic fly-through", hue: "#3d7bff", live: true },
   { slug: "lens", name: "Lumen Camera", fx: "3D gallery path", hue: "#111111" },
   { slug: "keys", name: "Clack Keyboards", fx: "3D cube gallery", hue: "#7a5cff" },
   { slug: "fest", name: "Static Fest", fx: "Kinetic typography", hue: "#ff2e88" },
