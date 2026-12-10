@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism 3 — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept phone launch page: the phone fans out into its layers and the camera flies through each one, from cover glass to the coloured back. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#0d0d0f;--ink:#f2f0ec;--acc:#ff7a00;--pw:min(290px,56vw)}
+  body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",sans-serif}
+  header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;pointer-events:none}
+  header b{font-weight:700;letter-spacing:.02em}
+  header span{font:400 12px/1 "JetBrains Mono",monospace;opacity:.6}
+  .stage{height:760vh;position:relative}
+  .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--acc) 28%,transparent),transparent 55%);opacity:.6}
+  .big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:700 clamp(110px,24vw,420px)/.8 "Space Grotesk",sans-serif;letter-spacing:-.06em;color:#1b1b1e;white-space:nowrap;pointer-events:none}
+  .big i{font-style:normal;color:var(--acc)}
+  .stack{position:absolute;left:50%;top:50%;width:var(--pw);height:calc(var(--pw)*2.06);margin:calc(var(--pw)*-1.03) 0 0 calc(var(--pw)*-.5)}
+  .layer{position:absolute;inset:0;border-radius:calc(var(--pw)*.15);will-change:transform,opacity}
+  .layer svg{width:100%;height:100%;display:block}
+  .l-glass{background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 40%,rgba(255,255,255,.12) 60%,rgba(255,255,255,0) 70%);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(1px)}
+  .l-glass::after{content:"";position:absolute;top:3.2%;left:50%;width:9%;aspect-ratio:1;margin-left:-4.5%;border-radius:50%;background:#050506;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+  .l-display{overflow:hidden;background:#111}
+  .l-display .wall{position:absolute;inset:0;background:conic-gradient(from 210deg at 60% 65%,#ff7a00,#ff2d6f,#6a3cff,#00c2ff,#ff7a00);filter:saturate(1.1)}
+  .l-display .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.55))}
+  .l-display .time{position:absolute;top:13%;left:0;right:0;text-align:center;font:500 calc(var(--pw)*.24)/1 "Space Grotesk";letter-spacing:-.04em}
+  .l-display .date{position:absolute;top:10%;left:0;right:0;text-align:center;font-size:calc(var(--pw)*.045);opacity:.85}
+  .l-display .wid{position:absolute;bottom:7%;left:7%;right:7%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .l-display .wid div{height:calc(var(--pw)*.2);border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:8px;font-size:calc(var(--pw)*.04)}
+  .l-display .wid b{display:block;font-size:calc(var(--pw)*.08);font-weight:500}
+  .l-frame{padding:calc(var(--pw)*.035);background:linear-gradient(140deg,#d8d6d2,#6f6d6a 30%,#f5f3ef 52%,#5e5c59 75%,#c9c7c3);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .l-frame .shade{display:none}
+  .l-back{background:var(--acc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -40px 80px rgba(0,0,0,.2);transition:background .6s}
+  .bump{position:absolute;top:3.5%;left:6%;width:42%;aspect-ratio:1;border-radius:26%;background:color-mix(in srgb,var(--acc) 80%,#000);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.25)}
+  .bump i{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a4a66,#06070a 55%);box-shadow:0 0 0 3px #1b1b1d,0 0 0 4px rgba(255,255,255,.2)}
+  .bump i:nth-child(1){top:8%;left:8%}.bump i:nth-child(2){top:54%;left:8%}.bump i:nth-child(3){top:31%;left:54%}
+  .bump u{position:absolute;right:12%;top:10%;width:9%;aspect-ratio:1;border-radius:50%;background:#fff3d6}
+  .l-back .mark{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-weight:700;letter-spacing:.3em;font-size:calc(var(--pw)*.05);opacity:.4}
+  .shade{position:absolute;inset:0;border-radius:inherit;background:#000;pointer-events:none}
+  .info{position:absolute;left:5vw;top:50%;width:min(360px,30vw);transform:translateY(-50%)}
+  .info article{position:absolute;top:0;left:0;width:100%;transform:translateY(-50%);opacity:0}
+  .info small{font:400 12px/1 "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.1em}
+  .info h2{font:700 clamp(34px,4vw,62px)/1 "Space Grotesk";margin:12px 0;letter-spacing:-.03em}
+  .info p{margin:0;line-height:1.6;opacity:.7}
+  .specs{position:absolute;right:5vw;top:50%;transform:translateY(-50%);text-align:right;font:400 13px/2 "JetBrains Mono",monospace;opacity:0}
+  .specs b{display:block;font:700 clamp(28px,3vw,46px)/1.15 "Space Grotesk";color:var(--ink)}
+  .hero-copy{position:absolute;left:0;right:0;bottom:7vh;text-align:center}
+  .hero-copy p{margin:0 0 6px;opacity:.7}
+  .hero-copy small{font:400 12px/1 "JetBrains Mono",monospace;opacity:.5}
+  .pick{position:absolute;left:0;right:0;bottom:8vh;display:flex;justify-content:center;gap:14px;align-items:center;opacity:0;pointer-events:none}
+  .pick button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;outline-offset:3px;transition:transform .3s,border-color .3s}
+  .pick button[aria-pressed=true]{border-color:var(--ink);transform:scale(1.15)}
+  .pick span{font:400 13px/1 "JetBrains Mono",monospace;min-width:110px}
+  .buy{padding:18vh 5vw;display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:end}
+  .buy h2{font:700 clamp(48px,7vw,120px)/.9 "Space Grotesk";margin:0;letter-spacing:-.05em}
+  .buy h2 i{font-style:normal;color:var(--acc)}
+  .buy p{line-height:1.7;opacity:.7;margin:0 0 24px}
+  .buy a{display:inline-block;padding:16px 30px;border-radius:99px;background:var(--acc);color:#111;font-weight:700}
+  footer{padding:0 5vw 6vh;font-size:13px;opacity:.5;line-height:1.7}
+  @media (max-width:760px){
+    :root{--pw:min(210px,52vw)}
+    .info{left:6vw;right:6vw;top:auto;bottom:16vh;width:auto;transform:none}
+    .info article{transform:none;bottom:0;top:auto}
+    .info h2{font-size:30px;margin:8px 0}.info p{font-size:14px}
+    .specs{right:auto;left:6vw;top:13vh;transform:none;text-align:left;line-height:1.6}
+    .specs b{font-size:22px}
+    .buy{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header><b>PRISM</b><span>3 · concept</span></header>
+<section class="stage" aria-label="Prism 3, layer by layer">
+  <div class="pin">
+    <div class="glow"></div>
+    <div class="big" aria-hidden="true">PRISM<i>3</i></div>
+    <div class="stack">
+      <div class="layer l-back"><div class="bump"><i></i><i></i><i></i><u></u></div><div class="mark">PRISM</div></div>
+      <div class="layer l-batt"><svg viewBox="0 0 290 597"><rect x="20" y="150" width="250" height="400" rx="20" fill="#1d1f22" stroke="#3a3d42"/><rect x="20" y="150" width="250" height="60" rx="20" fill="#26292d"/><text x="145" y="330" fill="#cfd3d8" font-family="Space Grotesk" font-weight="700" font-size="40" text-anchor="middle">5,100</text><text x="145" y="358" fill="#8b9096" font-family="JetBrains Mono" font-size="13" text-anchor="middle">mAh · Li-ion</text><path d="M120 400 l14 -26 v18 h22 l-14 26 v-18z" fill="#ff7a00"/><rect x="20" y="30" width="250" height="100" rx="18" fill="#161719"/></svg></div>
+      <div class="layer l-board"><svg viewBox="0 0 290 597"><path d="M18 22 H272 V210 H200 V300 H18Z" fill="#0f3b2c" stroke="#1f6b4f"/><g stroke="#c9a24a" stroke-width="1.4" fill="none" opacity=".8"><path d="M40 60 H120 V110 H180"/><path d="M60 250 V180 H150 V140"/><path d="M230 60 V160 H180"/><path d="M40 280 H160 V230"/><path d="M90 40 V90"/><path d="M200 190 H250"/></g><rect x="110" y="110" width="70" height="70" rx="6" fill="#1a1c1f" stroke="#55595f"/><text x="145" y="150" fill="#8b9096" font-family="JetBrains Mono" font-size="10" text-anchor="middle">P3 SoC</text><rect x="40" y="130" width="50" height="34" rx="4" fill="#26292d"/><rect x="200" y="80" width="46" height="46" rx="4" fill="#26292d"/><rect x="40" y="200" width="70" height="30" rx="4" fill="#26292d"/><circle cx="62" cy="62" r="20" fill="#0b0c0e" stroke="#3a3d42"/><circle cx="62" cy="62" r="9" fill="#24324a"/><rect x="110" y="520" width="70" height="56" rx="8" fill="#0f3b2c" stroke="#1f6b4f"/><rect x="130" y="560" width="30" height="14" rx="4" fill="#8b9096"/></svg></div>
+      <div class="layer l-frame"></div>
+      <div class="layer l-display"><div class="wall"></div><div class="date">Thursday 10 December</div><div class="time">10:08</div><div class="wid"><div><b>24°</b>Karachi</div><div><b>8.2k</b>steps</div></div></div>
+      <div class="layer l-glass"></div>
+    </div>
+    <div class="info" aria-live="polite"></div>
+    <div class="specs"><b>6.4″</b>OLED 1–144Hz<b>50 MP</b>three cameras<b>2 days</b>battery<b>189 g</b>titanium</div>
+    <div class="hero-copy"><p>A phone you can see straight through.</p><small>scroll ↓ to take it apart</small></div>
+    <div class="pick" role="group" aria-label="Back colour"></div>
+  </div>
+</section>
+<section class="buy" aria-label="Pre-order">
+  <h2 data-reveal="words">Prism <i>3.</i> From $699.</h2>
+  <div><p>Six layers, one slab. Pre-orders open in spring, shipping in all four colours.</p><a href="#" onclick="return false">Pre-order</a></div>
+</section>
+<footer data-credit></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
+smooth(); credit("Prism"); reveals(); ready();
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+
+// front-to-back order; the stack's DOM order is back-to-front so the glass paints on top
+const LAYERS = [
+  ["l-glass", "01 · cover", "Ceramic glass", "Four times harder to scratch, and it shrugs off a drop onto tiles from waist height."],
+  ["l-display", "02 · screen", "Edge-to-edge OLED", "6.4 inches, 1 to 144Hz. It slows to 1Hz when nothing moves, which is where the battery life comes from."],
+  ["l-frame", "03 · frame", "Brushed titanium", "One piece, milled not bent. Lighter than steel and it warms in your hand."],
+  ["l-board", "04 · brains", "P3 chip, folded board", "The logic board folds in half to make room for a bigger battery. Same speed, half the footprint."],
+  ["l-batt", "05 · power", "5,100 mAh", "Two full days of normal use. Charges to half in eighteen minutes."],
+  ["l-back", "06 · back", "Frosted colour glass", "Etched, so it never shows prints. Pick yours below."],
+];
+const els = LAYERS.map(([c]) => document.querySelector("." + c));
+els.forEach(el => { const s = document.createElement("div"); s.className = "shade"; el.appendChild(s); });
+const info = document.querySelector(".info");
+info.innerHTML = LAYERS.map(([, a, b, c]) => `<article><small>${a}</small><h2>${b}</h2><p>${c}</p></article>`).join("");
+const arts = [...info.children];
+const big = document.querySelector(".big"), heroCopy = document.querySelector(".hero-copy"), specs = document.querySelector(".specs"), pick = document.querySelector(".pick");
+
+const COLORS = [["Ember", "#ff7a00"], ["Graphite", "#3c3d41"], ["Glacier", "#b9d4e6"], ["Moss", "#6f8a5a"]];
+pick.innerHTML = COLORS.map(([n, c], i) => `<button style="--c:${c}" aria-label="${n}" aria-pressed="${i === 0}"></button>`).join("") + `<span>${COLORS[0][0]}</span>`;
+pick.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
+  document.documentElement.style.setProperty("--acc", COLORS[i][1]);
+  pick.querySelectorAll("button").forEach((o, j) => o.setAttribute("aria-pressed", i === j)); pick.querySelector("span").textContent = COLORS[i][0];
+  bumpT = 1;
+}));
+let bumpT = 0, bump = 0;
+
+// scroll -> targets; the loop eases. explode e: 0 assembled, 1 fanned. cam: which layer we're "standing in front of".
+let pT = 0, pV = 0;
+ScrollTrigger.create({ trigger: ".stage", start: "top top", end: "bottom bottom", onUpdate: s => pT = s.progress });
+let mxT = 0, myT = 0, mx = 0, my = 0;
+addEventListener("pointermove", e => { mxT = e.clientX / innerWidth - .5; myT = e.clientY / innerHeight - .5; });
+
+loop((dt, t) => {
+  pV = ease(pV, pT, dt, 4.5); mx = ease(mx, mxT, dt, 3); my = ease(my, myT, dt, 3);
+  bumpT = ease(bumpT, 0, dt, 3); bump = ease(bump, bumpT, dt, 10);
+  const e = ss(.04, .16, pV);                       // fan out
+  const cam = lerp(-1, 5, ss(.16, .9, pV));         // fly from in front of the glass to the back
+  const N = LAYERS.length, m = mobile();
+  els.forEach((el, i) => {
+    const z = i - cam;                              // >0: still ahead of us (behind the focus), <0: we've flown past it
+    let sc, op, y, x, blur = 0, shade;
+    if (z >= 0) {   // ahead: recede into a fanned deck, up and to the right
+      sc = 1 / (1 + z * .16 * e); y = -z * (m ? 26 : 34) * e; x = z * (m ? 14 : 30) * e; op = 1 - ss(3.2, 4.5, z);
+      shade = clamp(z * .16 * e, 0, .6);
+    } else {        // passed: grows past the camera and dissolves
+      const p = -z; sc = 1 + p * 2.6; y = p * 120; x = -p * 40; op = 1 - ss(0, .7, p); blur = p * 12; shade = 0;
+    }
+    // tilt with the pointer, a touch more on layers further away
+    const rx = (-my * 10) * (1 + Math.max(z, 0) * .15), ry = (mx * 14) * (1 + Math.max(z, 0) * .15);
+    const wob = i === N - 1 ? bump * 6 : 0;
+    el.style.transform = `perspective(1400px) translate(${x + mx * 20 * Math.max(z, 0) * e}px,${y}px) rotateX(${rx}deg) rotateY(${ry + wob}deg) scale(${sc})`;
+    el.style.opacity = op; el.style.filter = blur > .3 ? `blur(${blur}px)` : "";
+    el.style.visibility = op < .01 ? "hidden" : "visible";
+    el.lastChild.style.opacity = shade;
+  });
+  // copy for the layer nearest the camera
+  arts.forEach((a, i) => { const d = Math.abs(cam - i); const o = (1 - ss(.22, .5, d)) * ss(.12, .2, pV);
+    a.style.opacity = o; a.style.transform = `translateY(${m ? 0 : -50}%) translateY(${(i - cam) * 40}px)`; a.style.pointerEvents = o > .5 ? "auto" : "none"; });
+  big.style.opacity = 1 - ss(.02, .12, pV) + ss(.9, .96, pV) * .8;
+  big.style.transform = `translateY(-50%) scale(${1 + ss(0, .16, pV) * .3})`;
+  heroCopy.style.opacity = 1 - ss(.01, .06, pV);
+  specs.style.opacity = ss(.06, .12, pV) * (1 - ss(.16, .22, pV));
+  const po = ss(.9, .95, pV); pick.style.opacity = po; pick.style.pointerEvents = po > .5 ? "auto" : "none";
+  info.style.opacity = 1 - ss(.92, .97, pV) * (m ? 1 : 0);
+});
+</script>
+</body>
+</html>
