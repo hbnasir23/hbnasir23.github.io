@@ -25,9 +25,13 @@
   .hero h1{font-weight:300;font-size:clamp(56px,10vw,170px);line-height:.9;letter-spacing:-.04em;margin:0}
   .hero h1 em{font-style:normal;font-weight:600}
   .hero p{max-width:34ch;color:var(--mute);font-size:18px;line-height:1.5;margin:18px 0 0}
-  .explode{height:420vh}
+  .explode{height:500vh}
   .labels{position:fixed;inset:0;z-index:3;pointer-events:none}
-  .lab{position:absolute;left:6vw;top:50%;margin-top:-60px;visibility:hidden;max-width:230px}
+  .lab{position:absolute;left:0;top:0;visibility:hidden;width:230px;will-change:transform}
+  .leads{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .leads line{stroke:#cfd6e4;stroke-width:1}
+  .leads circle{fill:#fff}
+  .leads .halo{fill:none;stroke:#fff;stroke-opacity:.35}
   
   .lab b{display:block;font-weight:600;font-size:16px;margin:4px 0 4px}
   .lab span{color:var(--mute);font-size:13px;line-height:1.45}
@@ -42,7 +46,7 @@
   footer{position:relative;z-index:2;padding:10vh 4vw 6vh;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;background:var(--bg)}
   footer h2{font-weight:300;font-size:clamp(40px,6vw,90px);letter-spacing:-.04em;margin:0}
   footer a{color:inherit}
-  @media (max-width:760px){.grid{grid-template-columns:1fr 1fr}.lab{max-width:none;top:auto;bottom:110px;margin-top:0;left:16px;right:16px}.lab span{display:none}.lab::before{display:none}}
+  @media (max-width:760px){.grid{grid-template-columns:1fr 1fr}.lab{width:180px}.lab span:not(.mono){display:none}}
 </style>
 </head>
 <body>
@@ -51,6 +55,7 @@
 <section class="hero"><span class="mono">Aural One · wireless over-ear</span><h1>Silence,<br><em>engineered.</em></h1><p>Forty hours of battery, adaptive noise cancelling and a sound stage that feels like a room. Scroll to take it apart.</p></section>
 <section class="explode" aria-label="Exploded view"></section>
 <div class="labels" aria-live="polite">
+  <svg class="leads" aria-hidden="true"></svg>
   <div class="lab l" data-k="band"><span class="mono">01</span><b>Memory-foam headband</b><span>Spreads the weight so it disappears after an hour.</span></div>
   <div class="lab r" data-k="cushion"><span class="mono">02</span><b>Protein-leather cushions</b><span>Seal out the room without pressing on your glasses.</span></div>
   <div class="lab l" data-k="driver"><span class="mono">03</span><b>40 mm beryllium driver</b><span>Fast, stiff and clean from deep bass to crisp highs.</span></div>
@@ -135,19 +140,16 @@ if (!reduce) {
   const lenis = new Lenis({ lerp: .09, smoothWheel: true });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-  gsap.set(labs, { autoAlpha: 0, y: 14 });
   const tl = gsap.timeline({ defaults: { ease: "power2.inOut" },
     scrollTrigger: { trigger: ".explode", start: "top bottom", endTrigger: ".spec", end: "top top", scrub: true, invalidateOnRefresh: true } });
   tl.to(target, { turn: () => mobile() ? .3 : .18, tilt: .22, px: () => mobile() ? -2.6 : -1.9, pz: () => mobile() ? -2 : -4.5, duration: 1.5 }, 0);
   K.forEach((k, i) => {                                       // layers peel off one after another
-    tl.to(target, { [k]: 1, duration: 1.4 }, 1.4 + i * .8);
-    tl.to(labs[i], { autoAlpha: 1, y: 0, duration: .45, ease: "power2.out" }, 1.7 + i * .8);
-    tl.to(labs[i], { autoAlpha: 0, y: -14, duration: .4, ease: "power2.in" }, 2.45 + i * .8);
+    tl.to(target, { [k]: 1, duration: .75 }, 1.4 + i * 1.25);   // move out, then dwell so its card can be read
   });
-  tl.to({}, { duration: .8 }, 6.4);                           // hold fully exploded
-  K.slice().reverse().forEach((k, i) => tl.to(target, { [k]: 0, duration: 1.1 }, 7.2 + i * .25)); // snap back together
-  tl.to(target, { turn: .25, tilt: 0, px: () => mobile() ? 0 : 2.9, pz: () => mobile() ? -6 : -3.5, duration: 2 }, 7.4);
-} else { Object.assign(target, { band: .6, cushion: .6, driver: .6, anc: .6, cup: .6, turn: -.55 }); Object.assign(shown, target); apply(); labs.forEach(l => l.style.opacity = 1); }
+  tl.to({}, { duration: .9 }, 6.9);                           // hold fully exploded
+  K.slice().reverse().forEach((k, i) => tl.to(target, { [k]: 0, duration: 1.1 }, 7.8 + i * .25)); // snap back together
+  tl.to(target, { turn: .25, tilt: 0, px: () => mobile() ? 0 : 2.9, pz: () => mobile() ? -6 : -3.5, duration: 2 }, 8.0);
+} else { Object.assign(target, { band: .6, cushion: .6, driver: .6, anc: .6, cup: .6, turn: -.55 }); Object.assign(shown, target); apply(); }
 
 // finishes
 const cbox = document.querySelector(".colors");
@@ -155,6 +157,43 @@ cbox.innerHTML = FINISH.map(([n, c], i) => `<button aria-label="${n}" aria-press
 cbox.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   cbox.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   const to = new THREE.Color(FINISH[+b.dataset.i][1]); gsap.to(shell.color, { r: to.r, g: to.g, b: to.b, duration: .6 }); });
+
+// ---- callouts: each card sits right above its part, with a leader line down to a dot on it ----
+const leads = document.querySelector(".leads"), NS = "http://www.w3.org/2000/svg";
+leads.innerHTML = "";
+const marks = labs.map(() => { const g = document.createElementNS(NS, "g");
+  g.innerHTML = '<line/><circle class="halo" r="9"/><circle r="3.5"/>'; leads.appendChild(g); return g; });
+const TOP = { cushion: 1.28, driver: .86, anc: 1.06, cup: 1.36 };   // local height of each part's top edge
+const v = new THREE.Vector3();
+function anchor(k) {
+  if (k === "band") head.localToWorld(v.set(0, band.position.y + 2.37, 0));
+  else { const m = R.parts[k][0]; R.g.localToWorld(v.set(m.position.x, TOP[k], 0)); }
+  v.project(cam);
+  return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight];
+}
+function placeLabels() {
+  labs.forEach((l, i) => {
+    // visibility follows the part itself: in once it is mostly out, out as soon as the next part starts moving
+    const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    const next = K[i + 1];
+    const o = reduce ? +(i === 2) : sm((shown[K[i]] - .55) / .3) * (next ? 1 - sm((shown[next] - .08) / .25) : 1);
+    const g = marks[i];
+    l.style.opacity = o; l.style.visibility = o > .01 ? "visible" : "hidden"; g.style.opacity = o;
+    if (o < .01) return;
+    const [ax, ay] = anchor(l.dataset.k);
+    const w = l.offsetWidth, h = l.offsetHeight, gap = mobile() ? 56 : 84, pad = 14;
+    const cx = Math.min(innerWidth - w - pad, Math.max(pad, ax - w / 2));
+    let cy = ay - gap - h, below = false;
+    if (cy < 70) { cy = ay + gap; below = true; }                 // no room above: flip under the part
+    l.style.transform = `translate(${cx}px,${cy}px)`;
+    const ex = Math.min(cx + w - 12, Math.max(cx + 12, ax)), ey = below ? cy : cy + h;
+    const [ln, halo, dot] = g.children;
+    ln.setAttribute("x1", ax); ln.setAttribute("y1", ay);
+    ln.setAttribute("x2", ax + (ex - ax) * o); ln.setAttribute("y2", ay + (ey - ay) * o); // line grows out of the dot
+    [halo, dot].forEach(c => { c.setAttribute("cx", ax); c.setAttribute("cy", ay); });
+    halo.setAttribute("r", 6 + o * 5);
+  });
+}
 
 let mx = 0, my = 0; addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 const clock = new THREE.Clock();
@@ -166,6 +205,7 @@ let prev = 0;
   apply();
   head.position.y = Math.sin(t * 1.1) * .08 - Math.min(1, Math.abs(shown.px) / 2.9) * .5;
   cam.position.x += (mx * 1.2 - cam.position.x) * k * .5; cam.position.y += (.4 - my * .8 - cam.position.y) * k * .5; cam.lookAt(0, .4, 0);
+  head.updateMatrixWorld(true); placeLabels();
   r.render(scene, cam); requestAnimationFrame(loop);
 })();
 addEventListener("resize", () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = 30; cam.position.z = innerWidth < 760 ? 36 : 13; cam.updateProjectionMatrix(); });
