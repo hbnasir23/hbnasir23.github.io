@@ -9,7 +9,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
   ];
   stage.innerHTML = `
   <div class="bar"><b>Haris OS</b><button data-o="about">About</button><button data-o="projects">Projects</button><button data-o="contact">Contact</button><span class="sp"></span><span class="clock"></span></div>
-  <div class="hello"><h1>${esc(me.name)}</h1><p>${esc(me.role)} · double-click an icon</p></div>
+  <div class="hello"><h1>${esc(me.name)}</h1><p>${esc(me.role)} · click an icon</p></div>
   <div class="icons">${ICONS.map(([k, l, g, c]) => `<button class="ic" data-o="${k}"><span class="g" style="background:${c}">${g}</span>${esc(l)}</button>`).join("")}</div>`;
 
   const clock = stage.querySelector(".clock");
@@ -74,8 +74,7 @@ haris@os:~$ █</div>` },
     tb.addEventListener("dblclick", () => w.classList.toggle("max"));
   }
   const focus = w => { w.style.zIndex = ++z; };
-  const touch = matchMedia("(hover:none)").matches;
-  stage.querySelectorAll("[data-o]").forEach(b => b.addEventListener(b.classList.contains("ic") && !touch ? "dblclick" : "click", () => openWin(b.dataset.o)));
+  stage.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => openWin(b.dataset.o)));
   stage.querySelectorAll(".ic").forEach(b => b.addEventListener("keydown", e => { if (e.key === "Enter") openWin(b.dataset.o); }));
   openWin("about");
   if (innerWidth > 900) setTimeout(() => openWin("clients"), 350);

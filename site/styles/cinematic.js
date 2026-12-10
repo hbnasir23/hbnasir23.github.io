@@ -71,12 +71,12 @@ export function mount(stage, { me, clients, projects, demos, experience }) {
       cam.position.z = z; cam.position.x += (mx * 1.2 - cam.position.x) * .05; cam.position.y += (-my * .8 - cam.position.y) * .05;
       cam.lookAt(cam.position.x * .3, 0, z - 10);
       meshes.forEach(m => { const d = Math.abs(m.position.z - (z - 6)); m.rotation.y = -m.userData.side * Math.min(.6, d * .04 + .15); m.material.opacity = Math.max(.15, 1 - d / 26); });
-      const idx = Math.max(0, Math.min(items.length - 1, Math.round(p * (items.length - 1))));
+      const idx = Math.max(0, Math.min(items.length - 1, Math.round((-z - 8) / STEP)));
       const inRun = scrollY > top - innerHeight * .5 && scrollY < top + runway.offsetHeight - innerHeight * .4;
       hud.style.opacity = inRun ? 1 : 0;
       if (idx !== cur) {
         cur = idx; const it = items[idx];
-        hud.querySelector(".k").textContent = `${it.g} · ${it.kind}`; hud.querySelector("h2").textContent = it.name;
+        hud.classList.toggle("r", meshes[idx].userData.side < 0); hud.querySelector(".k").textContent = `${it.g} · ${it.kind}`; hud.querySelector("h2").textContent = it.name;
         hud.querySelector("p").textContent = it.blurb || ""; const a = hud.querySelector("a");
         if (it.url) { a.href = it.url; a.style.display = ""; } else a.style.display = "none";
         count.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
