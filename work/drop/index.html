@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drop Studio — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept design studio site for a made-up studio: giant type that leaves a ghost trail behind your cursor, and echoing project titles. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#f1f0ea;--ink:#101110;--g:#00d084;--mute:#6f716b}
+  body{background:var(--bg);color:var(--ink);font-family:"Manrope",sans-serif}
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 3vw}
+  header b{font-weight:800;font-size:16px;letter-spacing:-.01em}
+  header nav{display:flex;gap:24px;font-size:14px;font-weight:600}
+  header a{text-decoration:none}
+  .hero{height:100vh;position:relative;overflow:hidden}
+  canvas#ghost{position:absolute;inset:0;width:100%;height:100%}
+  .hero .line{position:absolute;left:3vw;right:3vw;bottom:5vh;display:flex;justify-content:space-between;align-items:end;gap:20px}
+  .hero p{max-width:34ch;margin:0;font-size:18px;line-height:1.45}
+  .hero .tag{font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center}
+  .hero .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--g)}
+  .work{padding:14vh 3vw}
+  .work h2,.svc h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 4vh;font-weight:600}
+  .proj{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:2vw;border-top:1.5px solid var(--ink);padding:2.2vh 0;text-decoration:none;position:relative}
+  .proj:last-child{border-bottom:1.5px solid var(--ink)}
+  .proj .n{font-weight:600;color:var(--mute)}
+  .proj h3{font:400 clamp(40px,7vw,120px)/1 "Climate Crisis";margin:0;letter-spacing:-.02em;font-variation-settings:"YEAR" 1979;position:relative;transition:color .3s}
+  .proj h3 .echo{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:1.5px var(--g);pointer-events:none;opacity:0}
+  .proj .k{font-size:14px;font-weight:600;text-align:right}
+  .proj:hover h3{color:var(--g)}
+  .svc{padding:6vh 3vw 14vh;display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+  .svc ul{list-style:none;margin:0;padding:0}
+  .svc li{font:800 clamp(28px,3.4vw,54px)/1.15 "Manrope";letter-spacing:-.03em}
+  .svc li span{color:var(--g)}
+  .svc p{font-size:18px;line-height:1.6;margin:0 0 20px;max-width:40ch}
+  .svc a.mail{display:inline-block;font:800 clamp(22px,2.4vw,36px)/1 "Manrope";color:var(--ink);text-decoration-color:var(--g);text-underline-offset:8px;text-decoration-thickness:3px}
+  footer{background:var(--ink);color:var(--bg);padding:10vh 3vw 6vh;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  footer b{font:400 clamp(60px,14vw,240px)/.8 "Climate Crisis";color:var(--g);font-variation-settings:"YEAR" 2050}
+  footer span{font-size:13px;line-height:1.7;opacity:.75}
+  @media (max-width:760px){header nav{display:none}.hero .line{flex-direction:column;align-items:start}.proj{grid-template-columns:40px 1fr}.proj .k{display:none}.svc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>Drop®</b><nav><a href="#work">Work</a><a href="#svc">Studio</a><a href="#svc">Contact</a></nav></header>
+<section class="hero" aria-label="Drop Studio">
+  <canvas id="ghost" aria-label="The word DROP following your cursor with a ghost trail"></canvas>
+  <div class="line"><p>A small studio for brands that would rather be remembered than liked. Identity, web and motion.</p><span class="tag">Booking from March</span></div>
+</section>
+<section class="work" id="work" aria-label="Selected work">
+  <h2>Selected work 2024–2027</h2>
+  <a class="proj" href="#work"><span class="n">01</span><h3>Tidewater</h3><span class="k">Identity · Web</span></a>
+  <a class="proj" href="#work"><span class="n">02</span><h3>Kiln &amp; Co</h3><span class="k">Packaging</span></a>
+  <a class="proj" href="#work"><span class="n">03</span><h3>Paper Moon</h3><span class="k">Motion · 3D</span></a>
+  <a class="proj" href="#work"><span class="n">04</span><h3>Sundial</h3><span class="k">App · Brand</span></a>
+  <a class="proj" href="#work"><span class="n">05</span><h3>Halftone</h3><span class="k">Editorial</span></a>
+</section>
+<section class="svc" id="svc" aria-label="Studio">
+  <div><h2>What we do</h2><ul><li>Brand identity<span>.</span></li><li>Websites that move<span>.</span></li><li>Motion &amp; 3D<span>.</span></li><li>Type design<span>.</span></li></ul></div>
+  <div><h2>Say hello</h2><p data-reveal>Four people, one long table and a stubborn love of typography. Tell us what you're making and we'll tell you honestly if we're the right fit.</p><a class="mail" href="#svc">hello@drop.studio</a></div>
+</section>
+<footer><b>DROP</b><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, loop, reveals, credit, ready, reduce, mobile } from "../kit/kit.js";
+smooth(); credit("Drop Studio"); reveals(); ready();
+
+// ---------- ghost trail: a chain of points, each easing towards the one before it ----------
+const cv = document.getElementById("ghost"), g = cv.getContext("2d");
+const N = 14;
+const pts = Array.from({ length: N }, () => ({ x: 0, y: 0 }));
+let tx = 0, ty = 0, hover = false, W = 0, H = 0, dpr = 1;
+function size() { dpr = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+size(); addEventListener("resize", size);
+const hero = document.querySelector(".hero");
+hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left - W / 2; ty = e.clientY - r.top - H / 2; hover = true; });
+hero.addEventListener("pointerleave", () => { hover = false; });
+let fontReady = false; document.fonts.load('400 100px "Climate Crisis"').then(() => fontReady = true).catch(() => {});
+const word = "DROP";
+
+loop((dt, t) => {
+  if (!hover) { tx = Math.sin(t * .7) * W * .18; ty = Math.sin(t * 1.1) * H * .1; }     // drift on its own when there's no cursor (phones)
+  if (reduce) { tx = ty = 0; }
+  // head follows target, every next point follows the previous one (frame-rate independent)
+  pts.forEach((p, i) => { const lead = i ? pts[i - 1] : { x: tx * .35, y: ty * .35 }; const k = 1 - Math.exp(-dt * (i ? 10 : 6)); p.x += (lead.x - p.x) * k; p.y += (lead.y - p.y) * k; });
+  g.clearRect(0, 0, W, H);
+  let fs = H * .5; g.font = `400 ${fs}px "Climate Crisis", Impact, sans-serif`;
+  fs = Math.min(fs, fs * W * .86 / g.measureText(word).width);       // fit the word to the screen width
+  g.font = `400 ${fs}px "Climate Crisis", Impact, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+  const cx = W / 2, cy = H * .44;
+  for (let i = N - 1; i >= 1; i--) {                      // ghosts: outline, fading towards the tail
+    const p = pts[i], a = (1 - i / N);
+    g.strokeStyle = `rgba(0,208,132,${(a * .9).toFixed(3)})`; g.lineWidth = 1.5;
+    g.strokeText(word, cx + p.x, cy + p.y);
+  }
+  const head = pts[0];
+  g.fillStyle = "#101110"; g.fillText(word, cx + head.x, cy + head.y);
+});
+
+// ---------- project titles: echo copies slide out on hover ----------
+document.querySelectorAll(".proj h3").forEach(h => {
+  const echoes = [1, 2, 3].map(i => { const e = document.createElement("span"); e.className = "echo"; e.textContent = h.textContent; e.setAttribute("aria-hidden", "true"); h.appendChild(e); return e; });
+  const a = h.closest(".proj");
+  a.addEventListener("pointerenter", () => { if (reduce) return; echoes.forEach((e, i) => gsap.to(e, { x: (i + 1) * 18, y: -(i + 1) * 6, opacity: .9 - i * .25, duration: .6, ease: "expo.out", delay: i * .03, overwrite: true })); });
+  a.addEventListener("pointerleave", () => echoes.forEach(e => gsap.to(e, { x: 0, y: 0, opacity: 0, duration: .4, ease: "power2.in", overwrite: true })));
+});
+</script>
+</body>
+</html>
