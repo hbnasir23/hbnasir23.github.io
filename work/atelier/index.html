@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Form — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept architecture studio site: an endless drawing board you can pan and zoom in every direction, with a minimap and an index that flies you to each project. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root{--paper:#ece7dd;--ink:#26231f;--line:rgba(38,35,31,.09);--acc:#b4532a}
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .board{position:fixed;inset:0;cursor:grab;touch-action:none;overflow:hidden;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(rgba(38,35,31,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(38,35,31,.04) 1px,transparent 1px)}
+  .board.drag{cursor:grabbing}
+  .tile{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+  .tile .card{width:100%;height:100%;background:#f7f4ee;box-shadow:0 1px 0 rgba(0,0,0,.05),0 18px 40px -24px rgba(38,35,31,.5);padding:14px;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .4s}
+  .tile .card:hover{box-shadow:0 1px 0 rgba(0,0,0,.05),0 30px 60px -26px rgba(38,35,31,.6)}
+  .tile svg{flex:1;width:100%;min-height:0}
+  .tile .cap{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(38,35,31,.15);margin-top:10px;gap:10px}
+  .tile .cap b{font:400 22px/1 "Instrument Serif",serif}
+  .tile .cap span{opacity:.6;white-space:nowrap}
+  .note{position:absolute;left:0;top:0;transform-origin:0 0;font:italic 400 64px/.95 "Instrument Serif",serif;pointer-events:none;width:560px;will-change:transform}
+  .note small{display:block;font:400 12px/1.6 "IBM Plex Mono";font-style:normal;margin-top:16px;max-width:340px;opacity:.7}
+  .ui{position:fixed;z-index:20;pointer-events:none}
+  .top{inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px}
+  .top .cr{margin-top:8px;opacity:.55;font-size:10px;line-height:1.5;max-width:240px;pointer-events:auto}
+  .top b{font:400 26px/1 "Instrument Serif",serif;pointer-events:auto}
+  .top .xy{opacity:.6;text-align:right;line-height:1.6}
+  .index{left:22px;bottom:70px;pointer-events:auto;background:rgba(247,244,238,.85);backdrop-filter:blur(8px);padding:14px 16px;border:1px solid rgba(38,35,31,.12)}
+  .index h4{margin:0 0 8px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:10px;opacity:.6}
+  .index button{display:flex;gap:10px;width:100%;background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+  .index button i{font-style:normal;opacity:.45;width:22px}
+  .index button:hover,.index button.on{color:var(--acc)}
+  .mini{right:22px;bottom:22px;width:150px;height:112px;border:1px solid rgba(38,35,31,.25);background:rgba(247,244,238,.7);backdrop-filter:blur(6px);pointer-events:auto}
+  .mini i{position:absolute;width:5px;height:5px;margin:-2.5px;background:var(--ink);border-radius:50%}
+  .mini u{position:absolute;border:1px solid var(--acc);background:rgba(180,83,42,.1)}
+  .zoom{right:22px;bottom:146px;display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+  .zoom button{width:34px;height:34px;border:1px solid rgba(38,35,31,.25);background:#f7f4ee;font:500 16px/1 "IBM Plex Mono";cursor:pointer;color:var(--ink)}
+  .panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#f7f4ee;z-index:30;padding:80px 32px 32px;box-shadow:-20px 0 60px -30px rgba(38,35,31,.5);overflow:auto}
+  .panel h2{font:400 54px/.95 "Instrument Serif",serif;margin:8px 0 18px}
+  .panel p{line-height:1.7;font-size:13px}
+  .panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:24px 0 0}
+  .panel dt{opacity:.55}.panel dd{margin:0}
+  .panel .x{position:absolute;top:22px;right:22px;width:36px;height:36px;border:1px solid rgba(38,35,31,.25);background:none;font:400 18px/1 "IBM Plex Mono";cursor:pointer;color:var(--ink)}
+  .hint{left:50%;bottom:24px;transform:translateX(-50%);opacity:.55;letter-spacing:.14em;text-transform:uppercase;font-size:10px}
+  .credit{left:22px;bottom:22px;opacity:.6;font-size:11px;pointer-events:auto;display:none}
+  .kit-back{bottom:20px}
+  .index{bottom:66px}
+  @media (max-width:760px){.panel{top:auto;height:50vh;width:100vw;padding:56px 22px 22px}.panel h2{font-size:40px}.index{display:none}.hint{bottom:118px;white-space:nowrap}.mini{width:110px;height:82px}.zoom{bottom:112px}.top .xy{display:none}}
+</style>
+</head>
+<body>
+<div class="board" aria-label="Drawing board. Drag to pan, scroll or pinch to zoom."></div>
+<div class="ui top"><div><b>Atelier Form</b><div class="cr" data-credit></div></div><div class="xy"></div></div>
+<nav class="ui index" aria-label="Projects"><h4>Index</h4></nav>
+<div class="ui zoom"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button></div>
+<div class="ui mini" aria-hidden="true"><u></u></div>
+<div class="ui hint">drag · scroll · it never ends</div>
+<aside class="panel" aria-live="polite"><button class="x" aria-label="Close">×</button><div class="pc"></div></aside>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { loop, credit, reduce, mobile, clamp } from "../kit/kit.js";
+credit("Atelier Form");
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+const WW = 3400, WH = 2600;   // the world repeats every WW x WH
+
+// ---------- architectural drawings, generated as SVG line work ----------
+const L = 'stroke="#26231f" fill="none" stroke-width="1.2"';
+const DRAW = {
+  elevation(w, h, s) { let o = `<line x1="10" y1="${h - 12}" x2="${w - 10}" y2="${h - 12}" stroke="#26231f" stroke-width="2"/>`; const bw = w * .7, bh = h * .62, bx = (w - bw) / 2, by = h - 12 - bh;
+    o += `<path d="M${bx} ${h - 12} V${by} L${bx + bw / 2} ${by - h * .16} L${bx + bw} ${by} V${h - 12}" ${L}/>`;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) o += `<rect x="${bx + 14 + c * (bw - 28) / 4}" y="${by + 14 + r * (bh - 28) / 3}" width="${(bw - 28) / 4 - 10}" height="${(bh - 28) / 3 - 12}" ${L}/>`;
+    return o + `<line x1="${bx - 20}" y1="${by}" x2="${bx - 20}" y2="${h - 12}" stroke="#b4532a"/><text x="${bx - 26}" y="${by + bh / 2}" font-size="9" fill="#b4532a" text-anchor="end">+${(6 + s * 3).toFixed(1)}</text>`; },
+  plan(w, h, s) { let o = `<rect x="14" y="14" width="${w - 28}" height="${h - 28}" stroke="#26231f" stroke-width="4" fill="none"/>`;
+    const vx = 14 + (w - 28) * (.38 + s * .1), hy = 14 + (h - 28) * (.55 - s * .1);
+    o += `<line x1="${vx}" y1="14" x2="${vx}" y2="${h - 14}" stroke="#26231f" stroke-width="2.5"/><line x1="14" y1="${hy}" x2="${vx}" y2="${hy}" stroke="#26231f" stroke-width="2.5"/><line x1="${vx}" y1="${hy + 30}" x2="${w - 14}" y2="${hy + 30}" stroke="#26231f" stroke-width="2.5"/>`;
+    o += `<path d="M${vx} ${hy - 40} a28 28 0 0 1 28 28" ${L} stroke-dasharray="3 3"/><path d="M60 ${hy} a26 26 0 0 0 -26 -26" ${L} stroke-dasharray="3 3"/>`;
+    o += `<rect x="${vx + 20}" y="30" width="60" height="34" ${L}/><circle cx="${(14 + vx) / 2}" cy="${(hy + h - 14) / 2}" r="22" ${L}/>`;
+    return o + `<text x="${(14 + vx) / 2}" y="${(14 + hy) / 2}" font-size="10" text-anchor="middle" fill="#26231f">LIVING</text><text x="${(vx + w) / 2}" y="${(hy + 30 + h) / 2}" font-size="10" text-anchor="middle" fill="#26231f">STUDIO</text>`; },
+  section(w, h, s) { let o = `<path d="M0 ${h * .72} Q${w * .3} ${h * .6} ${w * .5} ${h * .74} T${w} ${h * .66}" ${L}/>`;
+    o += `<path d="M${w * .2} ${h * .7} V${h * .3} H${w * .75} V${h * .7}" stroke="#26231f" stroke-width="3" fill="none"/><path d="M${w * .2} ${h * .5} H${w * .75}" ${L}/>`;
+    for (let i = 0; i < 9; i++) o += `<line x1="${w * .2}" y1="${h * .7 + i * 6}" x2="${w * .75}" y2="${h * .7 + i * 6}" stroke="#26231f" stroke-width=".5" opacity=".4"/>`;
+    return o + `<path d="M${w * .15} ${h * .3} L${w * .48} ${h * .14} L${w * .8} ${h * .3}" stroke="#b4532a" stroke-width="1.5" fill="none"/><circle cx="${w * .86}" cy="${h * .18}" r="14" ${L}/>`; },
+  site(w, h, s) { let o = ""; for (let i = 0; i < 7; i++) o += `<ellipse cx="${w * .5}" cy="${h * .5}" rx="${30 + i * 26}" ry="${20 + i * 19}" ${L} opacity="${.25 + i * .08}" transform="rotate(${-12 + s * 20} ${w / 2} ${h / 2})"/>`;
+    o += `<rect x="${w * .44}" y="${h * .42}" width="${w * .14}" height="${h * .12}" fill="#26231f"/>`; return o + `<path d="M${w - 40} 30 v30 M${w - 48} 42 l8 -12 l8 12" stroke="#26231f" fill="none"/><text x="${w - 40}" y="76" font-size="10" text-anchor="middle">N</text>`; },
+  axo(w, h, s) { const cx = w / 2, cy = h * .55, a = Math.min(w, h) * .28; const P = (x, y, z) => [cx + (x - y) * a * .87, cy + (x + y) * a * .5 - z * a];
+    const box = (x, y, z, dx, dy, dz) => { const p = [[x, y, z], [x + dx, y, z], [x + dx, y + dy, z], [x, y + dy, z]].map(q => P(...q)), t = [[x, y, z + dz], [x + dx, y, z + dz], [x + dx, y + dy, z + dz], [x, y + dy, z + dz]].map(q => P(...q));
+      return `<path d="M${t.map(q => q.join(" ")).join(" L")}Z M${t[1].join(" ")} L${p[1].join(" ")} L${p[2].join(" ")} L${t[2].join(" ")} M${p[2].join(" ")} L${p[3].join(" ")} L${t[3].join(" ")}" ${L} fill="#f7f4ee"/>`; };
+    return box(-.6, -.6, 0, 1, 1.2, .8) + box(.4, -.2, 0, .7, .6, .45) + box(-.4, -.4, .8, .5, .5, .55); },
+};
+const P = [
+  ["Salt House", "elevation", 2025, "Cabin", "Gwadar coast", "A one-room retreat on stilts above the tide line. Lime-washed walls, salt-cured timber, one window per view."],
+  ["Kiln Library", "plan", 2024, "Civic", "Multan", "A reading room built from the bricks of the kiln that stood here. The plan wraps around the old chimney."],
+  ["Terrace No. 7", "section", 2023, "Housing", "Lahore", "Twelve homes stepping down a slope, every roof a garden for the house above."],
+  ["Orchard Pavilion", "site", 2025, "Landscape", "Swat", "A shelter set exactly where the contours meet, so rain runs off in every direction at once."],
+  ["Three Rooms", "axo", 2022, "Residence", "Karachi", "Three boxes, stacked and shifted. Each turns towards a different hour of light."],
+  ["Mill Street Studio", "plan", 2021, "Workplace", "Hyderabad", "A textile mill reopened as studios. The plan keeps the old machine bays as rooms."],
+  ["Courtyard Clinic", "elevation", 2024, "Health", "Quetta", "Waiting rooms that open onto a shaded courtyard. Every patient gets a window and a tree."],
+  ["Stone Bath", "section", 2025, "Wellness", "Hunza", "Pools cut into the slope, warmed by the rock above them all afternoon."],
+  ["Tower of Rooms", "axo", 2023, "Hotel", "Islamabad", "Nine rooms, nine floors, one stair. Small enough to be a house, tall enough to see the hills."],
+  ["Riverbank Market", "site", 2022, "Civic", "Sukkur", "A roof on columns, open on all sides, laid out along the river's high-water line."],
+];
+// irregular hand-placed layout inside one world tile
+const POS = [[200, 260, 520, 420], [880, 140, 440, 560], [1480, 380, 620, 400], [2260, 180, 460, 460], [2860, 520, 420, 520], [320, 960, 460, 520], [1000, 1000, 560, 420], [1720, 1020, 480, 600], [2440, 1060, 520, 440], [600, 1720, 640, 460]];
+const NOTES = [[1560, 1760, "An office for<br>quiet buildings.", "Atelier Form is a six-person practice drawing houses, libraries and rooms that age well. Every project here is still on the board."], [2560, 1820, "Drawn by hand,<br>built slowly.", "Est. 2014. Small commissions welcome."]];
+
+const board = document.querySelector(".board");
+const tiles = P.map((p, i) => {
+  const [x, y, w, h] = POS[i]; const el = document.createElement("div"); el.className = "tile"; el.style.width = w + "px"; el.style.height = h + "px";
+  const sw = w - 28, sh = h - 70;
+  el.innerHTML = `<div class="card" role="button" tabindex="0" aria-label="${p[0]}, ${p[2]}"><svg viewBox="0 0 ${sw} ${sh}" aria-hidden="true">${DRAW[p[1]](sw, sh, (i * .37) % 1)}</svg><div class="cap"><b>${p[0]}</b><span>No.${String(i + 1).padStart(2, "0")} · ${p[2]}</span></div></div>`;
+  board.appendChild(el); return { el, x, y, w, h, i };
+});
+const notes = NOTES.map(([x, y, t, s]) => { const el = document.createElement("div"); el.className = "note"; el.innerHTML = `${t}<small>${s}</small>`; board.appendChild(el); return { el, x, y, w: 560, h: 260 }; });
+
+// ---------- camera: targets set by input, shown values eased ----------
+const HOME = () => mobile() ? .5 : .78;
+const cam = { x: 1800, y: 1560, z: .4 }, T = { x: 1800, y: 1560, z: HOME() };
+let vx = 0, vy = 0, drag = null, moved = 0;
+const ZMIN = mobile() ? .35 : .45, ZMAX = 2.2;
+board.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; moved = 0; vx = vy = 0; board.classList.add("drag"); board.setPointerCapture(e.pointerId); });
+board.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+  T.x -= dx / T.z; T.y -= dy / T.z; vx = vx * .5 + (-dx / T.z) * .5 * 60; vy = vy * .5 + (-dy / T.z) * .5 * 60; });
+const end = e => { if (!drag) return; board.classList.remove("drag");
+  if (moved < 6) { const t = e.target.closest(".tile"); if (t) open(tiles.find(o => o.el === t).i); }
+  drag = null; };
+board.addEventListener("pointerup", end); board.addEventListener("pointercancel", end);
+// pinch zoom on touch
+const pts = new Map(); let pinch = 0;
+board.addEventListener("pointerdown", e => pts.set(e.pointerId, [e.clientX, e.clientY]));
+board.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch); pinch = d; } });
+const up = e => { pts.delete(e.pointerId); pinch = 0; }; board.addEventListener("pointerup", up); board.addEventListener("pointercancel", up);
+function zoomAt(sx, sy, f) {   // keep the world point under (sx,sy) fixed
+  const nz = clamp(T.z * f, ZMIN, ZMAX), wx = T.x + (sx - innerWidth / 2) / T.z, wy = T.y + (sy - innerHeight / 2) / T.z;
+  T.x = wx - (sx - innerWidth / 2) / nz; T.y = wy - (sy - innerHeight / 2) / nz; T.z = nz;
+}
+addEventListener("wheel", e => { e.preventDefault(); if (panelOpen) return;
+  if (e.ctrlKey || e.metaKey) zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .01));
+  else { T.x += e.deltaX / T.z; T.y += e.deltaY / T.z; } }, { passive: false });
+document.querySelectorAll(".zoom button").forEach(b => b.addEventListener("click", () => zoomAt(innerWidth / 2, innerHeight / 2, b.dataset.z > 0 ? 1.35 : 1 / 1.35)));
+addEventListener("keydown", e => { const s = 120 / T.z; if (e.key === "ArrowLeft") T.x -= s; if (e.key === "ArrowRight") T.x += s; if (e.key === "ArrowUp") T.y -= s; if (e.key === "ArrowDown") T.y += s; if (e.key === "Escape") close(); });
+
+// ---------- fly-to + panel ----------
+const idx = document.querySelector(".index"), panel = document.querySelector(".panel"), pc = panel.querySelector(".pc");
+idx.insertAdjacentHTML("beforeend", P.map((p, i) => `<button data-i="${i}"><i>${String(i + 1).padStart(2, "0")}</i>${p[0]}</button>`).join(""));
+idx.querySelectorAll("button").forEach(b => b.addEventListener("click", () => open(+b.dataset.i)));
+const wrapNear = (v, ref, span) => v + Math.round((ref - v) / span) * span;   // nearest copy of a repeating coordinate
+let panelOpen = false;
+function open(i) {
+  const t = tiles[i], cx = wrapNear(t.x + t.w / 2, T.x, WW), cy = wrapNear(t.y + t.h / 2, T.y, WH);
+  const m = mobile(), z = Math.min(m ? (innerWidth * .86) / t.w : (innerWidth - 480) * .78 / t.w, (innerHeight * (m ? .4 : .75)) / t.h, ZMAX);
+  T.z = z; T.x = cx + (m ? 0 : 210 / z); T.y = cy + (m ? innerHeight * .2 / z : 0); vx = vy = 0;
+  const p = P[i];
+  pc.innerHTML = `<small>No.${String(i + 1).padStart(2, "0")} · ${p[3]}</small><h2>${p[0]}</h2><p>${p[5]}</p><dl><dt>Year</dt><dd>${p[2]}</dd><dt>Place</dt><dd>${p[4]}</dd><dt>Type</dt><dd>${p[3]}</dd><dt>Drawing</dt><dd>${p[1]}</dd></dl>`;
+  idx.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
+  gsap.to(panel, m ? { yPercent: 0, duration: .8, ease: "expo.out" } : { xPercent: 0, duration: .8, ease: "expo.out" });
+  panelOpen = true;
+}
+function close() { if (!panelOpen) return; panelOpen = false; gsap.to(panel, mobile() ? { yPercent: 110, duration: .6, ease: "power3.in" } : { xPercent: 110, duration: .6, ease: "power3.in" }); T.z = HOME(); idx.querySelectorAll("button").forEach(b => b.classList.remove("on")); }
+gsap.set(panel, mobile() ? { yPercent: 110 } : { xPercent: 110 });
+panel.querySelector(".x").addEventListener("click", close);
+
+// ---------- render ----------
+const mini = document.querySelector(".mini"), mu = mini.querySelector("u"), xy = document.querySelector(".xy");
+P.forEach((_, i) => { const d = document.createElement("i"); d.style.left = (POS[i][0] + POS[i][2] / 2) / WW * 100 + "%"; d.style.top = (POS[i][1] + POS[i][3] / 2) / WH * 100 + "%"; mini.appendChild(d); });
+const place = (o, W, H) => {
+  // pick the copy of this item nearest the camera so the world wraps forever
+  const wx = wrapNear(o.x + o.w / 2, cam.x, WW) - o.w / 2, wy = wrapNear(o.y + o.h / 2, cam.y, WH) - o.h / 2;
+  const sx = (wx - cam.x) * cam.z + W / 2, sy = (wy - cam.y) * cam.z + H / 2;
+  const vis = sx < W + 40 && sy < H + 40 && sx + o.w * cam.z > -40 && sy + o.h * cam.z > -40;
+  o.el.style.visibility = vis ? "visible" : "hidden";
+  if (vis) o.el.style.transform = `translate3d(${sx}px,${sy}px,0) scale(${cam.z})`;
+};
+loop(dt => {
+  if (!drag && !reduce) { T.x += vx * dt; T.y += vy * dt; const f = Math.exp(-dt * 3.5); vx *= f; vy *= f; }   // glide after release
+  const k = reduce ? 60 : 9;
+  cam.x = ease(cam.x, T.x, dt, k); cam.y = ease(cam.y, T.y, dt, k); cam.z = ease(cam.z, T.z, dt, reduce ? 60 : 6);
+  const W = innerWidth, H = innerHeight;
+  tiles.forEach(o => place(o, W, H)); notes.forEach(o => place(o, W, H));
+  // grid paper moves with the world
+  const g = 40 * cam.z, G = 200 * cam.z, ox = W / 2 - cam.x * cam.z, oy = H / 2 - cam.y * cam.z;
+  board.style.backgroundSize = `${G}px ${G}px,${G}px ${G}px,${g}px ${g}px,${g}px ${g}px`;
+  board.style.backgroundPosition = `${ox}px ${oy}px`;
+  const mx = ((cam.x % WW) + WW) % WW, my = ((cam.y % WH) + WH) % WH;
+  mu.style.width = W / cam.z / WW * 100 + "%"; mu.style.height = H / cam.z / WH * 100 + "%";
+  mu.style.left = (mx - W / 2 / cam.z) / WW * 100 + "%"; mu.style.top = (my - H / 2 / cam.z) / WH * 100 + "%";
+  xy.innerHTML = `x ${Math.round(cam.x)}<br>y ${Math.round(cam.y)}<br>${Math.round(cam.z * 100)}%`;
+});
+</script>
+</body>
+</html>
