@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dew Skin — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept skincare site for a made-up brand: a pinned grid that zooms into the product, sticky ingredient story and an AM/PM routine switch. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#fbf3ef;--ink:#3a2a2e;--pink:#f2b8c6;--rose:#d9798f;--mute:#8d7a7e}
+  body{background:var(--bg);color:var(--ink);font-family:"Figtree",sans-serif}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:600}
+  header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw}
+  header b{font:400 26px/1 "Gloock",serif}
+  header a{font-size:14px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px}
+  /* 1 · grid zoom */
+  .zoom{height:320vh;position:relative}
+  .zoom .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+  .grid{display:grid;grid-template-columns:repeat(3,var(--t));grid-template-rows:repeat(3,var(--t));gap:14px;--t:min(22vh,24vw)}
+  .tile{border-radius:22px;overflow:hidden;position:relative}
+  .tile svg{width:100%;height:100%}
+  .tile.c{background:linear-gradient(160deg,#ffe3ea,#f6c1cf)}
+  .title{position:absolute;inset:auto 4vw 7vh;display:flex;justify-content:space-between;align-items:end;gap:20px;pointer-events:none}
+  .title h1{font:400 clamp(52px,8vw,140px)/.9 "Gloock",serif;margin:0;letter-spacing:-.02em}
+  .title p{max-width:30ch;margin:0;line-height:1.5}
+  .after{position:absolute;left:0;right:0;top:9vh;text-align:center;pointer-events:none;opacity:0}
+  .after h2{font:400 clamp(40px,5vw,84px)/.95 "Gloock",serif;margin:10px 0 0}
+  /* 2 · ingredients */
+  .ingr{position:relative;display:grid;grid-template-columns:1fr minmax(240px,32vw) 1fr;gap:3vw;padding:10vh 4vw}
+  .ingr .stick{position:sticky;top:12vh;height:76vh;display:grid;place-items:center}
+  .ingr .stick svg{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(217,121,143,.35))}
+  .col{display:flex;flex-direction:column;gap:30vh;padding:24vh 0}
+  .col.r{padding-top:46vh}
+  .ing{background:#fff;border-radius:22px;padding:26px;box-shadow:0 20px 50px -30px rgba(58,42,46,.35)}
+  .ing .dot{width:54px;height:54px;border-radius:50%;margin-bottom:16px}
+  .ing h3{font:400 30px/1 "Gloock",serif;margin:0 0 10px}
+  .ing p{margin:0;color:var(--mute);line-height:1.55}
+  .ing b{display:block;margin-top:14px;font-size:13px;color:var(--rose)}
+  /* 3 · routine */
+  .routine{padding:16vh 4vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;transition:background-color .8s,color .8s}
+  .routine.pm{background:#2a1f2c;color:#f6e7ec}
+  .routine h2{font:400 clamp(44px,6vw,100px)/.92 "Gloock",serif;margin:12px 0 30px}
+  .switch{display:inline-flex;background:rgba(0,0,0,.06);border-radius:999px;padding:5px;position:relative}
+  .routine.pm .switch{background:rgba(255,255,255,.1)}
+  .switch button{position:relative;z-index:1;background:none;border:0;padding:12px 26px;font:600 15px/1 "Figtree";color:inherit;cursor:pointer}
+  .switch i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--pink);transition:transform .6s cubic-bezier(.6,0,.2,1)}
+  .routine.pm .switch i{transform:translateX(100%)}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:22px 0;border-top:1px solid currentColor;border-color:rgba(127,100,110,.25)}
+  .steps li::before{counter-increment:s;content:"0" counter(s);font:400 28px/1 "Gloock",serif;color:var(--rose)}
+  .steps b{font-size:18px}.steps span{display:block;opacity:.7;margin-top:4px}
+  footer{padding:14vh 4vw 8vh;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;background:var(--pink)}
+  footer h2{font:400 clamp(44px,8vw,140px)/.85 "Gloock",serif;margin:0}
+  footer span{font-size:13px;line-height:1.7}
+  @media (max-width:760px){.grid{--t:28vw;gap:8px}.title{flex-direction:column;align-items:start}.ingr{grid-template-columns:1fr}.ingr .stick{position:sticky;top:8vh;height:34vh;z-index:0}.col,.col.r{padding:4vh 0;gap:4vh;position:relative;z-index:1}.routine{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>dew.</b><a href="#routine">Build a routine</a></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="#ffd6df" stop-opacity=".55"/><stop offset=".7" stop-color="#f2a3b6" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="serum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2d1"/><stop offset="1" stop-color="#e58aa1"/></linearGradient>
+    <symbol id="bottle" viewBox="0 0 200 420">
+      <rect x="78" y="10" width="44" height="70" rx="20" fill="#3a2a2e"/>
+      <rect x="70" y="74" width="60" height="40" rx="6" fill="#e9d8dc"/>
+      <rect x="34" y="110" width="132" height="290" rx="34" fill="url(#glass)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+      <rect x="42" y="196" width="116" height="196" rx="28" fill="url(#serum)" opacity=".85"/>
+      <rect x="50" y="128" width="12" height="250" rx="6" fill="#fff" opacity=".6"/>
+      <text x="100" y="270" text-anchor="middle" font-family="Gloock" font-size="34" fill="#3a2a2e">dew.</text>
+      <text x="100" y="294" text-anchor="middle" font-family="Figtree" font-weight="600" font-size="9" letter-spacing="2.5" fill="#3a2a2e">GLOW SERUM · 30 ML</text>
+      <path d="M100 330 c-10 14 -14 22 -14 28 a14 14 0 0 0 28 0 c0 -6 -4 -14 -14 -28z" fill="#fff" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="zoom" aria-label="Intro">
+  <div class="pin">
+    <div class="grid" aria-hidden="true"></div>
+    <div class="title"><h1 data-reveal="words">Skin, but rested.</h1><p>A three-step routine built around one serum. Scroll in.</p></div>
+    <div class="after"><span class="eyebrow">Glow serum</span><h2>One bottle. Nine reasons.</h2></div>
+  </div>
+</section>
+
+<section class="ingr" aria-label="Ingredients">
+  <div class="col">
+    <div class="ing" data-reveal><div class="dot" style="background:radial-gradient(circle at 30% 30%,#fff,#9bd3c6)"></div><h3>Hyaluronic acid</h3><p>Three sizes of molecule so water reaches every layer, not just the top one.</p><b>2% · hydration</b></div>
+    <div class="ing" data-reveal><div class="dot" style="background:radial-gradient(circle at 30% 30%,#fff,#f6c26b)"></div><h3>Niacinamide</h3><p>Evens tone and calms redness. Gentle enough for every morning.</p><b>5% · tone</b></div>
+    <div class="ing" data-reveal><div class="dot" style="background:radial-gradient(circle at 30% 30%,#fff,#b7d97a)"></div><h3>Centella</h3><p>The plant tigers roll in after a fight. Soothes what the day did.</p><b>1% · repair</b></div>
+  </div>
+  <div class="stick"><svg viewBox="0 0 200 420" role="img" aria-label="Dew Glow Serum bottle"><use href="#bottle"/></svg></div>
+  <div class="col r">
+    <div class="ing" data-reveal><div class="dot" style="background:radial-gradient(circle at 30% 30%,#fff,#f2b8c6)"></div><h3>Rose water</h3><p>Steam-distilled, not perfumed. It's there because it works, and smells nice too.</p><b>Base · balance</b></div>
+    <div class="ing" data-reveal><div class="dot" style="background:radial-gradient(circle at 30% 30%,#fff,#c9b6f0)"></div><h3>Peptides</h3><p>Tiny chains of amino acids that remind skin how to stay firm.</p><b>3% · bounce</b></div>
+    <div class="ing" data-reveal><div class="dot" style="background:radial-gradient(circle at 30% 30%,#fff,#e8e2d6)"></div><h3>Nothing else</h3><p>No fragrance, no alcohol, no essential oils. Eleven ingredients in total.</p><b>0% · fuss</b></div>
+  </div>
+</section>
+
+<section class="routine" id="routine" aria-label="Routine">
+  <div><span class="eyebrow">Your routine</span><h2 data-reveal="words">Three steps, twice a day.</h2>
+    <div class="switch" role="group" aria-label="Time of day"><i></i><button aria-pressed="true" data-m="am">Morning</button><button aria-pressed="false" data-m="pm">Night</button></div></div>
+  <ol class="steps" aria-live="polite"></ol>
+</section>
+<footer><h2>Stay dewy.</h2><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, smoothstep, clamp } from "../kit/kit.js";
+smooth(); credit("Dew");
+
+// ---------- the grid: 8 ingredient illustrations around the bottle ----------
+const ART = [
+  ["#dff1ec", `<circle cx="50" cy="50" r="30" fill="#9bd3c6"/><circle cx="50" cy="50" r="22" fill="#c9ebe3"/>${[0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${50 + Math.cos(i) * 12}" cy="${50 + Math.sin(i) * 12}" rx="3" ry="5" fill="#fff" transform="rotate(${i * 57} ${50 + Math.cos(i) * 12} ${50 + Math.sin(i) * 12})"/>`).join("")}`],
+  ["#fff1d9", `<path d="M50 18 C30 46 24 58 24 68 a26 26 0 0 0 52 0 C76 58 70 46 50 18Z" fill="#f6c26b"/><ellipse cx="42" cy="62" rx="5" ry="9" fill="#fff" opacity=".6"/>`],
+  ["#eef6df", `<path d="M20 80 C20 40 50 20 80 20 C80 60 60 80 20 80Z" fill="#b7d97a"/><path d="M22 78 L70 30" stroke="#7fa84a" stroke-width="2.5"/>`],
+  ["#fde4ea", `${[0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="32" rx="13" ry="20" fill="#f2b8c6" transform="rotate(${a} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="9" fill="#d9798f"/>`],
+  null,
+  ["#efe9fb", `${[[30, 40, 12], [58, 32, 8], [64, 60, 15], [38, 68, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#c9b6f0" stroke-width="3"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .25}" fill="#fff"/>`).join("")}`],
+  ["#f6efe5", `<rect x="22" y="40" width="56" height="34" rx="17" fill="#e8d3b5"/><rect x="30" y="30" width="40" height="14" rx="7" fill="#d9c09a"/>`],
+  ["#e5f0f6", `${[0, 1, 2].map(i => `<path d="M10 ${40 + i * 14} q20 -12 40 0 t40 0" fill="none" stroke="#8fc0da" stroke-width="4" stroke-linecap="round"/>`).join("")}`],
+  ["#fbe7dd", `<circle cx="50" cy="50" r="26" fill="#f4a988"/><path d="M50 24 v52 M24 50 h52 M32 32 l36 36 M68 32 l-36 36" stroke="#fbe7dd" stroke-width="2"/>`],
+];
+const grid = document.querySelector(".grid");
+grid.innerHTML = ART.map(a => a ? `<div class="tile" style="background:${a[0]}"><svg viewBox="0 0 100 100">${a[1]}</svg></div>`
+  : `<div class="tile c"><svg viewBox="0 0 200 420" style="height:100%;width:auto;margin:auto;padding:8%"><use href="#bottle"/></svg></div>`).join("");
+const tiles = [...grid.children];
+reveals(); ready();
+
+// zoom: scroll progress -> target; loop eases the real scale, so even a fast flick glides
+const Z = eased({ p: 0 }, 5);
+const after = document.querySelector(".after"), title = document.querySelector(".title");
+let prog = 0;
+if (!reduce) ScrollTrigger.create({ trigger: ".zoom", start: "top top", end: "bottom bottom", onUpdate: st => prog = st.progress });
+loop(dt => {
+  Z.t.p = prog; Z.step(dt);
+  const p = Z.v.p, z = smoothstep(p / .75);
+  const tile = tiles[4].offsetWidth, S = Math.min(innerWidth * (mobile() ? .86 : .5), innerHeight * .62) / tile;   // centre tile grows to ~62% of the screen height
+  grid.style.transform = `translateY(${(mobile() ? -6 : -8) + z * (mobile() ? 10 : 12)}vh) scale(${1 + (S - 1) * z})`;
+  tiles.forEach((t, i) => { if (i !== 4) { t.style.opacity = 1 - smoothstep((p - .1) / .5); t.style.transform = `scale(${1 - z * .2})`; } });
+  tiles[4].style.borderRadius = `${22 - z * 12}px`;
+  title.style.opacity = 1 - smoothstep(p / .25); title.style.transform = `translateY(${-p * 80}px)`;
+  after.style.opacity = smoothstep((p - .7) / .2); after.style.transform = `translateY(${(1 - smoothstep((p - .7) / .2)) * 30}px)`;
+});
+
+// ---------- routine switch ----------
+const ROUTINE = {
+  am: [["Splash, no soap", "Lukewarm water. Your skin did nothing wrong overnight."], ["Glow serum", "Three drops on damp skin, pressed in with flat hands."], ["Daily SPF 50", "Two finger-lengths. Yes, even indoors."]],
+  pm: [["Cleansing balm", "Melts sunscreen and the day off in one minute."], ["Glow serum", "Same three drops. It works double while you sleep."], ["Night cream", "A pea-sized amount to seal everything in."]],
+};
+const steps = document.querySelector(".steps"), sec = document.querySelector(".routine");
+function setMode(m, anim = true) {
+  sec.classList.toggle("pm", m === "pm");
+  sec.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+  const fill = () => steps.innerHTML = ROUTINE[m].map(([b, s]) => `<li><div><b>${b}</b><span>${s}</span></div></li>`).join("");
+  if (!anim || reduce) return fill();
+  gsap.to(steps.children, { x: -20, autoAlpha: 0, duration: .25, stagger: .04, ease: "power2.in", onComplete: () => { fill(); gsap.from(steps.children, { x: 30, autoAlpha: 0, duration: .8, stagger: .08, ease: "expo.out" }); } });
+}
+sec.querySelector(".switch").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
+setMode("am", false);
+</script>
+</body>
+</html>
