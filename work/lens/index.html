@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen Camera — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept camera site for a made-up brand: walk down a 3D gallery of photos inside a viewfinder HUD, driven by scroll. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+<style>
+  :root{--ink:#f2efe9;--mute:#8a877f;--red:#ff4d2e}
+  body{background:#0b0b0b;color:var(--ink);font-family:"Space Mono",monospace}
+  canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+  .vf{position:fixed;inset:3.5vh 3vw;z-index:4;pointer-events:none;font-size:11px;letter-spacing:.08em}
+  .vf i{position:absolute;width:34px;height:34px;border-color:var(--ink);border-style:solid;border-width:0}
+  .vf .tl{top:0;left:0;border-top-width:2px;border-left-width:2px}.vf .tr{top:0;right:0;border-top-width:2px;border-right-width:2px}
+  .vf .bl{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}.vf .br{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+  .vf .top{position:absolute;top:12px;left:50px;right:50px;display:flex;justify-content:space-between}
+  .vf .rec{color:var(--red);display:flex;gap:8px;align-items:center}
+  .vf .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:b 1.4s steps(2) infinite}
+  @keyframes b{50%{opacity:0}}
+  .vf .bot{position:absolute;bottom:12px;left:130px;right:50px;display:flex;justify-content:space-between;gap:16px}
+  .vf .bot b{color:#fff}
+  .focus{position:fixed;z-index:4;width:90px;height:64px;margin:-32px 0 0 -45px;border:1.5px solid #9dff6a;pointer-events:none;left:50%;top:50%;transition:border-color .3s}
+  .focus::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#9dff6a}
+  header{position:fixed;top:7vh;left:0;right:0;z-index:5;text-align:center;pointer-events:none}
+  header b{font:400 italic 28px/1 "Instrument Serif",serif;letter-spacing:.02em}
+  .caption{position:fixed;left:6vw;bottom:12vh;z-index:5;max-width:420px;pointer-events:none}
+  .caption h2{font:400 clamp(44px,6vw,96px)/.9 "Instrument Serif",serif;margin:8px 0}
+  .caption p{color:#c9c5bc;font-size:13px;line-height:1.7;margin:0}
+  .caption .n{color:var(--red);font-size:12px}
+  .intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;pointer-events:none}
+  .intro h1{font:400 clamp(60px,11vw,190px)/.85 "Instrument Serif",serif;margin:0}
+  .intro h1 em{color:var(--red)}
+  .intro p{font-size:12px;color:var(--mute);margin-top:18px}
+  .spacer{height:900vh}
+  .buy{position:relative;z-index:6;min-height:100vh;background:#f2efe9;color:#111;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;padding:12vh 6vw}
+  .buy h2{font:400 clamp(52px,7vw,120px)/.88 "Instrument Serif",serif;margin:10px 0 24px}
+  .buy h2 em{color:var(--red)}
+  .buy ul{list-style:none;padding:0;margin:0 0 28px;font-size:13px;line-height:2}
+  .buy a{display:inline-block;background:#111;color:#f2efe9;padding:16px 26px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em}
+  .buy svg{width:100%;height:auto}
+  footer{position:relative;z-index:6;background:#f2efe9;color:#555;padding:0 6vw 7vh;font-size:12px;line-height:1.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media (max-width:760px){.vf .bot span:nth-child(n+3){display:none}.buy{grid-template-columns:1fr}.focus{display:none}.caption{bottom:9vh;left:7vw;right:7vw}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vf" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+  <div class="top"><span class="rec">REC</span><span class="frame">00:00:00:00</span><span>4K · 24P</span></div>
+  <div class="bot"><span>ISO <b class="iso">200</b></span><span><b class="ap">f/1.8</b></span><span><b class="sh">1/250</b></span><span>35 mm</span><span class="bat">▮▮▮▯ 76%</span></div></div>
+<div class="focus" aria-hidden="true"></div>
+<header><b>Lumen</b></header>
+<div class="intro"><div><h1>See it <em>first.</em></h1><p>Scroll to walk the gallery · every frame shot on the Lumen X1</p></div></div>
+<div class="caption" aria-live="polite"><span class="n"></span><h2></h2><p></p></div>
+<div class="spacer" aria-hidden="true"></div>
+<section class="buy" id="buy">
+  <div><span style="font-size:12px;color:#888">Lumen X1 · full-frame mirrorless</span><h2 data-reveal="words">Small body, <em>big</em> sensor.</h2>
+    <ul><li>— 45 MP full-frame sensor, 15 stops of range</li><li>— 8-stop in-body stabilisation</li><li>— 4K 120p, no crop, no overheating</li><li>— 520 g with battery</li></ul>
+    <a href="#buy">Pre-order · $1,899</a></div>
+  <svg viewBox="0 0 520 340" role="img" aria-label="Lumen X1 camera">
+    <defs><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#111"/></linearGradient>
+      <radialGradient id="ln" cx=".4" cy=".35"><stop offset="0" stop-color="#5b6bff"/><stop offset=".35" stop-color="#1b1f3a"/><stop offset="1" stop-color="#050507"/></radialGradient></defs>
+    <rect x="40" y="90" width="440" height="210" rx="26" fill="url(#bd)"/>
+    <rect x="40" y="150" width="440" height="90" fill="#1a1a1a"/>
+    <path d="M150 90 L180 46 H300 L330 90 Z" fill="#222"/>
+    <rect x="60" y="70" width="70" height="20" rx="6" fill="#333"/><circle cx="420" cy="78" r="18" fill="#2f2f2f"/><circle cx="420" cy="78" r="12" fill="#ff4d2e"/>
+    <circle cx="250" cy="200" r="104" fill="#0c0c0c"/><circle cx="250" cy="200" r="92" fill="#222" stroke="#444" stroke-width="3"/>
+    <circle cx="250" cy="200" r="70" fill="url(#ln)"/><circle cx="228" cy="176" r="14" fill="#fff" opacity=".35"/>
+    <text x="250" y="122" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#888" letter-spacing="2">LUMEN 35 F1.8</text>
+    <text x="70" y="135" font-family="Instrument Serif" font-style="italic" font-size="26" fill="#f2efe9">Lumen</text>
+  </svg>
+</section>
+<footer><span>Lumen is a made-up brand. Photos are generated in code.</span><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import * as THREE from "three";
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, clamp, smoothstep } from "../kit/kit.js";
+smooth(); credit("Lumen"); reveals(); ready();
+
+// ---------- photos painted in code: layered landscapes in different light ----------
+const SHOTS = [
+  ["Blue hour, Lisbon", ["#1b2a4a", "#6d7fb8", "#f2b88a"], "#0e1628", "#f6d7a8", 400, "1/60", "f/1.8"],
+  ["First light", ["#f7c59f", "#f0a78a", "#93a8c9"], "#3c4a63", "#fff4dc", 100, "1/500", "f/4"],
+  ["Salt flats", ["#c9e0ec", "#eaf2f6", "#f6efe2"], "#b9c7cf", "#ffffff", 100, "1/2000", "f/8"],
+  ["Red canyon", ["#2a1430", "#c2563a", "#f2a25c"], "#4a1c17", "#ffd28a", 200, "1/250", "f/5.6"],
+  ["Night market", ["#090a17", "#20234a", "#5b3a7a"], "#06060d", "#ffcf66", 6400, "1/30", "f/1.4"],
+  ["Fog over pines", ["#c8cfc9", "#9aa8a0", "#e5e9e4"], "#3f4d46", "#f2f2ee", 320, "1/125", "f/2.8"],
+  ["Golden field", ["#f6d27a", "#f2a65a", "#8fb3d9"], "#6b5a22", "#fff1c2", 100, "1/1000", "f/2"],
+  ["Last train", ["#13161f", "#3a3550", "#d46a4a"], "#0b0c12", "#ff9b5c", 3200, "1/15", "f/1.8"],
+];
+function paint([, sky, ground, sun], seed) {
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 800; const g = c.getContext("2d");
+  let s = seed * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const gr = g.createLinearGradient(0, 0, 0, 800); gr.addColorStop(0, sky[0]); gr.addColorStop(.55, sky[1]); gr.addColorStop(1, sky[2]); g.fillStyle = gr; g.fillRect(0, 0, 1200, 800);
+  const sx = 300 + rnd() * 600, sy = 260 + rnd() * 180;
+  const sg = g.createRadialGradient(sx, sy, 0, sx, sy, 260); sg.addColorStop(0, sun); sg.addColorStop(.12, sun); sg.addColorStop(.13, sun + "99"); sg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = sg; g.fillRect(0, 0, 1200, 800);
+  for (let L = 0; L < 4; L++) {                                // mountain layers, darker as they come closer
+    g.fillStyle = ground; g.globalAlpha = .35 + L * .2; g.beginPath(); const base = 430 + L * 90; g.moveTo(0, 800);
+    for (let x = 0; x <= 1200; x += 20) g.lineTo(x, base - Math.sin(x / (140 + L * 60) + seed + L) * (60 - L * 8) - Math.sin(x / 37 + L * 3) * 8 - rnd() * 6);
+    g.lineTo(1200, 800); g.fill();
+  }
+  g.globalAlpha = 1;
+  if (seed === 4 || seed === 7) for (let i = 0; i < 60; i++) { g.fillStyle = sun; g.globalAlpha = .4 + rnd() * .6; g.fillRect(rnd() * 1200, 520 + rnd() * 200, 3, 3); }   // city lights
+  g.globalAlpha = 1;
+  const id = g.getImageData(0, 0, 1200, 800), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - .5) * 18; d[i] += n; d[i + 1] += n; d[i + 2] += n; } g.putImageData(id, 0, 0);   // film grain
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+// ---------- gallery corridor ----------
+const cv = document.getElementById("gl");
+const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0b0b); scene.fog = new THREE.Fog(0x0b0b0b, 6, 26);
+const cam = new THREE.PerspectiveCamera(50, 1, .1, 100);
+scene.add(new THREE.AmbientLight(0xffffff, .25));
+const GAP = 7;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, GAP * SHOTS.length + 40), new THREE.MeshStandardMaterial({ color: 0x151515, roughness: .35, metalness: .4 }));
+floor.rotation.x = -Math.PI / 2; floor.position.set(0, -2.2, -GAP * SHOTS.length / 2); scene.add(floor);
+const frames = SHOTS.map((sh, i) => {
+  const g = new THREE.Group(), side = i % 2 ? 1 : -1;
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.4), new THREE.MeshStandardMaterial({ map: paint(sh, i), roughness: .6 }));
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(3.9, 2.7, .08), new THREE.MeshStandardMaterial({ color: 0xe9e5dc, roughness: .5 }));
+  frame.position.z = -.05; g.add(frame, pic); pic.position.z = .001;
+  const spot = new THREE.SpotLight(0xfff1dc, 18, 9, .5, .6); spot.position.set(0, 3.2, 2.2); spot.target = pic; g.add(spot);
+  g.position.set(side * 2.3, 0, -i * GAP - 6); g.rotation.y = -side * .45; g.userData = { side, base: -side * .45 };
+  scene.add(g); return g;
+});
+
+// ---------- scroll walks the corridor (eased), HUD + caption follow the nearest photo ----------
+const W = eased({ z: 0, x: 0, lx: 0 }, 3);
+let prog = 0, current = -1;
+ScrollTrigger.create({ trigger: ".spacer", start: "top top", end: "bottom bottom", onUpdate: st => prog = st.progress });
+const cap = document.querySelector(".caption"), intro = document.querySelector(".intro");
+const iso = document.querySelector(".iso"), ap = document.querySelector(".ap"), shut = document.querySelector(".sh"), fr = document.querySelector(".frame");
+function setCaption(i) {
+  if (i === current) return; current = i;
+  if (i < 0) { gsap.to(cap, { autoAlpha: 0, duration: .3 }); return; }
+  const s = SHOTS[i];
+  gsap.timeline({ overwrite: true }).to(cap, { autoAlpha: 0, y: 10, duration: .2 })
+    .add(() => { cap.querySelector(".n").textContent = `FRAME ${String(i + 1).padStart(2, "0")} / ${SHOTS.length}`; cap.querySelector("h2").textContent = s[0];
+      cap.querySelector("p").textContent = `Lumen X1 · 35 mm · ${s[6]} · ${s[5]} · ISO ${s[4]}`; iso.textContent = s[4]; ap.textContent = s[6]; shut.textContent = s[5]; })
+    .to(cap, { autoAlpha: 1, y: 0, duration: .6, ease: "expo.out" });
+}
+gsap.set(cap, { autoAlpha: 0 });
+let mx = innerWidth / 2, my = innerHeight / 2; const focus = document.querySelector(".focus");
+addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+const F = eased({ x: innerWidth / 2, y: innerHeight / 2 }, 9);
+function resize() { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = mobile() ? 68 : 50; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+loop((dt, t) => {
+  const zEnd = -(SHOTS.length - 1) * GAP - 6 + 4.5;
+  W.t.z = 4.5 + (zEnd - 4.5) * prog;
+  // which photo are we standing at? lean the camera slightly towards it
+  const near = clamp(Math.round((-W.v.z + 4.5 - 6) / GAP + .0), 0, SHOTS.length - 1);
+  const passing = Math.abs((-(W.v.z - 4.5) - 6) - near * GAP) < GAP * .45 && prog > .02;
+  W.t.lx = passing ? frames[near].userData.side * (mobile() ? 1.4 : 1.1) : 0;
+  W.step(dt);
+  cam.position.set(Math.sin(t * .5) * .05, Math.sin(t * .8) * .04, W.v.z);
+  cam.lookAt(W.v.lx, 0, W.v.z - 6);
+  frames.forEach((f, i) => { const d = Math.abs(f.position.z - (W.v.z - 4.5)); f.rotation.y = f.userData.base * clamp(d / 6, .35, 1); });
+  setCaption(passing ? near : -1);
+  intro.style.opacity = 1 - smoothstep(prog / .04);
+  // viewfinder readouts
+  const fs = Math.floor(t * 24); fr.textContent = `00:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t) % 60).padStart(2, "0")}:${String(fs % 24).padStart(2, "0")}`;
+  F.t.x = mx; F.t.y = my; F.step(dt); focus.style.transform = `translate(${F.v.x - innerWidth / 2}px,${F.v.y - innerHeight / 2}px)`;
+  r.render(scene, cam);
+});
+</script>
+</body>
+</html>
