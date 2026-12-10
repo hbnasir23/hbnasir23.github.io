@@ -80,7 +80,7 @@ export const demos = [
   { slug: "crumb", name: "Crumb Bakery", fx: "Scattered polaroids", hue: "#e3a857", live: true },
   { slug: "steep", name: "Steep Tea", fx: "Letter animations", hue: "#6b8f4e", live: true },
   { slug: "prism", name: "Prism Phone", fx: "Layered zoom", hue: "#ff7a00", live: true },
-  { slug: "table", name: "Table Nine", fx: "Wavy infinite text", hue: "#a0332c" },
+  { slug: "table", name: "Table Nine", fx: "Wavy infinite text", hue: "#a0332c", live: true },
   { slug: "surge", name: "Surge Energy", fx: "Dust dissolve", hue: "#00e5ff" },
   { slug: "atelier", name: "Atelier Form", fx: "Infinite canvas", hue: "#d9d2c5" },
   { slug: "pulse", name: "Pulse Fitness", fx: "3D scroll text", hue: "#ff3b3b" },

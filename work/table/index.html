@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Nine — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept restaurant site: endless ribbons of text that ride a live wave, whipped up by how fast you scroll, and a plate that follows the menu. Design and build by Haris Bin Nasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{--bg:#f3ebe0;--ink:#2a1412;--wine:#a0332c;--gold:#d9a441}
+  body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+  header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;pointer-events:none}
+  header b{font:400 24px/1 "DM Serif Display",serif}
+  header a{pointer-events:auto;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border-radius:99px;background:var(--wine);color:var(--bg)}
+  .hero{min-height:100vh;position:relative;overflow:hidden;padding:18vh 4vw 0}
+  .hero h1{font:400 clamp(72px,13vw,230px)/.85 "DM Serif Display",serif;margin:0;letter-spacing:-.03em;position:relative;z-index:2}
+  .hero h1 em{color:var(--wine)}
+  .hero p{max-width:360px;line-height:1.6;margin:3vh 0 0;position:relative;z-index:2}
+  .ribbons{position:absolute;left:0;right:0;bottom:0;height:52vh;pointer-events:none}
+  svg.rib{position:absolute;left:0;width:100%;overflow:visible}
+  svg.rib text{font-family:"DM Serif Display",serif;dominant-baseline:central}
+  .menu{padding:16vh 4vw;position:relative}
+  .menu h2{font:400 clamp(48px,7vw,120px)/.9 "DM Serif Display",serif;margin:0 0 6vh}
+  .menu h2 em{color:var(--wine)}
+  .course{border-top:1px solid rgba(42,20,18,.2)}
+  .course h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:24px 0 6px;color:var(--wine)}
+  .dish{display:grid;grid-template-columns:1fr auto;gap:20px;padding:18px 0;border-bottom:1px dashed rgba(42,20,18,.14);cursor:default}
+  .dish b{font:400 clamp(26px,3vw,44px)/1.05 "DM Serif Display",serif;transition:color .3s,transform .5s cubic-bezier(.2,.7,.2,1);display:inline-block}
+  .dish small{display:block;opacity:.65;margin-top:6px}
+  .dish span{font:400 24px/1 "DM Serif Display",serif}
+  .dish:hover b{color:var(--wine);transform:translateX(14px)}
+  .plate{position:fixed;left:0;top:0;width:220px;height:220px;pointer-events:none;z-index:40;will-change:transform}
+  .band{height:40vh;position:relative;overflow:hidden;background:var(--wine)}
+  .book{padding:16vh 4vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+  .book h2{font:400 clamp(44px,6vw,100px)/.92 "DM Serif Display",serif;margin:0}
+  .book h2 em{color:var(--wine)}
+  .pickrow{margin-bottom:26px}
+  .pickrow label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;opacity:.7}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{font:500 15px/1 "DM Sans";padding:12px 16px;border-radius:99px;border:1px solid rgba(42,20,18,.3);background:none;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+  .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .hold{font:700 15px/1 "DM Sans";padding:18px 30px;border-radius:99px;border:0;background:var(--wine);color:var(--bg);cursor:pointer;letter-spacing:.06em}
+  .done{margin-top:20px;font:italic 400 24px/1.3 "DM Serif Display",serif;color:var(--wine);min-height:1.3em}
+  footer{padding:0 4vw 6vh;font-size:13px;opacity:.6;line-height:1.7}
+  @media (max-width:760px){.book{grid-template-columns:1fr}.plate{display:none}.ribbons{height:46vh}.hero{padding-top:16vh}}
+</style>
+</head>
+<body>
+<header><b>Table Nine</b><a href="#book">Book</a></header>
+<section class="hero" aria-label="Table Nine">
+  <h1 data-reveal="chars">Table <em>Nine.</em></h1>
+  <p>A twenty-two seat supper club above a bookshop. One menu a night, cooked over fire, served at a single long table.</p>
+  <div class="ribbons" aria-hidden="true"></div>
+</section>
+<section class="menu" aria-label="Tonight's menu">
+  <h2 data-reveal="words">Tonight, <em>in order.</em></h2>
+  <div class="course" data-course></div>
+</section>
+<div class="band" aria-hidden="true"></div>
+<section class="book" id="book" aria-label="Book a seat">
+  <h2 data-reveal="words">Pull up <em>a chair.</em></h2>
+  <div>
+    <div class="pickrow"><label>Guests</label><div class="chips" data-g></div></div>
+    <div class="pickrow"><label>Thursday · seating</label><div class="chips" data-t></div></div>
+    <button class="hold">Hold my seats</button>
+    <div class="done" aria-live="polite"></div>
+  </div>
+</section>
+<footer data-credit></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+<svg class="plate" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="#fbf7f1" stroke="#e5d9c8" stroke-width="2"/><circle cx="110" cy="110" r="76" fill="none" stroke="#efe5d7" stroke-width="2"/><g class="food"></g></svg>
+
+<script type="module">
+import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
+smooth(); credit("Table Nine");
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+
+// ---------- menu ----------
+const MENU = [
+  ["To start", [["Charred leeks", "smoked butter, hazelnut", 9, ["#6a8f3c", "#e9d6a8", "#8a5a2b"]], ["Bread & cultured butter", "our sourdough, still warm", 5, ["#c98a4b", "#fff3d6", "#8a5a2b"]]]],
+  ["From the fire", [["Coal-roasted beetroot", "goat curd, blood orange", 14, ["#7a1f3d", "#f6efe3", "#f08a24"]], ["Lamb shoulder, 12 hours", "anchovy, rosemary, white beans", 26, ["#6b3a2a", "#e8dcc2", "#4f7a3a"]], ["Whole grilled bream", "fennel, lemon, brown butter", 24, ["#c9c3b6", "#f2d36b", "#8fb36a"]]]],
+  ["After", [["Burnt honey tart", "crème fraîche", 9, ["#b06a2c", "#fff6e8", "#d9a441"]], ["Cheese, one perfect", "quince, oat crackers", 11, ["#f0d78c", "#a0332c", "#d8b98a"]]]],
+];
+const box = document.querySelector("[data-course]");
+box.innerHTML = MENU.map(([c, ds]) => `<h3>${c}</h3>` + ds.map(([n, d, p], i) => `<div class="dish" data-c="${c}" data-i="${i}"><div><b>${n}</b><small>${d}</small></div><span>${p}</span></div>`).join("")).join("");
+const flat = MENU.flatMap(([, ds]) => ds);
+const food = document.querySelector(".plate .food"), plate = document.querySelector(".plate");
+function drawFood(cols, seed) {   // little abstract plating: a swoosh, a few pieces, dots of sauce
+  const r = k => { const v = Math.sin(seed * 97.3 + k * 13.1) * 43758.5; return v - Math.floor(v); };
+  let s = `<path d="M${60 + r(1) * 20} ${130 + r(2) * 10} Q110 ${70 + r(3) * 30} ${160 - r(4) * 10} ${120 + r(5) * 20}" stroke="${cols[2]}" stroke-width="${10 + r(6) * 6}" stroke-linecap="round" fill="none" opacity=".85"/>`;
+  for (let i = 0; i < 4; i++) s += `<ellipse cx="${80 + r(10 + i) * 60}" cy="${85 + r(20 + i) * 50}" rx="${14 + r(30 + i) * 10}" ry="${10 + r(40 + i) * 7}" fill="${cols[0]}" transform="rotate(${r(50 + i) * 180} ${80 + r(10 + i) * 60} ${85 + r(20 + i) * 50})"/>`;
+  for (let i = 0; i < 7; i++) s += `<circle cx="${70 + r(60 + i) * 80}" cy="${70 + r(70 + i) * 80}" r="${2 + r(80 + i) * 4}" fill="${cols[1]}"/>`;
+  food.innerHTML = s;
+}
+let px = 0, py = 0, pxT = 0, pyT = 0, ps = 0, psT = 0, prot = 0, pvx = 0;
+let idx = -1;
+document.querySelectorAll(".dish").forEach((d, k) => {
+  d.addEventListener("pointerenter", () => { if (k !== idx) { idx = k; drawFood(flat[k][3], k + 1); } psT = 1; });
+  d.addEventListener("pointerleave", () => psT = 0);
+});
+addEventListener("pointermove", e => { pxT = e.clientX; pyT = e.clientY; });
+
+// ---------- wavy ribbons ----------
+// each ribbon: a thick stroked path (the ribbon) + text riding the same path, scrolling forever
+function ribbon(host, { text, y, size, fill, ink, tilt, dir, speed, amp, len }) {
+  const NS = "http://www.w3.org/2000/svg", id = "p" + Math.random().toString(36).slice(2);
+  const svg = document.createElementNS(NS, "svg"); svg.classList.add("rib"); svg.style.top = y; svg.style.transform = `rotate(${tilt}deg)`;
+  svg.innerHTML = `<path id="${id}" fill="none" stroke="${fill}" stroke-linecap="butt"/><text fill="${ink}" font-size="${size}"><textPath href="#${id}">${text.repeat(14)}</textPath></text><text class="m" font-size="${size}" opacity="0">${text}</text>`;
+  host.appendChild(svg);
+  const path = svg.querySelector("path"), tp = svg.querySelector("textPath"), meas = svg.querySelector(".m");
+  let unit = 400, W = 1000;
+  const fit = () => { W = host.clientWidth; const h = size * 2 + amp * 4; svg.setAttribute("viewBox", `0 ${-h / 2} ${W} ${h}`); svg.style.height = h + "px"; svg.style.marginTop = -h / 2 + "px"; path.setAttribute("stroke-width", size * 1.55); unit = meas.getComputedTextLength() || unit; };
+  fit(); addEventListener("resize", fit); document.fonts.ready.then(fit);
+  let off = 0;
+  return (dt, t, vel) => {
+    const a = amp * (1 + Math.min(Math.abs(vel) * .004, 2.2));     // scrolling whips the wave up
+    let d = ""; const L = len || 260;
+    for (let x = -300; x <= W + 300; x += 20) d += (x === -300 ? "M" : "L") + x + " " + (Math.sin((x / L) * Math.PI * 2 + t * 1.2 * dir) * a).toFixed(1) + " ";
+    path.setAttribute("d", d);
+    off += dir * (speed + Math.abs(vel) * .35) * dt;               // and pushes the text faster
+    off = ((off % unit) + unit) % unit;
+    tp.setAttribute("startOffset", -off - unit + "");
+  };
+}
+const ribHost = document.querySelector(".ribbons"), band = document.querySelector(".band");
+const m = mobile();
+const ribs = [
+  ribbon(ribHost, { text: "SUPPER CLUB · ONE LONG TABLE · TWENTY-TWO SEATS · ", y: "30%", size: m ? 30 : 46, fill: "#a0332c", ink: "#f3ebe0", tilt: -4, dir: 1, speed: 60, amp: m ? 14 : 22 }),
+  ribbon(ribHost, { text: "COOKED OVER FIRE · NATURAL WINE · NO MENUS TWICE · ", y: "68%", size: m ? 26 : 38, fill: "#2a1412", ink: "#d9a441", tilt: 3, dir: -1, speed: 45, amp: m ? 12 : 18, len: 340 }),
+  ribbon(band, { text: "THURSDAY TO SUNDAY · SEVEN TILL LATE · ", y: "50%", size: m ? 44 : 84, fill: "#a0332c", ink: "#f3ebe0", tilt: 0, dir: 1, speed: 80, amp: m ? 18 : 34, len: 520 }),
+];
+
+// ---------- booking ----------
+const g = document.querySelector("[data-g]"), tm = document.querySelector("[data-t]");
+g.innerHTML = [1, 2, 3, 4, 5, 6].map(n => `<button aria-pressed="${n === 2}">${n}</button>`).join("");
+tm.innerHTML = ["6:30", "7:00", "8:15", "9:30"].map((n, i) => `<button aria-pressed="${i === 1}">${n}</button>`).join("");
+[g, tm].forEach(row => row.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; row.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b)); }));
+document.querySelector(".hold").addEventListener("click", () => {
+  const n = g.querySelector("[aria-pressed=true]").textContent, t = tm.querySelector("[aria-pressed=true]").textContent;
+  const d = document.querySelector(".done"); d.textContent = `${n} ${n === "1" ? "seat" : "seats"} held for ${t}. See you Thursday.`;
+  gsap.fromTo(d, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: "expo.out" });
+});
+reveals(); ready();
+
+let lastY = scrollY, vel = 0;
+loop((dt, t) => {
+  const v = (scrollY - lastY) / Math.max(dt, 1 / 120); lastY = scrollY;
+  vel = ease(vel, reduce ? 0 : v, dt, 6);
+  ribs.forEach(f => f(dt, reduce ? 0 : t, vel));
+  // plate follows the cursor with lag, leans into its motion
+  px = ease(px, pxT, dt, 9); py = ease(py, pyT, dt, 9); ps = ease(ps, psT, dt, 10);
+  pvx = ease(pvx, pxT - px, dt, 8); prot = clamp(pvx * .15, -25, 25);
+  plate.style.transform = `translate(${px + 40}px,${py - 110}px) rotate(${prot}deg) scale(${ps})`;
+  plate.style.opacity = ps;
+});
+</script>
+</body>
+</html>
