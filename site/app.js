@@ -6,7 +6,7 @@ export const STYLES = [
   ["bento", "Bento"], ["dust", "Dust"], ["infinite", "Infinite"], ["scatter", "Scatter"],
   ["terminal", "Terminal"], ["kinetic", "Kinetic"], ["cinematic", "Cinematic"], ["editorial", "Editorial"],
 ];
-const stage = document.getElementById("stage");
+let stage = document.getElementById("stage");
 const dock = document.querySelector(".dock");
 const wipe = document.querySelector(".wipe");
 let cleanup = null, current = null, busy = false;
@@ -26,9 +26,17 @@ async function show(name, first = false) {
   if (!first && window.gsap && !reduce) await gsap.to(wipe, { scaleY: 1, transformOrigin: "bottom", duration: .45, ease: "power3.in" });
   if (cleanup) { try { cleanup(); } catch (e) { console.warn(e); } }
   if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.kill());
-  stage.innerHTML = ""; stage.className = "style-" + name; document.body.dataset.style = name;
+  // fresh container each time: any listeners a style attached to the old one are dropped with it
+  const fresh = stage.cloneNode(false); stage.replaceWith(fresh); stage = fresh;
+  stage.className = "style-" + name; document.body.dataset.style = name;
   scrollTo(0, 0);
   cleanup = mod.mount(stage, data) || null;
+  // images load after layout: re-measure scroll animations so nothing stays hidden
+  if (window.ScrollTrigger) {
+    const refresh = () => ScrollTrigger.refresh();
+    stage.querySelectorAll("img").forEach(img => { if (!img.complete) img.addEventListener("load", refresh, { once: true }); });
+    document.fonts?.ready.then(refresh); setTimeout(refresh, 800);
+  }
   current = name;
   dock.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === name));
   try { localStorage.setItem("pf-style", name); } catch (e) {}

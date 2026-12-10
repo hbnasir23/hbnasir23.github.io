@@ -19,7 +19,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
     ${clients.map((c, i) => card(c, ["w8", "w4", "w6", "w6"][i % 4])).join("")}
 
     <div class="sec"><h3>Projects</h3><p>AI tools, apps and automations I designed and built.</p></div>
-    ${projects.map((p, i) => card(p, i < 2 ? "w6" : "w3")).join("")}
+    ${projects.map((p, i) => card(p, i < 2 || i >= 6 ? "w6" : "w3")).join("")}
 
     <div class="sec"><h3>Demo sites</h3><p>Concept product sites with made-up brands, built to show design and motion.</p></div>
     <div class="demos">${demos.map(d => {

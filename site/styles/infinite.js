@@ -44,5 +44,5 @@ export function mount(stage, { me, allWork }) {
   stage.addEventListener("pointerdown", down); addEventListener("pointermove", move); addEventListener("pointerup", up);
   stage.addEventListener("wheel", wheel, { passive: false }); plane.addEventListener("click", click, true);
   tick();
-  return () => { alive = false; cancelAnimationFrame(raf); removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
+  return () => { alive = false; cancelAnimationFrame(raf); removeEventListener("pointermove", move); removeEventListener("pointerup", up); stage.removeEventListener("wheel", wheel); stage.removeEventListener("pointerdown", down); };
 }
