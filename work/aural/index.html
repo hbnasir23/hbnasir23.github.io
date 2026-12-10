@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <style>
   :root{--bg:#0c0d10;--ink:#eef0f3;--mute:#7d838f;--acc:#c9d2de}
@@ -26,8 +27,8 @@
   .hero p{max-width:34ch;color:var(--mute);font-size:18px;line-height:1.5;margin:18px 0 0}
   .explode{height:420vh}
   .labels{position:fixed;inset:0;z-index:3;pointer-events:none}
-  .lab{position:absolute;left:6vw;top:50%;margin-top:-60px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;max-width:230px}
-  .lab.on{opacity:1;transform:none}
+  .lab{position:absolute;left:6vw;top:50%;margin-top:-60px;visibility:hidden;max-width:230px}
+  
   .lab b{display:block;font-weight:600;font-size:16px;margin:4px 0 4px}
   .lab span{color:var(--mute);font-size:13px;line-height:1.45}
   .lab{background:rgba(12,13,16,.7);backdrop-filter:blur(6px);padding:10px 12px;border-radius:10px;border:1px solid #23262d}
@@ -110,36 +111,43 @@ const yokeR = yokeL.clone(); yokeR.position.x = 2.25;
 head.add(band, bandPad, yokeL, yokeR, L.g, R.g); scene.add(head);
 const bandParts = [band, bandPad, yokeL, yokeR]; bandParts.forEach(m => m.userData.base = m.position.y);
 
-// explode amount drives every layer outward; labels appear per stage
-const state = { e: 0, turn: 0 };
-const order = ["band", "cushion", "driver", "anc", "cup"];
+// ---- motion: one master timeline writes TARGET values; the render loop eases toward them (always smooth) ----
+const K = ["band", "cushion", "driver", "anc", "cup"];
+const target = { band: 0, cushion: 0, driver: 0, anc: 0, cup: 0, turn: 0, tilt: 0, px: 0, py: 0, pz: 0 };
+const shown = { ...target };
+const SPREAD = { band: 0, cushion: 4.2, driver: 3.1, anc: 2, cup: .9 };
 function apply() {
-  const e = state.e;
   [L, R].forEach((c, ci) => {
-    const s = ci ? 1 : -1;
-    order.forEach((k, ki) => (c.parts[k] || []).forEach(m => { m.position.x = m.userData.base + s * e * (ki === 0 ? 0 : (5 - ki) * .8); }));
-    c.g.position.x = (2.1 + e * .9) * s;
+    const sd = ci ? 1 : -1;
+    const amt = ci ? 1 : .12;                                   // explode the near (right) cup, keep the far one whole
+    K.forEach(k => (c.parts[k] || []).forEach(m => { m.position.x = m.userData.base + sd * shown[k] * SPREAD[k] * amt; }));
+    c.g.position.x = (2.1 + shown.cup * .5 * amt) * sd;
   });
-  bandParts.forEach(m => { m.position.y = m.userData.base + e * .7; });
-  head.rotation.y = -.6 + state.turn; head.rotation.x = .12;
+  bandParts.forEach(m => { m.position.y = m.userData.base + shown.band * .6; });
+  head.rotation.y = -.6 + shown.turn; head.rotation.x = .12 + shown.tilt;
+  head.position.x = shown.px; head.position.z = shown.pz; head.position.y += 0;
 }
 apply();
 const labs = [...document.querySelectorAll(".lab")];
-function place() {  // pin labels near their parts in screen space
-  const v = new THREE.Vector3();
-  const pos = { band: band, cushion: R.parts.cushion[0], driver: L.parts.driver[0], anc: R.parts.anc[0], cup: L.parts.cup[0] };
-  labs.forEach(l => { pos[l.dataset.k].getWorldPosition(v); v.project(cam);
-    const x = (v.x * .5 + .5) * innerWidth, y = (-v.y * .5 + .5) * innerHeight;
-    if (l.classList.contains("l")) { l.style.left = Math.max(12, x - 290) + "px"; } else { l.style.left = Math.min(innerWidth - 240, x + 60) + "px"; }
-    l.style.top = Math.max(70, y - 20) + "px"; });
-}
+const mobile = () => innerWidth < 760;
 if (!reduce) {
-  const tl = gsap.timeline({ scrollTrigger: { trigger: ".explode", start: "top bottom", end: "bottom bottom", scrub: 1,
-    onUpdate: s => { const p = s.progress, cur = Math.floor((p - .15) / .17); labs.forEach((l, i) => l.classList.toggle("on", i === cur && p > .15 && p < .99)); } } });
-  tl.to(state, { e: 1, turn: -.55, ease: "power1.inOut", onUpdate: apply });
-  gsap.to(state, { e: 0, turn: .25, ease: "power2.inOut", onUpdate: apply, scrollTrigger: { trigger: ".spec", start: "top bottom", end: "top top", scrub: 1 } });
-  gsap.to(head.position, { x: () => innerWidth < 760 ? 0 : 2.9, z: () => innerWidth < 760 ? -6 : -3.5, ease: "power2.inOut", scrollTrigger: { trigger: ".spec", start: "top bottom", end: "top top", scrub: 1 } });
-} else { state.e = .6; apply(); labs.forEach(l => l.classList.add("on")); }
+  // smooth wheel scrolling
+  const lenis = new Lenis({ lerp: .09, smoothWheel: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  gsap.set(labs, { autoAlpha: 0, y: 14 });
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" },
+    scrollTrigger: { trigger: ".explode", start: "top bottom", endTrigger: ".spec", end: "top top", scrub: true, invalidateOnRefresh: true } });
+  tl.to(target, { turn: () => mobile() ? .3 : .18, tilt: .22, px: () => mobile() ? -2.6 : -1.9, pz: () => mobile() ? -2 : -4.5, duration: 1.5 }, 0);
+  K.forEach((k, i) => {                                       // layers peel off one after another
+    tl.to(target, { [k]: 1, duration: 1.4 }, 1.4 + i * .8);
+    tl.to(labs[i], { autoAlpha: 1, y: 0, duration: .45, ease: "power2.out" }, 1.7 + i * .8);
+    tl.to(labs[i], { autoAlpha: 0, y: -14, duration: .4, ease: "power2.in" }, 2.45 + i * .8);
+  });
+  tl.to({}, { duration: .8 }, 6.4);                           // hold fully exploded
+  K.slice().reverse().forEach((k, i) => tl.to(target, { [k]: 0, duration: 1.1 }, 7.2 + i * .25)); // snap back together
+  tl.to(target, { turn: .25, tilt: 0, px: () => mobile() ? 0 : 2.9, pz: () => mobile() ? -6 : -3.5, duration: 2 }, 7.4);
+} else { Object.assign(target, { band: .6, cushion: .6, driver: .6, anc: .6, cup: .6, turn: -.55 }); Object.assign(shown, target); apply(); labs.forEach(l => l.style.opacity = 1); }
 
 // finishes
 const cbox = document.querySelector(".colors");
@@ -150,10 +158,14 @@ cbox.addEventListener("click", e => { const b = e.target.closest("button"); if (
 
 let mx = 0, my = 0; addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 const clock = new THREE.Clock();
+let prev = 0;
 (function loop() {
-  const t = clock.getElapsedTime();
-  head.position.y = Math.sin(t * 1.1) * .08 - Math.min(1, head.position.x / 2.9) * .5;
-  cam.position.x += (mx * 1.5 - cam.position.x) * .04; cam.position.y += (.4 - my - cam.position.y) * .04; cam.lookAt(0, .4, 0);
+  const t = clock.getElapsedTime(), dt = Math.min(.05, t - prev); prev = t;
+  const k = 1 - Math.exp(-dt * 7);                            // frame-rate independent easing
+  for (const key in target) shown[key] += (target[key] - shown[key]) * k;
+  apply();
+  head.position.y = Math.sin(t * 1.1) * .08 - Math.min(1, Math.abs(shown.px) / 2.9) * .5;
+  cam.position.x += (mx * 1.2 - cam.position.x) * k * .5; cam.position.y += (.4 - my * .8 - cam.position.y) * k * .5; cam.lookAt(0, .4, 0);
   r.render(scene, cam); requestAnimationFrame(loop);
 })();
 addEventListener("resize", () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = 30; cam.position.z = innerWidth < 760 ? 36 : 13; cam.updateProjectionMatrix(); });
