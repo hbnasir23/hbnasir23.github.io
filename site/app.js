@@ -11,8 +11,17 @@ const dock = document.querySelector(".dock");
 const wipe = document.querySelector(".wipe");
 let cleanup = null, current = null, busy = false;
 
+// fonts the styles lean on; the first style waits for them (max ~0.9s) so text doesn't jump when they swap in
+const fontsIn = Promise.race([
+  Promise.all(['800 1em "Bricolage Grotesque"', '400 1em "Inter Tight"', '400 1em "JetBrains Mono"', '400 1em "Instrument Serif"']
+    .map(f => document.fonts ? document.fonts.load(f).catch(() => {}) : null)),
+  new Promise(r => setTimeout(r, 900)),
+]);
+
 function loadCss(name) {
-  if (document.getElementById("css-" + name)) return Promise.resolve();
+  const ex = document.getElementById("css-" + name);
+  if (ex) return ex.sheet ? Promise.resolve() : new Promise(res => {   // preloaded from <head>, may still be in flight
+    ex.addEventListener("load", res, { once: true }); ex.addEventListener("error", res, { once: true }); setTimeout(res, 3000); });
   return new Promise(res => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.id = "css-" + name; l.href = `site/styles/${name}.css`;
     l.onload = l.onerror = res; document.head.append(l);
@@ -21,7 +30,7 @@ function loadCss(name) {
 
 async function show(name, first = false) {
   if (busy || name === current) return; busy = true;
-  const [mod] = await Promise.all([import(`./styles/${name}.js`), loadCss(name)]);
+  const [mod] = await Promise.all([import(`./styles/${name}.js`), loadCss(name), first ? fontsIn : null]);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!first && window.gsap && !reduce) await gsap.to(wipe, { scaleY: 1, transformOrigin: "bottom", duration: .45, ease: "power3.in" });
   if (cleanup) { try { cleanup(); } catch (e) { console.warn(e); } }

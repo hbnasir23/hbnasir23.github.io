@@ -1,4 +1,4 @@
-import { esc, reduce, isLight } from "./_shared.js";
+import { esc, reduce, isLight, small } from "./_shared.js";
 
 // Scroll drives a camera down a corridor of floating project panels (Three.js).
 export function mount(stage, { me, clients, projects, demos, experience }) {
@@ -44,7 +44,7 @@ export function mount(stage, { me, clients, projects, demos, experience }) {
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
     };
     items.forEach((it, i) => {
-      const tex = it.img && /work|clients/.test(it.img) ? loader.load(it.img, t => { t.colorSpace = THREE.SRGBColorSpace; }) : typeTex(it);
+      const tex = it.img && /work|clients/.test(it.img) ? loader.load(small(it.img), t => { t.colorSpace = THREE.SRGBColorSpace; }) : typeTex(it);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 3), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
       const side = i % 2 ? 1 : -1;
       m.position.set(side * 2.6, (i % 3 - 1) * .5, -i * STEP - 14);

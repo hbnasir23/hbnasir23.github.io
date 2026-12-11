@@ -26,6 +26,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site/core.css">
+<script>
+/* start fetching the chosen style's code + css right away, in parallel (instead of a module-import waterfall) */
+(function () {
+  var S = ["bento","dust","infinite","scatter","terminal","kinetic","cinematic","editorial","road","os"], s = location.hash.slice(1);
+  if (S.indexOf(s) < 0) { try { s = localStorage.getItem("pf-style"); } catch (e) {} }
+  if (S.indexOf(s) < 0) s = "bento";
+  var h = document.head, add = function (rel, href, as) { var l = document.createElement("link"); l.rel = rel; l.href = href; if (as) l.as = as; h.appendChild(l); return l; };
+  ["site/app.js", "site/data.js", "site/cursor.js", "site/styles/_shared.js", "site/styles/" + s + ".js"].forEach(function (u) { add("modulepreload", u); });
+  add("stylesheet", "site/styles/" + s + ".css").id = "css-" + s;
+  if (s === "bento" || s === "editorial") add("preload", "images/haris-headshot.webp", "image").fetchPriority = "high";
+})();
+if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>

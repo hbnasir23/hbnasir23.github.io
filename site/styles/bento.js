@@ -29,7 +29,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
 
     <section class="t w8 xp"><h2>Experience</h2><ul>${experience.map(x => `<li><span class="when">${esc(x.when)}</span><div><b>${esc(x.role)} · ${esc(x.org)}</b><span>${esc(x.what)}</span></div></li>`).join("")}</ul>
       <p class="bl" style="margin-top:16px">${esc(me.about)}</p></section>
-    <section class="t w4 aw"><h2>Awards</h2>${awards.map(a => `<b>${esc(a.t)}</b><div class="bl">${esc(a.s)}</div>`).join("")}<img src="${awards[0].img}" alt="DevDay25 certificate" loading="lazy"></section>
+    <section class="t w4 aw"><h2>Awards</h2>${awards.map(a => `<b>${esc(a.t)}</b><div class="bl">${esc(a.s)}</div>`).join("")}<img src="${awards[0].img.replace(/\.webp$/, "-720.webp")}" alt="DevDay25 certificate" loading="lazy" decoding="async"></section>
     <div class="t skills" aria-label="Skills"><div class="mq">${[...skills, ...skills].map(s => `<span>${esc(s)} ✦</span>`).join("")}</div></div>
 
     <section class="t contact"><h3>Have a project?<br>Let's talk.</h3><div class="links">

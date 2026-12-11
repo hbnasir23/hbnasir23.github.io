@@ -2,15 +2,20 @@ export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;"
 export const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const G = () => window.gsap;
 
+// screenshots in images/clients|work have a 720px-wide copy (name-720.webp) for cards, phones and previews
+export const small = src => /^images\/(clients|work)\/[^/]+\.webp$/.test(src || "") ? src.replace(/\.webp$/, "-720.webp") : src;
 // value for data-reveal: screenshot, else the item's colour
-export const revealOf = it => it.img || (it.hue || "#151513");
+export const revealOf = it => small(it.img) || (it.hue || "#151513");
 // how the hover preview should fit: screenshots fill the frame, logos sit inside it
 export const revealFit = it => it.img && !/work|clients/.test(it.img) ? "contain" : "cover";
 
 // a thumbnail: screenshot, logo, or a typographic tile in the demo's colour
 export function thumb(it, cls = "") {
-  if (it.img && /work|clients/.test(it.img)) return `<img class="${cls}" src="${esc(it.img)}" alt="${esc(it.name)} screenshot" loading="lazy">`;
-  if (it.img) return `<div class="${cls} logo-tile"><img src="${esc(it.img)}" alt="${esc(it.name)} logo" loading="lazy"></div>`;
+  if (it.img && /work|clients/.test(it.img)) {
+    const sm = small(it.img), set = sm !== it.img ? ` srcset="${esc(sm)} 720w, ${esc(it.img)} 1440w" sizes="(max-width:700px) 92vw, 600px"` : "";
+    return `<img class="${cls}" src="${esc(sm)}"${set} alt="${esc(it.name)} screenshot" loading="lazy" decoding="async">`;
+  }
+  if (it.img) return `<div class="${cls} logo-tile"><img src="${esc(it.img)}" alt="${esc(it.name)} logo" loading="lazy" decoding="async"></div>`;
   const bg = it.hue || "#1d1d1b";
   const fg = isLight(bg) ? "#151513" : "#fff";
   return `<div class="${cls} type-tile" style="background:${bg};color:${fg}"><b>${esc(it.name)}</b><small>${esc(it.kind || "")}</small></div>`;

@@ -1,4 +1,4 @@
-import { esc, G, reduce, revealOf, revealFit } from "./_shared.js";
+import { esc, G, reduce, revealOf, revealFit, small } from "./_shared.js";
 
 export function mount(stage, { me, clients, projects, demos, experience, awards }) {
   const today = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
@@ -19,7 +19,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
   <div class="kicker"><span>Feature · Client sites</span><span>scroll →</span></div>
   <h2 class="h2">Built for real businesses</h2>
   <section class="hscroll"><div class="track">${clients.map((c, i) => `<a class="feat" href="${esc(c.url)}" target="_blank" rel="noopener">
-    <div class="im"><img src="${esc(c.img)}" alt="${esc(c.name)} screenshot" loading="lazy"></div>
+    <div class="im"><img src="${esc(small(c.img))}" srcset="${esc(small(c.img))} 720w, ${esc(c.img)} 1440w" sizes="(max-width:700px) 92vw, 50vw" alt="${esc(c.name)} screenshot" loading="lazy" decoding="async"></div>
     <div class="cap"><span class="no">${i + 1}</span><div><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></div></div></a>`).join("")}</div></section>
   <div class="kicker"><span>Index · Projects</span><span>${projects.length} entries</span></div>
   <div class="index">${projects.map((p, i) => idxRow(p, i, p.kind)).join("")}</div>

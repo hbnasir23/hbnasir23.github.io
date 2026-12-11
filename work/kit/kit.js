@@ -8,6 +8,9 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 export const smoothstep = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 
 let lenis = null;
+// keep images / libraries on the device between visits (see /sw.js)
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register(new URL("../../sw.js", import.meta.url)).catch(() => {}));
+
 export function smooth() {
   if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   if (reduce || !window.Lenis) return null;
