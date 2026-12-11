@@ -49,7 +49,7 @@ async function show(name, first = false) {
 dock.innerHTML = `<span class="lbl">View as</span>` + STYLES.map(([k, l]) => `<button data-s="${k}" aria-pressed="false">${l}</button>`).join("");
 dock.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.s); });
 
-if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+if (window.gsap && window.ScrollTrigger) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
 initCursor();
 let start = location.hash.slice(1);
 if (!STYLES.some(s => s[0] === start)) { try { start = localStorage.getItem("pf-style"); } catch (e) {} }
