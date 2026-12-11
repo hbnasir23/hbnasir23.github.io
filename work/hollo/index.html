@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollo Home — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept home accessories store for a made-up brand: a room that turns from morning light to lamp-lit night as you scroll, and a shelf you style by dragging vases, books and candles onto it. Design and build by Haris Bin Nasir.">
+<!-- seo -->
+<link rel="canonical" href="https://hbnasir23.github.io/work/hollo/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Haris Bin Nasir">
+<meta name="theme-color" content="#c4693f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c4693f'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haris Bin Nasir">
+<meta property="og:title" content="Hollo Home — concept by Haris Bin Nasir">
+<meta property="og:description" content="Concept home accessories store for a made-up brand: a room that turns from morning light to lamp-lit night as you scroll, and a shelf you style by dragging vases, books and candles onto it. Design and build by Haris Bin Nasir.">
+<meta property="og:url" content="https://hbnasir23.github.io/work/hollo/">
+<meta property="og:image" content="https://hbnasir23.github.io/work/hollo/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hollo Home concept website, day-to-night room">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hollo Home — concept by Haris Bin Nasir">
+<meta name="twitter:description" content="Concept home accessories store for a made-up brand: a room that turns from morning light to lamp-lit night as you scroll, and a shelf you style by dragging vases, books and candles onto it. Design and build by Haris Bin Nasir.">
+<meta name="twitter:image" content="https://hbnasir23.github.io/work/hollo/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Hollo Home — Day-to-night room concept site", "headline": "Hollo Home — concept by Haris Bin Nasir", "description": "Concept home accessories store for a made-up brand: a room that turns from morning light to lamp-lit night as you scroll, and a shelf you style by dragging vases, books and candles onto it. Design and build by Haris Bin Nasir.", "url": "https://hbnasir23.github.io/work/hollo/", "image": "https://hbnasir23.github.io/work/hollo/og.jpg", "inLanguage": "en", "genre": "Web design concept", "keywords": "Day-to-night room, web design, interactive website, GSAP, WebGL, portfolio", "author": {"@type": "Person", "name": "Haris Bin Nasir", "url": "https://hbnasir23.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Haris Bin Nasir — Portfolio", "url": "https://hbnasir23.github.io/"}}</script>
+<noscript><style>body{opacity:1!important;animation:none!important}</style></noscript>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<style>
+  :root{--bg:#f3ece2;--ink:#2d241e;--mute:#86776a;--acc:#c4693f;--v1:#c4693f;--v2:#e2b48f;--v3:#8a5a3c}
+  body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+  .serif{font-family:"Fraunces",serif;font-weight:300;letter-spacing:-.02em}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:700}
+  header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;mix-blend-mode:normal}
+  header b{font:500 26px/1 "Fraunces",serif;font-style:italic;color:var(--hc,#2d241e);transition:color .4s}
+  header nav{display:flex;gap:22px;font-size:14px;font-weight:500;color:var(--hc,#2d241e);transition:color .4s}header nav a{text-decoration:none}
+  /* room: pinned, lighting driven by scroll */
+  .room{height:380vh;position:relative}
+  .room .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  .room svg.scene{position:absolute;inset:0;width:100%;height:100%}
+  .room .copy{position:absolute;left:4vw;top:15vh;max-width:min(560px,84vw);z-index:2}
+  .room h1{font-size:clamp(40px,5vw,92px);line-height:.95;margin:12px 0 0;transition:color .4s}
+  .room .phase{position:absolute;left:4vw;bottom:8vh;z-index:2;display:flex;gap:28px;font-size:13px;font-weight:500}
+  .room .phase span{opacity:.35;transition:opacity .4s;color:var(--hc)}.room .phase span.on{opacity:1}
+  .room .phase span b{display:block;font:300 34px/1 "Fraunces";margin-bottom:6px}
+  /* shelf styler */
+  .styler{padding:16vh 4vw 12vh}
+  .styler .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:5vh}
+  .styler h2{font-size:clamp(44px,6vw,100px);line-height:.92;margin:10px 0 0}
+  .styler p{max-width:40ch;color:var(--mute);line-height:1.6;margin:0}
+  .wall{position:relative;background:#e9dfd1;border-radius:28px;height:min(64vh,560px);overflow:hidden;touch-action:none}
+  .wall .ledge{position:absolute;left:8%;right:8%;top:58%;height:18px;background:linear-gradient(#b98b62,#9b6f4b);border-radius:4px;box-shadow:0 18px 30px -12px rgba(60,35,20,.5)}
+  .wall .slot{position:absolute;bottom:42%;width:14%;height:3px;border-radius:2px;background:rgba(45,36,30,.15);transform:translateX(-50%);transition:background .3s}
+  .wall .slot.hot{background:var(--acc)}
+  .tray{position:absolute;left:0;right:0;bottom:0;height:30%;display:flex;justify-content:center;align-items:end;gap:3%;padding:0 6% 3%;background:linear-gradient(transparent,rgba(45,36,30,.06))}
+  .obj{position:absolute;top:0;left:0;width:11%;max-width:120px;cursor:grab;touch-action:none;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 10px 8px rgba(60,35,20,.18))}
+  .obj svg{width:100%;height:auto;overflow:visible}.obj:active{cursor:grabbing}
+  .hint{position:absolute;right:24px;top:20px;font-size:13px;color:var(--mute)}
+  .score{position:absolute;left:24px;top:20px;font:300 22px/1 "Fraunces";font-style:italic}
+  .palettes{display:flex;gap:8px;align-items:center}.palettes small{color:var(--mute);margin-right:6px}
+  .palettes button{border:1.5px solid rgba(45,36,30,.2);background:none;border-radius:999px;padding:8px 14px 8px 8px;font:500 13px/1 "DM Sans";display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--ink)}
+  .palettes button i{width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--a) 0 33%,var(--b) 0 66%,var(--c) 0)}
+  .palettes button[aria-pressed=true]{border-color:var(--ink);background:#fff}
+  /* collection */
+  .coll{padding:4vh 4vw 16vh;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:#fff;border-radius:22px;padding:18px;transform-style:preserve-3d;transition:box-shadow .4s}
+  .card:hover{box-shadow:0 30px 60px -30px rgba(60,35,20,.35)}
+  .card .art{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:var(--bg);margin-bottom:14px}
+  .card .art svg{width:52%;height:auto}
+  .card h3{font:400 22px/1.1 "Fraunces";margin:0 0 4px}.card span{color:var(--mute);font-size:14px}
+  footer{padding:16vh 4vw 8vh;background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  footer h2{font-size:clamp(52px,9vw,170px);line-height:.86;margin:0}footer h2 em{color:var(--v2)}
+  footer>span{font-size:13px;line-height:1.7}
+  @media (max-width:760px){header nav{display:none}.coll{grid-template-columns:1fr 1fr}.obj{width:17%}.wall{height:62vh}.room .phase{gap:16px}.room .phase span b{font-size:24px}}
+</style>
+</head>
+<body>
+<header><b>hollo</b><nav><a href="#shelf">Style a shelf</a><a href="#shop">Shop</a></nav></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="vase" viewBox="0 0 100 160"><path d="M38 8 h24 v14 c0 10 26 26 26 66 c0 40 -18 64 -38 64 s-38 -24 -38 -64 c0 -40 26 -56 26 -66z" style="fill:var(--v1)"/><path d="M30 60 c-6 20 -6 50 6 70" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="bowl" viewBox="0 0 100 160"><path d="M6 104 h88 c0 28 -20 44 -44 44 s-44 -16 -44 -44z" style="fill:var(--v2)"/><ellipse cx="50" cy="104" rx="44" ry="8" style="fill:var(--v3)"/><circle cx="36" cy="96" r="10" fill="#e0a14a"/><circle cx="58" cy="94" r="12" fill="#d9813b"/></symbol>
+  <symbol id="books" viewBox="0 0 100 160"><rect x="8" y="128" width="84" height="18" rx="2" style="fill:var(--v3)"/><rect x="14" y="112" width="74" height="16" rx="2" fill="#efe4d2"/><rect x="10" y="98" width="80" height="14" rx="2" style="fill:var(--v1)"/><rect x="30" y="102" width="40" height="3" fill="#fff" opacity=".5"/></symbol>
+  <symbol id="plant" viewBox="0 0 100 160"><path d="M50 100 C30 70 10 70 6 40 C30 44 44 60 50 100Z M50 100 C56 60 70 30 94 26 C92 60 70 80 50 100Z M50 100 C46 70 48 40 52 14 C62 40 60 70 50 100Z" fill="#6f8a5a"/><path d="M28 100 h44 l-6 48 h-32z" style="fill:var(--v2)"/></symbol>
+  <symbol id="candle" viewBox="0 0 100 160"><rect x="30" y="76" width="40" height="72" rx="4" fill="#f6efe3"/><rect x="30" y="122" width="40" height="26" rx="4" style="fill:var(--v1)" opacity=".85"/><path d="M50 76 v-10" stroke="#2d241e" stroke-width="2"/><path class="flame" d="M50 40 c-8 12 -10 18 -10 22 a10 10 0 0 0 20 0 c0 -4 -2 -10 -10 -22z" fill="#ffb347"/></symbol>
+  <symbol id="lamp" viewBox="0 0 100 160"><path d="M24 20 h52 l14 52 h-80z" fill="#f2e3c9"/><rect x="47" y="72" width="6" height="62" fill="#2d241e"/><ellipse cx="50" cy="140" rx="24" ry="8" style="fill:var(--v3)"/></symbol>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffd59a" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb35c" stop-opacity=".35"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<section class="room" aria-label="Day to night">
+  <div class="pin">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" offset="0" stop-color="#bfe0f5"/><stop id="sk2" offset="1" stop-color="#fdf3df"/></linearGradient></defs>
+      <rect id="wallc" width="1600" height="900" fill="#efe6da"/>
+      <rect x="980" y="110" width="440" height="520" rx="8" fill="url(#sky)"/>
+      <circle id="sun" cx="1220" cy="260" r="46" fill="#fff6d8"/>
+      <g fill="#fff" opacity="0" id="stars"></g>
+      <path d="M980 370 h440 M1200 110 v520" stroke="#d9cbb8" stroke-width="14"/><rect x="968" y="98" width="464" height="544" rx="12" fill="none" stroke="#d9cbb8" stroke-width="22"/>
+      <rect id="floor" y="740" width="1600" height="160" fill="#d8c3a8"/>
+      <ellipse id="pool" cx="1200" cy="760" rx="300" ry="34" fill="#fff4d6" opacity=".5"/>
+      <!-- sofa -->
+      <rect x="160" y="560" width="620" height="170" rx="46" fill="#cfb79b"/><rect x="200" y="490" width="540" height="120" rx="40" fill="#dbc6ab"/>
+      <path d="M260 520 q60 -40 150 0 v80 h-150z" style="fill:var(--v1)" opacity=".9"/>
+      <rect x="180" y="728" width="18" height="24" fill="#6b4b33"/><rect x="742" y="728" width="18" height="24" fill="#6b4b33"/>
+      <!-- side table + lamp + vase -->
+      <rect x="820" y="610" width="130" height="14" rx="4" fill="#8a5a3c"/><rect x="878" y="624" width="14" height="120" fill="#8a5a3c"/>
+      <use href="#vase" x="1440" y="560" width="110" height="180"/>
+      <rect id="night" width="1600" height="900" fill="#15121f" opacity="0" style="mix-blend-mode:multiply"/>
+      <circle id="lampglow" cx="870" cy="470" r="420" fill="url(#glow)" opacity="0" style="mix-blend-mode:screen"/>
+      <use href="#lamp" x="808" y="410" width="124" height="200"/>
+    </svg>
+    <div class="copy"><span class="eyebrow">Objects for slow rooms</span><h1 class="serif" data-reveal="words">A room should change with the light.</h1></div>
+    <div class="phase"><span class="on"><b class="serif">08:00</b>Morning</span><span><b class="serif">18:30</b>Golden hour</span><span><b class="serif">22:00</b>Lamp on</span></div>
+  </div>
+</section>
+
+<section class="styler" id="shelf" aria-label="Shelf styler">
+  <div class="top"><div><span class="eyebrow">Style a shelf</span><h2 class="serif" data-reveal="words">Drag. Drop. Step back.</h2></div>
+    <div><p>Pick up any piece and set it on the ledge. Odd numbers, mixed heights, one thing green. That's the whole trick.</p>
+      <div class="palettes" role="group" aria-label="Palette" style="margin-top:18px"><small>Palette</small>
+        <button aria-pressed="true" data-p="#c4693f,#e2b48f,#8a5a3c" style="--a:#c4693f;--b:#e2b48f;--c:#8a5a3c"><i></i>Clay</button>
+        <button aria-pressed="false" data-p="#7d9a7a,#cfd8c0,#4f6450" style="--a:#7d9a7a;--b:#cfd8c0;--c:#4f6450"><i></i>Sage</button>
+        <button aria-pressed="false" data-p="#3b4a6b,#b9c3d6,#22293a" style="--a:#3b4a6b;--b:#b9c3d6;--c:#22293a"><i></i>Ink</button></div></div></div>
+  <div class="wall" aria-label="Shelf. Drag objects from the tray onto the ledge.">
+    <span class="score">An empty ledge.</span><span class="hint">Drag pieces up ↑</span>
+    <div class="ledge"></div><div class="tray"></div>
+  </div>
+</section>
+
+<section class="coll" id="shop" aria-label="Collection"></section>
+<footer><h2 class="serif">Make it <em>yours.</em></h2><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, clamp, smoothstep, lerp } from "../kit/kit.js";
+smooth(); credit("Hollo");
+
+// ---------- room: scroll sets a time-of-day target, the loop eases the light ----------
+const stars = document.getElementById("stars");
+stars.innerHTML = Array.from({ length: 40 }, () => `<circle cx="${990 + Math.random() * 420}" cy="${120 + Math.random() * 240}" r="${Math.random() * 2 + .6}"/>`).join("");
+const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(",")})`; };
+const KEYS = [ // sky top, sky bottom, wall, floor, darkness, header colour
+  ["#bfe0f5", "#fdf3df", "#efe6da", "#d8c3a8", 0],
+  ["#f08a5d", "#ffd59a", "#f0d9c2", "#d6b18c", .12],
+  ["#141a33", "#3a3157", "#7a6a5c", "#6e5a47", .62],
+];
+const T = eased({ t: 0 }, 4); let target = 0;
+const el = id => document.getElementById(id), phases = [...document.querySelectorAll(".phase span")], h1 = document.querySelector(".room h1");
+if (!reduce) ScrollTrigger.create({ trigger: ".room", start: "top top", end: "bottom bottom", onUpdate: st => target = st.progress * 2 });
+loop((dt, now) => {
+  T.t.t = target; T.step(dt);
+  const t = T.v.t, i = Math.min(1, Math.floor(t)), f = smoothstep(t - i), A = KEYS[i], B = KEYS[i + 1];
+  el("sk1").setAttribute("stop-color", mix(A[0], B[0], f)); el("sk2").setAttribute("stop-color", mix(A[1], B[1], f));
+  el("wallc").setAttribute("fill", mix(A[2], B[2], f)); el("floor").setAttribute("fill", mix(A[3], B[3], f));
+  el("night").setAttribute("opacity", lerp(A[4], B[4], f));
+  el("sun").setAttribute("cy", 260 + t * 260); el("sun").setAttribute("fill", t < 1 ? "#fff6d8" : "#ffd59a"); el("sun").setAttribute("opacity", 1 - smoothstep((t - 1.1) / .5));
+  stars.setAttribute("opacity", smoothstep((t - 1.3) / .5));
+  const lamp = smoothstep((t - 1.35) / .4) * (.92 + Math.sin(now * 9) * .015);   // lamp clicks on late, with a tiny flicker
+  el("lampglow").setAttribute("opacity", lamp); el("pool").setAttribute("opacity", .5 * (1 - smoothstep(t - .8)));
+  const dark = t > 1.4;
+  document.documentElement.style.setProperty("--hc", dark ? "#f3ece2" : "#2d241e"); h1.style.color = dark ? "#f3ece2" : "";
+  const ph = t < .6 ? 0 : t < 1.45 ? 1 : 2; phases.forEach((s, k) => s.classList.toggle("on", k === ph));
+});
+
+// ---------- shelf styler: drag with an eased follow, snap to slots with a spring ----------
+const OBJ = ["vase", "plant", "books", "candle", "bowl", "lamp"], SLOTS = [.18, .34, .5, .66, .82];
+const wall = document.querySelector(".wall"), tray = document.querySelector(".tray"), score = document.querySelector(".score");
+SLOTS.forEach(x => wall.insertAdjacentHTML("beforeend", `<div class="slot" style="left:${x * 100}%"></div>`));
+const slotEls = [...wall.querySelectorAll(".slot")];
+const items = OBJ.map((id, k) => {
+  const d = document.createElement("div"); d.className = "obj"; d.innerHTML = `<svg viewBox="0 0 100 160" role="img" aria-label="${id}"><use href="#${id}"/></svg>`;
+  wall.append(d); return { d, id, k, x: 0, y: 0, tx: 0, ty: 0, rot: 0, slot: -1, drag: false };
+});
+const home = it => { const W = wall.clientWidth, H = wall.clientHeight, w = it.d.offsetWidth; return { x: W * (.12 + it.k * .76 / (OBJ.length - 1)) - w / 2, y: H * .97 }; };
+const slotPos = s => { const W = wall.clientWidth, H = wall.clientHeight; return { x: W * SLOTS[s], y: H * .58 }; };
+function place(it, snap) {
+  const w = it.d.offsetWidth;
+  if (it.slot >= 0) { const p = slotPos(it.slot); it.tx = p.x - w / 2; it.ty = p.y; } else { const p = home(it); it.tx = p.x; it.ty = p.y; }
+  if (snap) { it.x = it.tx; it.y = it.ty; }
+}
+items.forEach(it => place(it, true));
+addEventListener("resize", () => items.forEach(it => place(it, true)));
+let active = null, off = { x: 0, y: 0 };
+const local = e => { const r = wall.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+wall.addEventListener("pointerdown", e => {
+  const o = e.target.closest(".obj"); if (!o) return;
+  active = items.find(i => i.d === o); active.drag = true; o.setPointerCapture(e.pointerId); o.style.zIndex = 5;
+  const p = local(e); off = { x: p.x - active.x, y: p.y - active.y };
+});
+wall.addEventListener("pointermove", e => {
+  if (!active) return; const p = local(e); active.tx = p.x - off.x; active.ty = p.y - off.y;
+  const near = nearest(active); slotEls.forEach((s, i) => s.classList.toggle("hot", i === near));
+});
+const nearest = it => { const cx = it.tx + it.d.offsetWidth / 2, H = wall.clientHeight; if (Math.abs(it.ty - H * .58) > H * .2) return -1;
+  let best = -1, bd = 1e9; SLOTS.forEach((s, i) => { const d = Math.abs(cx - wall.clientWidth * s); if (d < bd && d < wall.clientWidth * .1 && !items.some(o => o !== it && o.slot === i)) { bd = d; best = i; } }); return best; };
+const up = () => {
+  if (!active) return; const s = nearest(active); active.slot = s; active.drag = false; active.d.style.zIndex = "";
+  place(active, false); slotEls.forEach(x => x.classList.remove("hot")); active = null; judge();
+};
+wall.addEventListener("pointerup", up); wall.addEventListener("pointercancel", up);
+function judge() {
+  const on = items.filter(i => i.slot >= 0), n = on.length, green = on.some(i => i.id === "plant");
+  score.textContent = !n ? "An empty ledge." : n === 1 ? "One piece. Brave." : n % 2 === 0 ? `${n} pieces. Try an odd number.` : !green ? `${n} pieces. Add something green.` : `${n} pieces. That's a shelf.`;
+}
+loop(dt => {
+  const k = 1 - Math.exp(-dt * 14);
+  items.forEach(it => {
+    const vx = (it.tx - it.x); it.x += vx * k; it.y += (it.ty - it.y) * k;
+    it.rot += (clamp(vx * .25, -14, 14) - it.rot) * k;     // tilts in the direction it's carried
+    const lift = it.drag ? 1.08 : 1;
+    it.d.style.transform = `translate(${it.x}px,${it.y - it.d.offsetHeight}px) rotate(${it.rot}deg) scale(${lift})`;
+  });
+});
+
+// ---------- palette: one set of CSS vars feeds every object ----------
+document.querySelector(".palettes").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const [a, c, d] = b.dataset.p.split(",");
+  const r = document.documentElement.style; r.setProperty("--v1", a); r.setProperty("--v2", c); r.setProperty("--v3", d); r.setProperty("--acc", a);
+  document.querySelectorAll(".palettes button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (!reduce) gsap.fromTo(".obj svg", { y: 0 }, { y: -14, duration: .18, yoyo: true, repeat: 1, stagger: .04, ease: "power2.out" });
+});
+
+// ---------- collection with a soft tilt ----------
+const COLL = [["vase", "Amphora vase", "$48"], ["bowl", "Low fruit bowl", "$36"], ["candle", "Fig & cedar candle", "$28"], ["lamp", "Linen table lamp", "$120"], ["plant", "Glazed planter", "$42"], ["books", "Book stack set", "$22"], ["vase", "Bud vase trio", "$34"], ["candle", "Taper pair", "$16"]];
+const coll = document.querySelector(".coll");
+coll.innerHTML = COLL.map(([id, n, p]) => `<article class="card" data-reveal><div class="art"><svg viewBox="0 0 100 160" aria-hidden="true"><use href="#${id}"/></svg></div><h3>${n}</h3><span>${p}</span></article>`).join("");
+coll.querySelectorAll(".card").forEach(c => {
+  c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); gsap.to(c, { rotateY: ((e.clientX - r.left) / r.width - .5) * 10, rotateX: -((e.clientY - r.top) / r.height - .5) * 10, transformPerspective: 700, duration: .5, ease: "power3.out" }); });
+  c.addEventListener("pointerleave", () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: .8, ease: "elastic.out(1,.5)" }));
+});
+reveals(); ready();
+</script>
+</body>
+</html>

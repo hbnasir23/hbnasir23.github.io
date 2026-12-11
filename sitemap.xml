@@ -183,6 +183,41 @@
     <image:image><image:loc>https://hbnasir23.github.io/work/kicks/og.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://hbnasir23.github.io/work/hefta/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://hbnasir23.github.io/work/hefta/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hbnasir23.github.io/work/hollo/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://hbnasir23.github.io/work/hollo/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hbnasir23.github.io/work/furlo/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://hbnasir23.github.io/work/furlo/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hbnasir23.github.io/work/ambrel/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://hbnasir23.github.io/work/ambrel/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hbnasir23.github.io/work/pipkin/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://hbnasir23.github.io/work/pipkin/og.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://hbnasir23.github.io/projects/dizzables-details.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>

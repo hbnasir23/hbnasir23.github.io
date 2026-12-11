@@ -86,6 +86,11 @@ export const demos = [
   { slug: "pulse", name: "Pulse Fitness", fx: "3D scroll text", hue: "#ff3b3b", live: true },
   { slug: "box", name: "Boxed Monthly", fx: "Folding box", hue: "#c58b4a", live: true },
   { slug: "kicks", name: "Kicks Grid", fx: "3D product grid", hue: "#ffffff", live: true },
+  { slug: "hefta", name: "Hefta Gear", fx: "Swing + bundle builder", hue: "#ff6b2c", live: true },
+  { slug: "hollo", name: "Hollo Home", fx: "Day-to-night room", hue: "#c4693f", live: true },
+  { slug: "furlo", name: "Furlo Pet Co.", fx: "Mascot & treat rain", hue: "#f5b82e", live: true },
+  { slug: "ambrel", name: "Ambrel Face Oil", fx: "Gooey oil drops", hue: "#e8a13a", live: true },
+  { slug: "pipkin", name: "Pipkin Baby", fx: "Crib mobile physics", hue: "#8ec5ef", live: true },
 ];
 
 export const experience = [

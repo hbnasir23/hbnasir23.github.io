@@ -17,7 +17,7 @@ export function mount(stage, { me, clients, projects, demos, experience, skills 
   <div class="band"><div class="tr">${("Developer ✦ Designer ✦ Automation ✦ ").repeat(6)}</div></div>
   <div class="lbl">Client sites</div><div class="list">${clients.map((c, i) => row(c, "client", i)).join("")}</div>
   <div class="lbl">Projects</div><div class="list">${projects.map((p, i) => row(p, "project", i)).join("")}</div>
-  <section class="pin"><div class="stack">${["1.5 yrs", "3 jobs", "2 wins", "25 demos"].map(s => `<div>${letters(s)}</div>`).join("")}</div><div class="cap">scroll</div></section>
+  <section class="pin"><div class="stack">${["1.5 yrs", "3 jobs", "2 wins", "30 demos"].map(s => `<div>${letters(s)}</div>`).join("")}</div><div class="cap">scroll</div></section>
   <div class="band b2"><div class="tr">${skills.join(" ✦ ")} ✦ ${skills.join(" ✦ ")}</div></div>
   <div class="lbl">Demo sites</div><div class="list">${demos.map((d, i) => row({ name: d.name, kind: d.fx, url: d.live ? `work/${d.slug}/` : null, img: d.live ? `work/${d.slug}/thumb.webp` : null, hue: d.hue }, d.live ? "live demo" : "soon", i)).join("")}</div>
   <div class="lbl">About</div><p class="about">${words}</p>

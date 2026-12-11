@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipkin Baby — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept baby products store for a made-up brand: a crib mobile that sways with your scroll and cursor, bubbles on tap, an age-stage bundle switch and a colour picker for the onesie. Design and build by Haris Bin Nasir.">
+<!-- seo -->
+<link rel="canonical" href="https://hbnasir23.github.io/work/pipkin/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Haris Bin Nasir">
+<meta name="theme-color" content="#8ec5ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%238ec5ef'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haris Bin Nasir">
+<meta property="og:title" content="Pipkin Baby — concept by Haris Bin Nasir">
+<meta property="og:description" content="Concept baby products store for a made-up brand: a crib mobile that sways with your scroll and cursor, bubbles on tap, an age-stage bundle switch and a colour picker for the onesie. Design and build by Haris Bin Nasir.">
+<meta property="og:url" content="https://hbnasir23.github.io/work/pipkin/">
+<meta property="og:image" content="https://hbnasir23.github.io/work/pipkin/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pipkin Baby concept website, crib mobile physics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pipkin Baby — concept by Haris Bin Nasir">
+<meta name="twitter:description" content="Concept baby products store for a made-up brand: a crib mobile that sways with your scroll and cursor, bubbles on tap, an age-stage bundle switch and a colour picker for the onesie. Design and build by Haris Bin Nasir.">
+<meta name="twitter:image" content="https://hbnasir23.github.io/work/pipkin/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Pipkin Baby — Crib mobile physics concept site", "headline": "Pipkin Baby — concept by Haris Bin Nasir", "description": "Concept baby products store for a made-up brand: a crib mobile that sways with your scroll and cursor, bubbles on tap, an age-stage bundle switch and a colour picker for the onesie. Design and build by Haris Bin Nasir.", "url": "https://hbnasir23.github.io/work/pipkin/", "image": "https://hbnasir23.github.io/work/pipkin/og.jpg", "inLanguage": "en", "genre": "Web design concept", "keywords": "Crib mobile physics, web design, interactive website, GSAP, WebGL, portfolio", "author": {"@type": "Person", "name": "Haris Bin Nasir", "url": "https://hbnasir23.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Haris Bin Nasir — Portfolio", "url": "https://hbnasir23.github.io/"}}</script>
+<noscript><style>body{opacity:1!important;animation:none!important}</style></noscript>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<style>
+  :root{--bg:#fdf8f1;--ink:#33405a;--mute:#7d8597;--acc:#8ec5ef;--soft:#dcefff;--peach:#ffc8a8;--sage:#bcd8b7}
+  body{background:var(--bg);color:var(--ink);font-family:"Mulish",sans-serif}
+  .q{font-family:"Quicksand",sans-serif;font-weight:700;letter-spacing:-.01em}
+  .eyebrow{font:800 12px/1 "Mulish";letter-spacing:.2em;text-transform:uppercase;color:#e48c62}
+  header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:linear-gradient(var(--bg) 40%,transparent)}
+  header b{font:700 26px/1 "Quicksand"}header b i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-left:3px;transition:background .6s}
+  header a{font:700 14px/1 "Quicksand";text-decoration:none;background:var(--ink);color:#fff;padding:11px 17px;border-radius:999px}
+  /* hero with mobile */
+  .hero{min-height:100vh;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:10vh 4vw 4vh;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-10vw;top:-10vh;width:70vw;height:70vw;border-radius:50%;background:var(--soft);transition:background .6s;z-index:-1}
+  .hero h1{font-size:clamp(56px,7.8vw,136px);line-height:.92;margin:14px 0 0}
+  .hero h1 span{color:var(--acc);transition:color .6s}
+  .hero p{max-width:36ch;color:var(--mute);line-height:1.7;margin:24px 0;font-size:17px}
+  .tip{font-size:14px;color:var(--mute)}
+  .mobile{position:relative;height:min(86vh,760px);touch-action:pan-y}
+  .mobile svg{width:100%;height:100%;overflow:visible}
+  .mobile .toy{cursor:pointer}
+  .bub{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:40;border:2px solid rgba(142,197,239,.8);background:radial-gradient(circle at 30% 30%,#fff,rgba(220,239,255,.3) 60%,transparent)}
+  /* soft promise */
+  .soft{padding:14vh 4vw;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .soft .head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:4vh;flex-wrap:wrap}
+  .soft h2{font-size:clamp(42px,5.6vw,92px);line-height:.95;margin:12px 0 0}
+  .soft .head p{max-width:36ch;color:var(--mute);line-height:1.7;margin:0}
+  .pill{border-radius:32px;padding:30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+  .pill:hover{transform:scale(1.03) rotate(-1deg)}
+  .pill svg{width:90px;height:90px}
+  .pill h3{font:700 28px/1.05 "Quicksand";margin:0 0 8px}.pill p{margin:0;line-height:1.6;opacity:.8}
+  /* stage bundle */
+  .stage{padding:10vh 4vw 16vh}
+  .stage .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:6vh}
+  .stage h2{font-size:clamp(42px,5.6vw,92px);line-height:.95;margin:12px 0 0}
+  .seg{display:flex;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px -18px rgba(51,64,90,.4);position:relative}
+  .seg button{position:relative;z-index:1;background:none;border:0;padding:12px 20px;font:700 15px/1 "Quicksand";cursor:pointer;color:var(--ink)}
+  .seg i{position:absolute;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--soft);transition:transform .55s cubic-bezier(.5,0,.2,1.3),width .55s,background .6s}
+  .bundle{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px}
+  .b{background:#fff;border-radius:28px;padding:22px;position:relative;overflow:hidden}
+  .b .art{aspect-ratio:1;border-radius:20px;background:var(--bg);display:grid;place-items:center;margin-bottom:14px}
+  .b .art svg{width:66%;height:auto}
+  .b h3{font:700 20px/1.15 "Quicksand";margin:0 0 4px}.b span{color:var(--mute);font-size:14px}
+  .b.hero-b{grid-row:span 2;display:flex;flex-direction:column}.b.hero-b .art{flex:1;aspect-ratio:auto}
+  .colours{display:flex;gap:10px;margin-top:16px}
+  .colours button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(51,64,90,.18);background:var(--c);cursor:pointer}
+  .colours button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+  .size{position:absolute;top:22px;right:22px;background:var(--soft);border-radius:999px;padding:7px 12px;font:700 13px/1 "Quicksand";transition:background .6s}
+  footer{padding:16vh 4vw 8vh;background:var(--soft);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;transition:background .6s}
+  footer h2{font-size:clamp(56px,10vw,180px);line-height:.86;margin:0}
+  footer>span{font-size:13px;line-height:1.7}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:12vh}.mobile{height:50vh;order:-1}.soft{grid-template-columns:1fr}.bundle{grid-template-columns:1fr 1fr}.b.hero-b{grid-column:1/-1;grid-row:auto}.b.hero-b .art{aspect-ratio:1.2}.seg button{padding:11px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><b>pipkin<i></i></b><a href="#stage">Shop by age</a></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="onesie" viewBox="0 0 200 200"><path d="M70 20 q30 18 60 0 l40 22 l-14 40 l-18 -8 v80 q0 20 -18 28 l-10 -22 h-20 l-10 22 q-18 -8 -18 -28 v-80 l-18 8 l-14 -40z" style="fill:var(--acc)"/><path d="M70 20 q30 18 60 0" fill="none" stroke="#fff" stroke-width="5"/><circle cx="100" cy="96" r="14" fill="#fff" opacity=".7"/><path d="M93 96 a7 7 0 0 1 14 0" fill="none" stroke-width="2.5" style="stroke:var(--ink)"/><circle cx="94" cy="160" r="3" fill="#fff"/><circle cx="106" cy="160" r="3" fill="#fff"/></symbol>
+  <symbol id="bottle" viewBox="0 0 200 200"><path d="M88 14 q12 -10 24 0 v20 h-24z" fill="#ffd9c4"/><rect x="74" y="34" width="52" height="16" rx="6" style="fill:var(--acc)"/><rect x="70" y="50" width="60" height="130" rx="22" fill="#fff" stroke="#d5deea" stroke-width="3"/><rect x="74" y="110" width="52" height="66" rx="18" fill="#fff6e8"/><path d="M80 80 h12 M80 100 h12 M80 120 h12" stroke="#b9c4d4" stroke-width="3"/></symbol>
+  <symbol id="blanket" viewBox="0 0 200 200"><path d="M30 50 q70 -20 140 0 v100 q-70 20 -140 0z" style="fill:var(--peach);fill:var(--peach)"/><path d="M30 50 q70 -20 140 0 v100 q-70 20 -140 0z" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/><circle cx="70" cy="90" r="6" fill="#fff"/><circle cx="110" cy="110" r="6" fill="#fff"/><circle cx="140" cy="80" r="6" fill="#fff"/><circle cx="90" cy="130" r="6" fill="#fff"/></symbol>
+  <symbol id="teether" viewBox="0 0 200 200"><circle cx="100" cy="110" r="56" fill="none" stroke-width="22" style="stroke:var(--sage)"/><circle cx="100" cy="40" r="22" style="fill:var(--acc)"/><circle cx="92" cy="36" r="3" style="fill:var(--ink)"/><circle cx="108" cy="36" r="3" style="fill:var(--ink)"/></symbol>
+  <symbol id="bunny" viewBox="0 0 200 200"><ellipse cx="78" cy="50" rx="16" ry="42" fill="#fff" stroke="#e7d9cc" stroke-width="3"/><ellipse cx="122" cy="50" rx="16" ry="42" fill="#fff" stroke="#e7d9cc" stroke-width="3"/><circle cx="100" cy="120" r="58" fill="#fff" stroke="#e7d9cc" stroke-width="3"/><circle cx="82" cy="114" r="5" style="fill:var(--ink)"/><circle cx="118" cy="114" r="5" style="fill:var(--ink)"/><ellipse cx="100" cy="130" rx="7" ry="5" fill="#ffb3a7"/></symbol>
+  <symbol id="spoon" viewBox="0 0 200 200"><ellipse cx="70" cy="70" rx="34" ry="42" transform="rotate(-40 70 70)" style="fill:var(--sage)"/><path d="M90 92 L160 170" stroke-width="18" stroke-linecap="round" style="stroke:var(--acc)"/></symbol>
+  <symbol id="book" viewBox="0 0 200 200"><path d="M30 50 q35 -14 70 6 q35 -20 70 -6 v110 q-35 -14 -70 6 q-35 -20 -70 -6z" fill="#fff" stroke="#d5deea" stroke-width="3"/><path d="M100 56 v110" stroke="#d5deea" stroke-width="3"/><circle cx="66" cy="98" r="16" style="fill:var(--peach)"/><path d="M120 90 h34 M120 106 h26 M120 122 h30" stroke="#b9c4d4" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="sock" viewBox="0 0 200 200"><path d="M70 20 h50 v90 q0 20 20 30 l20 10 q20 14 6 34 q-10 12 -30 4 l-56 -26 q-14 -8 -10 -26z" style="fill:var(--acc)"/><rect x="66" y="20" width="58" height="22" rx="6" fill="#fff"/></symbol>
+</defs></svg>
+
+<section class="hero" aria-label="Intro">
+  <div><span class="eyebrow">Soft things for small people</span>
+    <h1 class="q">Made for <span>tiny</span> days.</h1>
+    <p>Organic cotton basics, bottles and toys for the first year. Gentle on skin, easy on tired parents, washable at 60°.</p>
+    <span class="tip">Tap a toy on the mobile ✦</span></div>
+  <div class="mobile" aria-label="Crib mobile. Tap a toy.">
+    <svg viewBox="0 0 600 700" id="mob">
+      <path d="M300 0 V70" stroke="#c9b6a3" stroke-width="4"/><g id="rig"></g>
+    </svg>
+  </div>
+</section>
+
+<section class="soft" aria-label="Our promise">
+  <div class="head"><div><span class="eyebrow">The Pipkin promise</span><h2 class="q" data-reveal="words">Softer than it needs to be.</h2></div><p>Every piece is tested on newborn skin and on the 3am parent who has to wash it.</p></div>
+  <div class="pill" data-reveal style="background:var(--soft)"><svg viewBox="0 0 200 200"><use href="#blanket"/></svg><div><h3>GOTS organic cotton</h3><p>Grown without pesticides, dyed without the nasty stuff.</p></div></div>
+  <div class="pill" data-reveal style="background:#ffe7d8"><svg viewBox="0 0 200 200"><use href="#bottle"/></svg><div><h3>Plastic-free feeding</h3><p>Glass bottles in a silicone sleeve that survives the floor.</p></div></div>
+  <div class="pill" data-reveal style="background:#e3f0df"><svg viewBox="0 0 200 200"><use href="#teether"/></svg><div><h3>Chew-proof toys</h3><p>Food-grade silicone, one piece, nothing to come loose.</p></div></div>
+</section>
+
+<section class="stage" id="stage" aria-label="Shop by age">
+  <div class="top"><div><span class="eyebrow">Shop by age</span><h2 class="q" data-reveal="words">The right bundle, right now.</h2></div>
+    <div class="seg" role="group" aria-label="Age"><i></i><button data-s="0" aria-pressed="true">0–3 m</button><button data-s="1" aria-pressed="false">3–6 m</button><button data-s="2" aria-pressed="false">6–12 m</button></div></div>
+  <div class="bundle"></div>
+</section>
+
+<footer><h2 class="q">Sleep well.<br>(Eventually.)</h2><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
+smooth(); credit("Pipkin");
+
+// ---------- crib mobile: two-level rig of pendulums. Scroll speed + cursor push them; tap a toy to spin it ----------
+const NS = "http://www.w3.org/2000/svg", rig = document.getElementById("rig");
+const SHAPES = {
+  star: `<path d="M0 -38 L11 -12 L38 -10 L17 8 L24 36 L0 21 L-24 36 L-17 8 L-38 -10 L-11 -12Z" fill="#ffd36e"/>`,
+  moon: `<path d="M10 -36 A38 38 0 1 0 10 36 A30 30 0 1 1 10 -36Z" fill="#c8d6ff"/>`,
+  cloud: `<path d="M-38 12 a16 16 0 0 1 6 -30 a22 22 0 0 1 40 -8 a18 18 0 0 1 30 18 a14 14 0 0 1 -4 26z" fill="#fff" stroke="#dbe6f3" stroke-width="3"/>`,
+  bunny: `<g transform="translate(-34 -40) scale(.34)"><use href="#bunny" width="200" height="200"/></g>`,
+  heart: `<path d="M0 30 C-40 4 -34 -30 -12 -30 C-2 -30 0 -20 0 -16 C0 -20 2 -30 12 -30 C34 -30 40 4 0 30Z" fill="#ffb3a7"/>`,
+};
+// arms: [anchor x on the bar, string length, shape]
+const TOYS = [[-210, 230, "star"], [-105, 330, "cloud"], [0, 260, "bunny"], [105, 350, "moon"], [210, 220, "heart"]];
+const bar = document.createElementNS(NS, "g"); rig.append(bar);
+bar.innerHTML = `<path d="M-250 0 Q0 -40 250 0" stroke="#c9b6a3" stroke-width="8" fill="none" stroke-linecap="round"/><circle r="12" fill="#e7cdb5"/>`;
+const toys = TOYS.map(([ax, len, sh], i) => {
+  const g = document.createElementNS(NS, "g"); g.classList.add("toy"); g.setAttribute("role", "button"); g.setAttribute("aria-label", sh);
+  g.innerHTML = `<line x1="0" y1="0" x2="0" y2="${len}" stroke="#c9b6a3" stroke-width="2.5"/><g class="sh" transform="translate(0 ${len})"><g transform="scale(1.5)">${SHAPES[sh]}</g></g>`;
+  bar.append(g); return { g, sh: g.querySelector(".sh"), ax, ay: -Math.abs(ax) * .1 + (Math.abs(ax) > 150 ? 8 : 0), len, a: 0, v: 0, spin: 0, vs: 0 };
+});
+let barA = 0, barV = 0, turn = 0, lastY = scrollY, mx = 0, prevMx = 0;
+const mob = document.getElementById("mob");
+mob.addEventListener("pointermove", e => { const r = mob.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; });
+loop((dt, now) => {
+  const dy = clamp(scrollY - lastY, -50, 50); lastY = scrollY;
+  const push = dy * .8 + (mx - prevMx) * 300; prevMx = mx;
+  // the bar rocks a little; each toy is a pendulum hanging off it (its own length -> its own rhythm)
+  barV += (-barA * 10 - barV * 1.6 + push * .4) * dt; barA += barV * dt;
+  turn += dt * .35;   // slow turning of the whole mobile, faked with a horizontal squash
+  const sq = Math.cos(turn);
+  bar.setAttribute("transform", `translate(300 70) rotate(${reduce ? 0 : barA}) scale(${reduce ? 1 : .82 + Math.abs(sq) * .18} 1)`);
+  toys.forEach((t, i) => {
+    const g = 9.8 * 140 / t.len;
+    t.v += (-t.a * g - t.v * .9 + push * (1 + i * .15) * .5) * dt; t.a += t.v * dt;
+    t.vs *= Math.exp(-dt * 1.4); t.spin += t.vs * dt;
+    const bob = Math.sin(now * 1.3 + i) * 2;
+    t.g.setAttribute("transform", `translate(${t.ax} ${t.ay}) rotate(${reduce ? 0 : t.a + bob})`);
+    t.sh.setAttribute("transform", `translate(0 ${t.len}) rotate(${-t.a * .6 + t.spin}) scale(${sq < 0 ? -1 : 1} 1)`);
+  });
+});
+// tap a toy: it spins and blows bubbles
+const bubbles = [];
+toys.forEach(t => t.g.addEventListener("click", e => {
+  t.vs += 720; t.v += 60;
+  if (reduce) return;
+  const r = t.sh.getBoundingClientRect();
+  for (let k = 0; k < 8; k++) { const s = 12 + Math.random() * 26, el = document.createElement("i"); el.className = "bub"; el.style.width = el.style.height = s + "px"; document.body.append(el);
+    bubbles.push({ el, x: r.left + r.width / 2, y: r.top + r.height / 2, vx: (Math.random() - .5) * 160, vy: -60 - Math.random() * 120, life: 2 + Math.random() * 1.5, s, ph: Math.random() * 6 }); }
+}));
+loop((dt, now) => {
+  for (let i = bubbles.length - 1; i >= 0; i--) { const b = bubbles[i]; b.life -= dt; b.vy -= 20 * dt; b.x += (b.vx + Math.sin(now * 3 + b.ph) * 40) * dt; b.y += b.vy * dt; b.vx *= Math.exp(-dt);
+    const pop = b.life < .15 ? 1 + (.15 - b.life) * 6 : 1;
+    b.el.style.transform = `translate(${b.x - b.s / 2}px,${b.y - b.s / 2}px) scale(${pop})`; b.el.style.opacity = b.life < .15 ? b.life / .15 : 1;
+    if (b.life <= 0) { b.el.remove(); bubbles.splice(i, 1); } }
+});
+
+// ---------- age-stage bundle + onesie colour ----------
+const STAGES = [
+  { size: "Newborn", items: [["onesie", "Wrap onesie", "Poppers down the side, no over-the-head wrestling", "$22"], ["blanket", "Muslin swaddle", "Breathable, big, gets softer every wash", "$18"], ["bottle", "Glass bottle 120 ml", "Slow-flow teat", "$16"], ["sock", "Stay-on socks", "3 pairs", "$12"], ["bunny", "Soft bunny", "Rattle inside", "$20"], ["book", "Black & white book", "High contrast for new eyes", "$14"], ["teether", "First teether", "Fridge-cool ring", "$10"]] },
+  { size: "3–6 m", items: [["onesie", "Long-sleeve onesie", "Fold-over mitten cuffs", "$22"], ["teether", "Ring teether", "Food-grade silicone", "$12"], ["bottle", "Glass bottle 240 ml", "Medium-flow teat", "$18"], ["bunny", "Crinkle bunny", "Ears that crinkle", "$20"], ["book", "Touch & feel book", "Five textures", "$16"], ["sock", "Grippy socks", "3 pairs", "$12"], ["blanket", "Play mat", "Folds into a bag", "$46"]] },
+  { size: "6–12 m", items: [["onesie", "Romper", "Room for crawling", "$26"], ["spoon", "First spoon set", "Soft tip, chunky grip", "$14"], ["bottle", "Sippy cup", "Weighted straw, no spills", "$16"], ["book", "Lift-the-flap book", "Board pages", "$15"], ["sock", "Crawl socks", "Knee pads built in", "$14"], ["teether", "Stacking rings", "Five sizes", "$22"], ["bunny", "Bunny comforter", "Hug-sized", "$24"]] },
+];
+const bundle = document.querySelector(".bundle"), seg = document.querySelector(".seg"), segI = seg.querySelector("i");
+let stage = 0;
+const COLS = [["#8ec5ef", "#dcefff"], ["#f6a98c", "#ffe7d8"], ["#9cc79a", "#e3f0df"], ["#c7b3ec", "#efe7fb"]];
+function draw() {
+  const s = STAGES[stage];
+  bundle.innerHTML = s.items.map(([art, n, d, p], i) => `<article class="b ${i ? "" : "hero-b"}"><div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#${art}"/></svg></div><h3>${n}</h3><span>${d} · ${p}</span>
+    ${i ? "" : `<span class="size">${s.size}</span><div class="colours" role="group" aria-label="Colour">${COLS.map(([c, sft], k) => `<button style="--c:${c}" data-c="${c}" data-s="${sft}" aria-pressed="${document.documentElement.style.getPropertyValue("--acc") ? document.documentElement.style.getPropertyValue("--acc") === c : k === 0}" aria-label="Colour ${k + 1}"></button>`).join("")}</div>`}</article>`).join("");
+}
+function moveSeg() { const b = seg.querySelectorAll("button")[stage]; segI.style.width = b.offsetWidth + "px"; segI.style.transform = `translateX(${b.offsetLeft - 6}px)`; }
+seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || +b.dataset.s === stage) return; stage = +b.dataset.s;
+  seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); moveSeg();
+  if (reduce) return draw();
+  gsap.to(".b", { y: 20, opacity: 0, scale: .96, duration: .25, stagger: .025, ease: "power2.in", onComplete: () => { draw(); gsap.from(".b", { y: 30, opacity: 0, scale: .94, duration: .7, stagger: .05, ease: "back.out(1.6)" }); } });
+});
+bundle.addEventListener("click", e => {
+  const b = e.target.closest(".colours button"); if (!b) return;
+  const r = document.documentElement.style; r.setProperty("--acc", b.dataset.c); r.setProperty("--soft", b.dataset.s);
+  b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (!reduce) gsap.fromTo(".b.hero-b .art svg", { scale: .9, rotate: -6 }, { scale: 1, rotate: 0, duration: .9, ease: "elastic.out(1,.4)" });
+});
+draw(); moveSeg(); addEventListener("resize", moveSeg); document.fonts && document.fonts.ready.then(moveSeg);
+reveals(); ready();
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Furlo Pet Co. — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept pet products store for a made-up brand: a mascot that watches your cursor and wags faster as you scroll, treats that rain down on tap, a dog/cat switch and a daily treat calculator. Design and build by Haris Bin Nasir.">
+<!-- seo -->
+<link rel="canonical" href="https://hbnasir23.github.io/work/furlo/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Haris Bin Nasir">
+<meta name="theme-color" content="#f5b82e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f5b82e'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haris Bin Nasir">
+<meta property="og:title" content="Furlo Pet Co. — concept by Haris Bin Nasir">
+<meta property="og:description" content="Concept pet products store for a made-up brand: a mascot that watches your cursor and wags faster as you scroll, treats that rain down on tap, a dog/cat switch and a daily treat calculator. Design and build by Haris Bin Nasir.">
+<meta property="og:url" content="https://hbnasir23.github.io/work/furlo/">
+<meta property="og:image" content="https://hbnasir23.github.io/work/furlo/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Furlo Pet Co. concept website, mascot &amp; treat rain">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Furlo Pet Co. — concept by Haris Bin Nasir">
+<meta name="twitter:description" content="Concept pet products store for a made-up brand: a mascot that watches your cursor and wags faster as you scroll, treats that rain down on tap, a dog/cat switch and a daily treat calculator. Design and build by Haris Bin Nasir.">
+<meta name="twitter:image" content="https://hbnasir23.github.io/work/furlo/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Furlo Pet Co. — Mascot & treat rain concept site", "headline": "Furlo Pet Co. — concept by Haris Bin Nasir", "description": "Concept pet products store for a made-up brand: a mascot that watches your cursor and wags faster as you scroll, treats that rain down on tap, a dog/cat switch and a daily treat calculator. Design and build by Haris Bin Nasir.", "url": "https://hbnasir23.github.io/work/furlo/", "image": "https://hbnasir23.github.io/work/furlo/og.jpg", "inLanguage": "en", "genre": "Web design concept", "keywords": "Mascot & treat rain, web design, interactive website, GSAP, WebGL, portfolio", "author": {"@type": "Person", "name": "Haris Bin Nasir", "url": "https://hbnasir23.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Haris Bin Nasir — Portfolio", "url": "https://hbnasir23.github.io/"}}</script>
+<noscript><style>body{opacity:1!important;animation:none!important}</style></noscript>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<style>
+  :root{--bg:#fff6e2;--ink:#2b2118;--mute:#7d6c5a;--acc:#f5b82e;--fur:#d9944e;--fur2:#f3d2a6;--pop:#ff6f59}
+  html.cat{--bg:#f3effd;--acc:#9d86f0;--fur:#8d8a94;--fur2:#e4e1ea;--pop:#ff8fb1}
+  body{background:var(--bg);color:var(--ink);font-family:"Nunito",sans-serif;transition:background-color .7s}
+  .f{font-family:"Fredoka",sans-serif}
+  .eyebrow{font:800 12px/1 "Nunito";letter-spacing:.18em;text-transform:uppercase;color:var(--pop)}
+  header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw}
+  header b{font:700 28px/1 "Fredoka"}header b i{font-style:normal;color:var(--pop)}
+  .pick{display:flex;background:#fff;border-radius:999px;padding:5px;box-shadow:0 8px 24px -12px rgba(43,33,24,.3);position:relative}
+  .pick button{position:relative;z-index:1;border:0;background:none;font:700 15px/1 "Fredoka";padding:10px 18px;cursor:pointer;color:var(--ink)}
+  .pick i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--acc);border-radius:999px;transition:transform .55s cubic-bezier(.6,0,.2,1.2)}
+  html.cat .pick i{transform:translateX(100%)}
+  /* hero */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw;padding:12vh 4vw 4vh;position:relative;overflow:hidden;cursor:pointer}
+  .hero h1{font:700 clamp(56px,8vw,140px)/.9 "Fredoka";margin:14px 0 0;letter-spacing:-.01em}
+  .hero h1 span{color:var(--pop)}
+  .hero p{font-size:18px;line-height:1.6;color:var(--mute);max-width:36ch;margin:24px 0}
+  .cta{display:inline-flex;background:var(--ink);color:var(--bg);text-decoration:none;font:600 17px/1 "Fredoka";padding:16px 24px;border-radius:999px}
+  .tap{display:block;margin-top:18px;font-size:14px;color:var(--mute)}
+  .pet{position:relative;height:min(76vh,640px);display:grid;place-items:end center}
+  .pet svg{height:min(76vh,640px);width:auto;aspect-ratio:400/460;overflow:visible;position:relative;z-index:1}
+  .pet .blob{position:absolute;inset:12% 6% 0;background:var(--acc);border-radius:46% 54% 50% 50%/55% 48% 52% 45%;opacity:.9;transition:background .7s}
+  .treat{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:40}
+  /* product stack */
+  .stack{position:relative;padding:10vh 4vw}
+  .stack .intro{text-align:center;margin-bottom:8vh}
+  .stack h2{font:700 clamp(44px,6vw,96px)/.95 "Fredoka";margin:12px 0 0}
+  .cards{position:relative}
+  .pc{position:sticky;top:14vh;height:70vh;border-radius:36px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:4vw;margin-bottom:8vh;transform-origin:50% 0;overflow:hidden}
+  .pc h3{font:700 clamp(36px,4.6vw,76px)/.95 "Fredoka";margin:0 0 16px}
+  .pc p{font-size:17px;line-height:1.6;max-width:34ch;margin:0 0 20px}
+  .pc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.pc li{background:rgba(255,255,255,.55);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+  .pc .art{display:grid;place-items:center;height:100%}.pc .art svg{height:86%;width:auto}
+  /* calculator */
+  .calc{padding:16vh 4vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+  .calc h2{font:700 clamp(44px,6vw,96px)/.95 "Fredoka";margin:12px 0 18px}
+  .calc p{color:var(--mute);line-height:1.6;max-width:38ch}
+  .slider{margin-top:30px}.slider label{display:flex;justify-content:space-between;font:600 18px/1 "Fredoka";margin-bottom:14px}
+  input[type=range]{width:100%;accent-color:var(--pop);height:28px}
+  .bowl{background:#fff;border-radius:36px;padding:34px;text-align:center;box-shadow:0 30px 60px -40px rgba(43,33,24,.4)}
+  .bowl .big{font:700 clamp(90px,12vw,180px)/.9 "Fredoka";color:var(--pop)}
+  .bowl .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:60px;margin:20px 0 10px}
+  .bowl .dots svg{width:30px;height:30px}
+  footer{padding:16vh 4vw 8vh;background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  footer h2{font:700 clamp(56px,10vw,180px)/.85 "Fredoka";margin:0}footer h2 span{color:var(--acc)}
+  footer>span{font-size:13px;line-height:1.7}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:13vh}.pet{height:46vh;order:-1}.pet svg{height:46vh}.pc{grid-template-columns:1fr;height:78vh;top:10vh}.pc .art{height:30vh;order:-1}.calc{grid-template-columns:1fr}header b{font-size:22px}.pick button{padding:9px 12px}}
+</style>
+</head>
+<body>
+<header><b>furlo<i>.</i></b><div class="pick" role="group" aria-label="Pet"><i></i><button data-p="dog" aria-pressed="true">Dogs</button><button data-p="cat" aria-pressed="false">Cats</button></div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="bone" viewBox="0 0 40 40"><path d="M10 14 a5 5 0 1 1 6 -4 l8 8 a5 5 0 1 1 4 6 a5 5 0 1 1 -6 4 l-8 -8 a5 5 0 1 1 -4 -6z" fill="#e3a65c" stroke="#b8763a" stroke-width="1.5"/></symbol>
+  <symbol id="fish" viewBox="0 0 40 40"><path d="M6 20 q12 -12 24 0 q-12 12 -24 0z M30 20 l8 -7 v14z" fill="#f0a3a3" stroke="#c46f7d" stroke-width="1.5"/><circle cx="13" cy="18" r="1.8" fill="#2b2118"/></symbol>
+  <symbol id="jar" viewBox="0 0 200 260"><rect x="40" y="20" width="120" height="34" rx="10" fill="#2b2118"/><rect x="24" y="50" width="152" height="196" rx="34" fill="#fff" opacity=".9"/><rect x="40" y="110" width="120" height="80" rx="14" style="fill:var(--acc)"/><text x="100" y="158" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="#2b2118">furlo</text>
+    <g transform="translate(60 196) scale(.9)"><use href="#bone" width="40" height="40"/></g><g transform="translate(104 200) scale(.8) rotate(30)"><use href="#bone" width="40" height="40"/></g></symbol>
+  <symbol id="bottle" viewBox="0 0 200 260"><rect x="82" y="6" width="36" height="30" rx="6" fill="#2b2118"/><path d="M70 36 h60 v20 c24 10 30 26 30 46 v124 a20 20 0 0 1 -20 20 h-80 a20 20 0 0 1 -20 -20 v-124 c0 -20 6 -36 30 -46z" fill="#cfe9e2"/><rect x="52" y="120" width="96" height="70" rx="10" fill="#fff"/><text x="100" y="152" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#2b2118">furlo</text><text x="100" y="174" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="10" letter-spacing="2" fill="#2b2118">OAT WASH</text></symbol>
+  <symbol id="chew" viewBox="0 0 200 260"><path d="M40 210 L160 50" stroke="#b8763a" stroke-width="44" stroke-linecap="round"/><path d="M40 210 L160 50" stroke="#e3a65c" stroke-width="30" stroke-linecap="round"/><path d="M60 180 l20 10 M80 152 l20 10 M100 124 l20 10 M120 96 l20 10" stroke="#b8763a" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="pouch" viewBox="0 0 200 260"><path d="M40 40 h120 l12 200 h-144z" fill="#d8ccf6"/><rect x="40" y="30" width="120" height="20" rx="4" fill="#2b2118"/><circle cx="100" cy="140" r="44" fill="#fff"/><text x="100" y="138" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="20" fill="#2b2118">calm</text><text x="100" y="158" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="9" letter-spacing="2" fill="#2b2118">CHEWS</text></symbol>
+</defs></svg>
+
+<section class="hero" aria-label="Intro">
+  <div>
+    <span class="eyebrow" id="eb">Real food for good dogs</span>
+    <h1 id="h1">Snacks they'll <span>sit</span> for.</h1>
+    <p id="lede">Treats, washes and chews made from things you can pronounce. Vet-checked, small-batch, and tested by a very picky beagle.</p>
+    <a class="cta" href="#shop">Shop the range</a><span class="tap">Psst. Tap anywhere up here.</span>
+  </div>
+  <div class="pet" aria-hidden="true"><div class="blob"></div>
+    <svg viewBox="0 0 400 460">
+      <g id="tail"><path d="M300 360 C360 330 372 270 352 236" stroke-width="26" stroke-linecap="round" fill="none" style="stroke:var(--fur)"/></g>
+      <ellipse cx="210" cy="380" rx="120" ry="78" style="fill:var(--fur)"/><ellipse cx="200" cy="400" rx="64" ry="52" style="fill:var(--fur2)"/>
+      <ellipse cx="140" cy="446" rx="30" ry="14" style="fill:var(--fur)"/><ellipse cx="260" cy="446" rx="30" ry="14" style="fill:var(--fur)"/>
+      <g id="head">
+        <g id="earsDog"><path d="M104 120 C60 130 54 220 84 250 C108 236 120 190 128 150z" style="fill:var(--fur)" opacity=".9" id="earL"/><path d="M296 120 C340 130 346 220 316 250 C292 236 280 190 272 150z" style="fill:var(--fur)" opacity=".9" id="earR"/></g>
+        <g id="earsCat" opacity="0"><path d="M112 150 L120 56 L178 110z" style="fill:var(--fur)"/><path d="M288 150 L280 56 L222 110z" style="fill:var(--fur)"/><path d="M124 132 L128 82 L158 112z" fill="#ffc7d6"/><path d="M276 132 L272 82 L242 112z" fill="#ffc7d6"/></g>
+        <circle cx="200" cy="200" r="112" style="fill:var(--fur)"/><ellipse cx="200" cy="246" rx="64" ry="50" style="fill:var(--fur2)"/>
+        <g id="eyes"><circle cx="156" cy="186" r="22" fill="#fff"/><circle cx="244" cy="186" r="22" fill="#fff"/><circle class="pupil" cx="156" cy="186" r="11" fill="#2b2118"/><circle class="pupil" cx="244" cy="186" r="11" fill="#2b2118"/>
+          <circle class="glint" cx="160" cy="181" r="3.5" fill="#fff"/><circle class="glint" cx="248" cy="181" r="3.5" fill="#fff"/></g>
+        <ellipse cx="200" cy="230" rx="20" ry="14" fill="#2b2118"/>
+        <path d="M200 244 v12 M180 256 q20 16 40 0" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path id="tongue" d="M190 262 q10 30 20 0z" fill="#ff7c8f"/>
+        <g id="whisk" opacity="0" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"><path d="M150 236 l-56 -8 M150 246 l-56 8 M250 236 l56 -8 M250 246 l56 8"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="stack" id="shop" aria-label="Range">
+  <div class="intro"><span class="eyebrow">The range</span><h2 data-reveal="words">Four things. All good.</h2></div>
+  <div class="cards"></div>
+</section>
+
+<section class="calc" aria-label="Treat calculator">
+  <div><span class="eyebrow">Treat maths</span><h2 data-reveal="words">How many is too many?</h2>
+    <p>Treats should be under a tenth of daily food. Slide to your pet's weight and we'll do the counting.</p>
+    <div class="slider"><label for="w"><span>Weight</span><b id="wv">12 kg</b></label><input id="w" type="range" min="2" max="45" value="12"></div></div>
+  <div class="bowl" aria-live="polite"><span class="eyebrow">Per day</span><div class="big" id="n">4</div><div class="dots" id="dots"></div><b class="f" id="nl">treats, spread out</b></div>
+</section>
+
+<footer><h2>Good <span id="ft">boy.</span></h2><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
+smooth(); credit("Furlo");
+let pet = "dog";
+
+// ---------- product cards that stack and shrink as the next one covers them ----------
+const RANGE = {
+  dog: [["jar", "Beef & oat bites", "Single-protein, baked low and slow. Snap-in-half size for training.", ["3 ingredients", "Grain-light", "Made in small batches"], "#ffd98a"],
+        ["bottle", "Oat wash", "A gentle shampoo for itchy, rolled-in-something dogs. Smells like nothing at all.", ["pH-balanced", "No fragrance", "500 ml"], "#cfe9e2"],
+        ["chew", "Long chew", "Hard enough to last an evening, soft enough to save your sofa.", ["Natural", "Digestible", "Teeth-friendly"], "#f5c9a0"],
+        ["pouch", "Calm chews", "For fireworks, vets and car rides. Chamomile and L-theanine.", ["Vet-checked", "30 per pouch", "No drowsiness"], "#ddd2fb"]],
+  cat: [["jar", "Salmon crisps", "Freeze-dried salmon, nothing else. Rattle the tub and watch.", ["1 ingredient", "High protein", "Grain-free"], "#ffd0dc"],
+        ["bottle", "Waterless foam", "Because no cat has ever agreed to a bath. Rub in, towel off.", ["Rinse-free", "Unscented", "200 ml"], "#d7ecf7"],
+        ["chew", "Silvervine stick", "Like catnip's louder cousin. Chewing cleans teeth while they roll around.", ["Natural", "Dental", "Pack of 6"], "#e8dcc8"],
+        ["pouch", "Calm chews", "For new homes, new babies and the hoover. Tuna-flavoured.", ["Vet-checked", "30 per pouch", "No drowsiness"], "#ddd2fb"]],
+};
+const cards = document.querySelector(".cards");
+function drawCards() {
+  cards.innerHTML = RANGE[pet].map(([art, n, d, tags, bg]) => `<article class="pc" style="background:${bg}"><div><h3>${n}</h3><p>${d}</p><ul>${tags.map(t => `<li>${t}</li>`).join("")}</ul></div><div class="art"><svg viewBox="0 0 200 260" aria-hidden="true"><use href="#${art}"/></svg></div></article>`).join("");
+}
+drawCards();
+const S = eased({ y: 0 }, 6);
+loop(dt => {   // each card scales down by how far the next one has slid over it
+  const cs = [...cards.children];
+  cs.forEach((c, i) => { const nx = cs[i + 1]; if (!nx) return;
+    const r = nx.getBoundingClientRect(), cover = clamp(1 - (r.top - innerHeight * .14) / (innerHeight * .7));
+    c.style.transform = `scale(${1 - cover * .08})`; c.style.filter = `brightness(${1 - cover * .12})`; });
+});
+
+// ---------- mascot: eyes follow the cursor, tail speed follows scroll speed ----------
+const pupils = [...document.querySelectorAll(".pupil")], glints = [...document.querySelectorAll(".glint")], head = document.getElementById("head"), tail = document.getElementById("tail"), tongue = document.getElementById("tongue");
+const E = eased({ x: 0, y: 0, tilt: 0 }, 9); let lastY = scrollY, wag = 0, wagSpeed = 3, phase = 0, joy = 0;
+addEventListener("pointermove", e => { E.t.x = clamp((e.clientX / innerWidth - .65) * 2.4, -1, 1); E.t.y = clamp((e.clientY / innerHeight - .45) * 2.4, -1, 1); }, { passive: true });
+head.style.transformOrigin = "200px 260px"; head.style.transformBox = "view-box"; tail.style.transformOrigin = "300px 360px"; tail.style.transformBox = "view-box";
+loop((dt, now) => {
+  const dy = Math.abs(scrollY - lastY); lastY = scrollY;
+  wagSpeed += ((3 + Math.min(dy, 80) * .5 + joy * 14) - wagSpeed) * (1 - Math.exp(-dt * 4)); joy *= Math.exp(-dt * 1.5);
+  phase += dt * wagSpeed; E.t.tilt = joy * 10; E.step(dt);
+  pupils.forEach((p, i) => { p.setAttribute("cx", [156, 244][i] + E.v.x * 9); p.setAttribute("cy", 186 + E.v.y * 8); });
+  glints.forEach((g, i) => { g.setAttribute("cx", [160, 248][i] + E.v.x * 9); g.setAttribute("cy", 181 + E.v.y * 8); });
+  if (reduce) return;
+  tail.style.transform = `rotate(${Math.sin(phase) * (pet === "dog" ? 18 : 8)}deg)`;
+  head.style.transform = `rotate(${E.v.x * 4 + E.v.tilt}deg) translateY(${Math.sin(now * 2) * 2}px)`;
+  tongue.style.opacity = pet === "dog" ? 1 : 0;
+});
+
+// ---------- treat rain: tap the hero, treats fall with gravity and bounce off the floor ----------
+const treats = [];
+document.querySelector(".hero").addEventListener("click", e => {
+  if (e.target.closest("a")) return; joy = 1;
+  if (reduce) return;
+  for (let k = 0; k < 7; k++) {
+    if (treats.length > 50) { treats.shift().el.remove(); }
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "svg"); el.setAttribute("viewBox", "0 0 40 40"); el.classList.add("treat");
+    el.innerHTML = `<use href="#${pet === "dog" ? "bone" : "fish"}"/>`; document.body.append(el);
+    treats.push({ el, x: e.clientX + (Math.random() - .5) * 60, y: e.clientY - 20, vx: (Math.random() - .5) * 420, vy: -300 - Math.random() * 420, r: Math.random() * 360, vr: (Math.random() - .5) * 720, life: 3.2 });
+  }
+});
+loop(dt => {
+  const floor = innerHeight - 30;
+  for (let i = treats.length - 1; i >= 0; i--) { const t = treats[i];
+    t.vy += 1600 * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.r += t.vr * dt; t.life -= dt;
+    if (t.y > floor) { t.y = floor; t.vy *= -.42; t.vx *= .7; t.vr *= .6; }
+    t.el.style.transform = `translate(${t.x - 17}px,${t.y - 17}px) rotate(${t.r}deg)`; t.el.style.opacity = clamp(t.life / .6);
+    if (t.life <= 0) { t.el.remove(); treats.splice(i, 1); } }
+});
+
+// ---------- dog / cat switch: ears morph, copy + palette swap ----------
+const COPY = { dog: ["Real food for good dogs", "Snacks they'll <span>sit</span> for.", "Treats, washes and chews made from things you can pronounce. Vet-checked, small-batch, and tested by a very picky beagle.", "boy."],
+  cat: ["Real food for fussy cats", "Snacks they'll <span>wake</span> for.", "Crisps, foams and chews for the most discerning critic in your house. Tested by a cat who ignores everything.", "kitty."] };
+document.querySelector(".pick").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.p === pet) return; pet = b.dataset.p;
+  document.documentElement.classList.toggle("cat", pet === "cat");
+  document.querySelectorAll(".pick button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const [eb, h, l, ft] = COPY[pet]; const swap = () => { document.getElementById("eb").textContent = eb; document.getElementById("h1").innerHTML = h; document.getElementById("lede").textContent = l; document.getElementById("ft").textContent = ft; drawCards(); };
+  gsap.to("#earsDog", { opacity: pet === "dog" ? 1 : 0, scaleY: pet === "dog" ? 1 : .3, transformOrigin: "50% 0%", duration: .5, ease: "back.out(2)" });
+  gsap.to("#earsCat", { opacity: pet === "cat" ? 1 : 0, scaleY: pet === "cat" ? 1 : .2, transformOrigin: "50% 100%", duration: .6, ease: "back.out(2.5)" });
+  gsap.to("#whisk", { opacity: pet === "cat" ? 1 : 0, duration: .4 });
+  joy = 1; if (reduce) return swap();
+  gsap.to(["#h1", "#lede", "#eb"], { y: -16, opacity: 0, duration: .25, stagger: .04, ease: "power2.in", onComplete: () => { swap(); gsap.to(["#h1", "#lede", "#eb"], { y: 0, opacity: 1, duration: .6, stagger: .06, ease: "expo.out" }); } });
+  calc();
+});
+
+// ---------- treat calculator ----------
+const w = document.getElementById("w"), shown = { n: 4 };
+function calc() {
+  const kg = +w.value, n = Math.max(1, Math.round((pet === "dog" ? 1.1 : 1.4) * Math.pow(kg, .62)));
+  document.getElementById("wv").textContent = kg + " kg";
+  document.getElementById("dots").innerHTML = Array.from({ length: n }, () => `<svg viewBox="0 0 40 40"><use href="#${pet === "dog" ? "bone" : "fish"}"/></svg>`).join("");
+  gsap.to(shown, { n, duration: .5, ease: "power3.out", onUpdate: () => document.getElementById("n").textContent = Math.round(shown.n) });
+  if (!reduce) gsap.from("#dots svg:last-child", { scale: 0, rotate: -90, duration: .5, ease: "back.out(3)" });
+}
+w.addEventListener("input", calc); calc();
+reveals(); ready();
+</script>
+</body>
+</html>

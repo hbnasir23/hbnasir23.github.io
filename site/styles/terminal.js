@@ -65,7 +65,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
   stage.querySelector(".win").addEventListener("click", e => { if (!e.target.closest("a")) input.focus({ preventScroll: true }); });
 
   // boot sequence (typed)
-  const boot = ["booting portfolio v2.0 …", "loading 4 client sites, 8 projects, 25 demos … ok", "type <span class=\"p\">help</span> or tap a command below"];
+  const boot = ["booting portfolio v2.0 …", "loading 4 client sites, 8 projects, 30 demos … ok", "type <span class=\"p\">help</span> or tap a command below"];
   print(esc(ART), "art");
   let alive = true;
   (async () => {

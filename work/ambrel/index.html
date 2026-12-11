@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambrel Face Oil — concept by Haris Bin Nasir</title>
+<meta name="description" content="Concept skincare site for a made-up face oil brand: gooey oil drops that drip, merge and follow your cursor, a scroll story through three botanical oils and a skin quiz that re-tints the page. Design and build by Haris Bin Nasir.">
+<!-- seo -->
+<link rel="canonical" href="https://hbnasir23.github.io/work/ambrel/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Haris Bin Nasir">
+<meta name="theme-color" content="#e8a13a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e8a13a'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haris Bin Nasir">
+<meta property="og:title" content="Ambrel Face Oil — concept by Haris Bin Nasir">
+<meta property="og:description" content="Concept skincare site for a made-up face oil brand: gooey oil drops that drip, merge and follow your cursor, a scroll story through three botanical oils and a skin quiz that re-tints the page. Design and build by Haris Bin Nasir.">
+<meta property="og:url" content="https://hbnasir23.github.io/work/ambrel/">
+<meta property="og:image" content="https://hbnasir23.github.io/work/ambrel/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ambrel Face Oil concept website, gooey oil drops">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ambrel Face Oil — concept by Haris Bin Nasir">
+<meta name="twitter:description" content="Concept skincare site for a made-up face oil brand: gooey oil drops that drip, merge and follow your cursor, a scroll story through three botanical oils and a skin quiz that re-tints the page. Design and build by Haris Bin Nasir.">
+<meta name="twitter:image" content="https://hbnasir23.github.io/work/ambrel/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Ambrel Face Oil — Gooey oil drops concept site", "headline": "Ambrel Face Oil — concept by Haris Bin Nasir", "description": "Concept skincare site for a made-up face oil brand: gooey oil drops that drip, merge and follow your cursor, a scroll story through three botanical oils and a skin quiz that re-tints the page. Design and build by Haris Bin Nasir.", "url": "https://hbnasir23.github.io/work/ambrel/", "image": "https://hbnasir23.github.io/work/ambrel/og.jpg", "inLanguage": "en", "genre": "Web design concept", "keywords": "Gooey oil drops, web design, interactive website, GSAP, WebGL, portfolio", "author": {"@type": "Person", "name": "Haris Bin Nasir", "url": "https://hbnasir23.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Haris Bin Nasir — Portfolio", "url": "https://hbnasir23.github.io/"}}</script>
+<noscript><style>body{opacity:1!important;animation:none!important}</style></noscript>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../kit/kit.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<style>
+  :root{--bg:#1a120c;--ink:#f4e6d2;--mute:#b39f86;--oil:#e8a13a;--oil2:#ffd27a;--deep:#7a3f10}
+  body{background:var(--bg);color:var(--ink);font-family:"Manrope",sans-serif;transition:background-color .9s}
+  .serif{font-family:"Cormorant Garamond",serif;font-weight:400;letter-spacing:-.01em}
+  .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--oil);font-weight:700;transition:color .9s}
+  header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;background:linear-gradient(var(--bg),transparent)}
+  header b{font:500 28px/1 "Cormorant Garamond";letter-spacing:.24em}
+  header a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--oil);padding-bottom:4px}
+  /* hero */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12vh 4vw 6vh;gap:2vw}
+  .hero h1{font-size:clamp(60px,8.6vw,156px);line-height:.88;margin:16px 0 0}
+  .hero h1 em{color:var(--oil);font-style:italic;transition:color .9s}
+  .hero p{max-width:36ch;color:var(--mute);line-height:1.7;margin:26px 0 0}
+  .drip{position:relative;height:min(82vh,720px);touch-action:pan-y}
+  .drip svg{width:100%;height:100%;overflow:visible}
+  /* oils story */
+  .oils{height:400vh;position:relative}
+  .oils .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 4vw;gap:4vw;overflow:hidden}
+  .oils .bottle{height:74vh;display:grid;place-items:center}.oils .bottle svg{height:68vh;width:auto;aspect-ratio:200/440;overflow:visible}
+  .slides{position:relative;height:56vh}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+  .slide .num{font:400 120px/1 "Cormorant Garamond";color:transparent;-webkit-text-stroke:1px var(--mute);opacity:.5}
+  .slide h2{font-size:clamp(46px,5.6vw,96px);line-height:.92;margin:6px 0 18px}
+  .slide p{max-width:40ch;color:var(--mute);line-height:1.7;margin:0}
+  .slide b{display:inline-block;margin-top:20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  .dotsnav{position:absolute;right:4vw;top:50%;display:flex;flex-direction:column;gap:12px;transform:translateY(-50%)}
+  .dotsnav i{width:8px;height:8px;border-radius:50%;border:1px solid var(--mute);transition:background .4s,transform .4s}.dotsnav i.on{background:var(--oil);border-color:var(--oil);transform:scale(1.4)}
+  /* quiz */
+  .quiz{padding:16vh 4vw;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:start}
+  .quiz h2{font-size:clamp(48px,6vw,104px);line-height:.9;margin:14px 0 20px}
+  .quiz p{color:var(--mute);line-height:1.7;max-width:36ch}
+  .q{border-top:1px solid rgba(244,230,210,.15);padding:26px 0}
+  .q h3{font:400 30px/1.1 "Cormorant Garamond";margin:0 0 16px}
+  .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .opts button{background:none;border:1px solid rgba(244,230,210,.25);color:var(--ink);border-radius:999px;padding:12px 18px;font:500 14px/1 "Manrope";cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+  .opts button:hover{border-color:var(--oil)}.opts button[aria-pressed=true]{background:var(--oil);border-color:var(--oil);color:#1a120c}
+  .result{margin-top:30px;border-radius:28px;padding:34px;background:rgba(244,230,210,.05);border:1px solid rgba(244,230,210,.12);min-height:180px}
+  .result h4{font:400 48px/1 "Cormorant Garamond";margin:10px 0 12px}
+  .result p{margin:0}
+  footer{padding:18vh 4vw 8vh;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(244,230,210,.1)}
+  footer h2{font-size:clamp(56px,10vw,180px);line-height:.85;margin:0}footer h2 em{color:var(--oil)}
+  footer>span{font-size:13px;line-height:1.7;color:var(--mute)}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:14vh}.drip{height:52vh;order:-1}.oils .pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;padding-top:8vh}.oils .bottle{height:36vh}.oils .bottle svg{height:32vh}.slides{height:46vh}.slide .num{font-size:70px}.quiz{grid-template-columns:1fr}.dotsnav{display:none}}
+</style>
+</head>
+<body>
+<header><b>AMBREL</b><a href="#quiz">Find your oil</a></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- the "goo": blur everything, then crush the alpha so overlapping blobs fuse into one liquid shape -->
+  <filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+  <linearGradient id="oilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--oil2)"/><stop offset=".55" style="stop-color:var(--oil)"/><stop offset="1" style="stop-color:var(--deep)"/></linearGradient>
+  <linearGradient id="glassg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+  <symbol id="btl" viewBox="0 0 200 440"><rect x="82" y="0" width="36" height="70" rx="16" fill="#0e0a07"/><rect x="74" y="64" width="52" height="40" rx="4" fill="#2b1d12"/><rect x="88" y="104" width="24" height="16" fill="#2b1d12"/>
+    <path d="M60 120 h80 c22 0 34 14 34 36 v250 c0 20 -14 34 -34 34 h-80 c-20 0 -34 -14 -34 -34 v-250 c0 -22 12 -36 34 -36z" fill="url(#oilg)" opacity=".92"/>
+    <path d="M60 120 h80 c22 0 34 14 34 36 v250 c0 20 -14 34 -34 34 h-80 c-20 0 -34 -14 -34 -34 v-250 c0 -22 12 -36 34 -36z" fill="url(#glassg)"/>
+    <rect x="44" y="236" width="112" height="120" rx="4" fill="#f4e6d2"/><text x="100" y="282" text-anchor="middle" font-family="Cormorant Garamond" font-size="26" letter-spacing="5" fill="#1a120c">AMBREL</text>
+    <text x="100" y="306" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="7.5" letter-spacing="2.6" fill="#1a120c" id="lbl">RICH FACE OIL · 30 ML</text><path d="M80 324 h40" stroke="#1a120c" stroke-width=".8"/>
+    <rect x="40" y="140" width="10" height="250" rx="5" fill="#fff" opacity=".22"/></symbol>
+</defs></svg>
+
+<section class="hero" aria-label="Intro">
+  <div><span class="eyebrow">Botanical face oil · cold-pressed</span>
+    <h1 class="serif">Three drops of <em>slow</em> light.</h1>
+    <p>A face oil that sinks in instead of sitting on top. Rosehip, squalane and sea buckthorn, pressed cold and bottled in amber glass.</p></div>
+  <div class="drip" aria-hidden="true">
+    <svg viewBox="0 0 500 700" id="dripsvg">
+      <defs><radialGradient id="halo"><stop offset="0" style="stop-color:var(--oil)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--oil)" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="250" cy="560" rx="260" ry="200" fill="url(#halo)"/>
+      <g filter="url(#goo)"><g id="blobs" fill="url(#oilg)"></g></g>
+      <g transform="translate(250 0) scale(1.5) translate(-45 0)"><rect x="18" y="0" width="54" height="84" rx="26" fill="#0e0a07"/><rect x="12" y="76" width="66" height="22" rx="5" fill="#2b1d12"/><path d="M30 98 h30 l-6 70 q-9 14 -18 0z" fill="url(#glassg)" stroke="rgba(244,230,210,.35)"/><path d="M34 120 h22 l-4 42 q-7 10 -14 0z" fill="url(#oilg)" opacity=".85"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="oils" aria-label="The three oils">
+  <div class="pin">
+    <div class="bottle"><svg viewBox="0 0 200 440" id="bigbottle" role="img" aria-label="Ambrel face oil bottle"><use href="#btl"/></svg></div>
+    <div class="slides"></div>
+    <div class="dotsnav"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="quiz" id="quiz" aria-label="Skin quiz">
+  <div><span class="eyebrow">Find your oil</span><h2 class="serif" data-reveal="words">Three questions, one bottle.</h2><p>We make Ambrel in three weights. Answer honestly; your skin already knows.</p></div>
+  <div id="qs"></div>
+</section>
+
+<footer><h2 class="serif">Glow, <em>slowly.</em></h2><span data-credit></span></footer>
+<a class="kit-back" href="../../#bento">← Portfolio</a>
+
+<script type="module">
+import { smooth, eased, loop, reveals, credit, ready, reduce, mobile, clamp, smoothstep } from "../kit/kit.js";
+smooth(); credit("Ambrel");
+
+// ---------- goo drops: spawn at the dropper tip, fall, wobble, merge into a pool; the cursor pushes them ----------
+const svgEl = document.getElementById("dripsvg"), blobsG = document.getElementById("blobs");
+const NS = "http://www.w3.org/2000/svg", drops = [];
+const pool = document.createElementNS(NS, "ellipse"); pool.setAttribute("cx", 250); pool.setAttribute("cy", 640); blobsG.append(pool);
+let poolR = 40, spawnT = 0, hang = null, cur = { x: -999, y: -999 };
+svgEl.addEventListener("pointermove", e => { const r = svgEl.getBoundingClientRect(), s = 500 / r.width; cur = { x: (e.clientX - r.left) * s, y: (e.clientY - r.top) * (700 / r.height) }; });
+svgEl.addEventListener("pointerleave", () => cur = { x: -999, y: -999 });
+const mk = r => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", r); blobsG.append(c); return c; };
+loop((dt, now) => {
+  // a drop swells at the tip, then lets go
+  if (!hang) { hang = { el: mk(5), r: 5, x: 250, y: 262 }; }
+  hang.r += dt * (reduce ? 0 : 12); hang.el.setAttribute("r", hang.r); hang.el.setAttribute("cx", hang.x); hang.el.setAttribute("cy", hang.y + hang.r * .6);
+  if (hang.r > 30) { drops.push({ el: hang.el, r: hang.r, x: hang.x, y: hang.y + hang.r * .6, vx: 0, vy: 40 }); hang = null; }
+  for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i];
+    d.vy += 900 * dt;
+    const dx = d.x - cur.x, dy = d.y - cur.y, dist = Math.hypot(dx, dy);
+    if (dist < 110) { const f = (1 - dist / 110) * 2600; d.vx += dx / dist * f * dt; d.vy += dy / dist * f * dt * .4; }
+    d.vx *= Math.exp(-dt * 2); d.x = clamp(d.x + d.vx * dt, 40, 460); d.y += d.vy * dt;
+    const stretch = clamp(d.vy / 900, 0, .5);
+    d.el.setAttribute("cx", d.x); d.el.setAttribute("cy", d.y); d.el.setAttribute("r", d.r * (1 - stretch * .2));
+    if (d.y > 628) { poolR = Math.min(220, poolR + d.r * .7); d.el.remove(); drops.splice(i, 1); }
+  }
+  poolR += (90 - poolR) * (1 - Math.exp(-dt * .25));   // the pool slowly soaks in
+  pool.setAttribute("rx", poolR + Math.sin(now * 2) * 3); pool.setAttribute("ry", 18 + poolR * .14);
+});
+
+// ---------- the three oils: scroll picks a slide, the bottle turns and refills between them ----------
+const OILS = [
+  ["Rosehip", "Cold-pressed from the seed, rich in vitamin A. Fades marks and old sun the gentle way.", "#e8a13a", "#ffd27a", "#7a3f10", "#1a120c"],
+  ["Squalane", "From olives, and almost identical to the oil your skin makes. Weightless, so it never feels greasy.", "#d9c27a", "#fff0b8", "#6b5a1c", "#151510"],
+  ["Sea buckthorn", "Bright orange berries from cold coasts. Omega-7 for barrier repair and a glow you'll notice by Friday.", "#f0742c", "#ffb27a", "#7a250a", "#1c0f0a"],
+];
+const slides = document.querySelector(".slides"), dots = [...document.querySelectorAll(".dotsnav i")];
+slides.innerHTML = OILS.map(([n, d], i) => `<div class="slide" style="opacity:${i ? 0 : 1}"><span class="num">0${i + 1}</span><h2 class="serif">${n}</h2><p>${d}</p><b>${["Vitamin A · repair", "Lipids · balance", "Omega-7 · glow"][i]}</b></div>`).join("");
+const sl = [...slides.children], bottle = document.getElementById("bigbottle");
+const B = eased({ p: 0 }, 5); let prog = 0, shownIdx = 0;
+if (!reduce) ScrollTrigger.create({ trigger: ".oils", start: "top top", end: "bottom bottom", onUpdate: st => prog = st.progress });
+const theme = i => { const r = document.documentElement.style, o = OILS[i]; r.setProperty("--oil", o[2]); r.setProperty("--oil2", o[3]); r.setProperty("--deep", o[4]); r.setProperty("--bg", o[5]); };
+loop(dt => {
+  B.t.p = prog * (OILS.length - 1); B.step(dt); const p = B.v.p;
+  sl.forEach((s, i) => { const d = p - i, a = clamp(1 - Math.abs(d) * 2.4); s.style.opacity = a; s.style.transform = `translateY(${-d * 60}px)`; s.style.pointerEvents = a > .5 ? "auto" : "none"; });
+  const idx = Math.round(p); if (idx !== shownIdx && !quizSet) { shownIdx = idx; theme(idx); } dots.forEach((d, i) => d.classList.toggle("on", i === idx));
+  const frac = p - Math.floor(p), swing = Math.sin(frac * Math.PI);    // bottle tilts + dips between oils
+  bottle.style.transform = `rotate(${swing * -10}deg) translateY(${swing * 20}px)`;
+});
+
+// ---------- quiz ----------
+let quizSet = false;
+const QS = [["How does your skin feel by noon?", ["Tight", "Shiny", "Both, somehow"]], ["Your biggest worry right now?", ["Dull patches", "Breakouts", "Red, upset days"]], ["How much do you like texture?", ["Rich & cushiony", "Barely there", "Somewhere between"]]];
+const RES = [["Rich", "Rosehip-heavy, made for skin that drinks everything. Use at night, three drops.", 0], ["Light", "Mostly squalane. Sinks in in a minute, safe under makeup, won't feed a breakout.", 1], ["Balance", "Sea buckthorn with a squalane base. Calms redness and evens out combination skin.", 2]];
+const ans = [null, null, null], qs = document.getElementById("qs");
+qs.innerHTML = QS.map(([q, o], i) => `<div class="q"><h3>${q}</h3><div class="opts" data-q="${i}">${o.map((t, k) => `<button data-k="${k}" aria-pressed="false">${t}</button>`).join("")}</div></div>`).join("")
+  + `<div class="result" aria-live="polite"><span class="eyebrow">Your oil</span><h4 class="serif" id="rt">Answer all three</h4><p id="rp" style="color:var(--mute);line-height:1.7"></p></div>`;
+qs.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const g = b.parentElement, q = +g.dataset.q; ans[q] = +b.dataset.k;
+  g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (ans.includes(null)) return;
+  const votes = [0, 0, 0]; ans.forEach(a => votes[a]++); const best = votes.indexOf(Math.max(...votes)), [t, p, o] = RES[best];
+  quizSet = true; theme(o); document.getElementById("lbl").textContent = `${t.toUpperCase()} FACE OIL · 30 ML`;
+  const rt = document.getElementById("rt"), rp = document.getElementById("rp");
+  if (reduce) { rt.textContent = "Ambrel " + t; rp.textContent = p; return; }
+  gsap.to([rt, rp], { opacity: 0, y: 10, duration: .2, onComplete: () => { rt.textContent = "Ambrel " + t; rp.textContent = p; gsap.to([rt, rp], { opacity: 1, y: 0, duration: .7, stagger: .08, ease: "expo.out" }); } });
+});
+reveals(); ready();
+</script>
+</body>
+</html>
