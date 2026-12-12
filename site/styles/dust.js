@@ -16,7 +16,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
       <p class="bl">${esc(it.blurb)}</p>${(it.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></article>`).join("")}
     <h2 class="snap">Demo sites</h2>
     <div class="demos snap">${demos.map(d => d.live
-      ? `<a href="work/${d.slug}/"><i style="background:${d.hue}"></i>${esc(d.name)} <small>${esc(d.fx)}</small></a>`
+      ? `<a href="work/${d.slug}/"><img class="tn" src="work/${d.slug}/thumb.webp" alt="" loading="lazy" decoding="async">${esc(d.name)} <small>${esc(d.fx)}</small></a>`
       : `<div class="soon"><i style="background:${d.hue}"></i>${esc(d.name)} <small>soon</small></div>`).join("")}</div>
     <h2 class="snap">Path so far</h2>
     <div class="xp snap">${experience.map(x => `<div><span>${esc(x.when)}</span><div><b>${esc(x.role)}, ${esc(x.org)}</b><span style="font-family:Inter Tight">${esc(x.what)}</span></div></div>`).join("")}

@@ -3,7 +3,7 @@ import { esc, reduce, isLight, small } from "./_shared.js";
 // Scroll drives a camera down a corridor of floating project panels (Three.js).
 export function mount(stage, { me, clients, projects, demos, experience }) {
   const items = [...clients.map(c => ({ ...c, g: "Client site" })), ...projects.map(p => ({ ...p, g: "Project" })),
-    ...demos.filter(d => d.live).map(d => ({ name: d.name, kind: d.fx, hue: d.hue, url: `work/${d.slug}/`, blurb: "Concept product site, made-up brand.", g: "Demo site" }))];
+    ...demos.filter(d => d.live).map(d => ({ name: d.name, kind: d.fx, hue: d.hue, img: `work/${d.slug}/thumb.webp`, url: `work/${d.slug}/`, blurb: "Concept product site, made-up brand.", g: "Demo site" }))];
   const STEP = 9;
   stage.innerHTML = `<canvas class="gl" aria-hidden="true"></canvas>
   <section class="intro"><h1>${esc(me.name)}</h1><p>${esc(me.line)}</p><div class="scroll">SCROLL TO FLY THROUGH ${items.length} PIECES ↓</div></section>

@@ -17,7 +17,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
   tick(); const ti = setInterval(tick, 20000);
 
   const all = [...clients.map(c => ({ ...c, g: "Client site" })), ...projects.map(p => ({ ...p, g: "Project" })),
-    ...demos.map(d => ({ id: d.slug, name: d.name, kind: d.fx, hue: d.hue, url: d.live ? `work/${d.slug}/` : null, soon: !d.live, g: "Demo site" }))];
+    ...demos.map(d => ({ id: d.slug, name: d.name, kind: d.fx, hue: d.hue, img: d.live ? `work/${d.slug}/thumb.webp` : null, url: d.live ? `work/${d.slug}/` : null, soon: !d.live, g: "Demo site" }))];
   const fileGrid = list => `<div class="grid">${list.map(it => `<button class="file" data-f="${esc(it.id)}"><div class="th">${thumb(it)}</div>${esc(it.name)}${it.soon ? " (soon)" : ""}</button>`).join("")}</div>`;
   const ext = u => /^https?:/.test(u || "") ? 'target="_blank" rel="noopener"' : "";
   const APPS = {

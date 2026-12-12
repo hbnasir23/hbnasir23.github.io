@@ -23,8 +23,8 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
 
     <div class="sec"><h3>Demo sites</h3><p>Concept product sites with made-up brands, built to show design and motion.</p></div>
     <div class="demos">${demos.map(d => {
-      const it = { name: d.name, kind: d.fx, hue: d.hue, url: d.live ? `work/${d.slug}/` : null, soon: !d.live };
-      return link(it, `${thumb(it)}<span class="badge">${d.live ? "Live" : "Soon"}</span>`, "d");
+      const it = { name: d.name, kind: d.fx, hue: d.hue, img: d.live ? `work/${d.slug}/thumb.webp` : null, url: d.live ? `work/${d.slug}/` : null, soon: !d.live };
+      return link(it, `${thumb(it)}<span class="badge">${d.live ? "Live" : "Soon"}</span><span class="nm">${esc(d.name)}<small>${esc(d.fx)}</small></span>`, "d");
     }).join("")}</div>
 
     <section class="t w8 xp"><h2>Experience</h2><ul>${experience.map(x => `<li><span class="when">${esc(x.when)}</span><div><b>${esc(x.role)} · ${esc(x.org)}</b><span>${esc(x.what)}</span></div></li>`).join("")}</ul>

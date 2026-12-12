@@ -41,3 +41,7 @@ body[data-style="editorial"]{background:#f1ece2}
 .style-editorial .colo a{display:block;font:400 22px/1.6 "Instrument Serif",serif;text-decoration:none;border-bottom:1px solid var(--line)}
 .style-editorial .colo a:hover{color:var(--red)}
 @media (max-width:800px){.style-editorial .deck{grid-template-columns:1fr}.style-editorial .colo{grid-template-columns:1fr}.style-editorial .feat{flex-basis:82vw}.style-editorial .index a,.style-editorial .index div.r{grid-template-columns:40px 1fr}.style-editorial .index .k{display:none}}
+
+.style-editorial .cols .dimg{display:block;margin-bottom:10px;overflow:hidden}
+.style-editorial .cols .dimg img{width:100%;aspect-ratio:640/336;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
+.style-editorial .cols .dimg:hover img{filter:none;transform:scale(1.03)}

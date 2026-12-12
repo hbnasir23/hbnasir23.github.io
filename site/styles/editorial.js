@@ -25,7 +25,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
   <div class="index">${projects.map((p, i) => idxRow(p, i, p.kind)).join("")}</div>
   <blockquote class="quote" style="margin-left:0;margin-right:0">“The automation worked. The writing, not so much.”<small>— Haris, on building an AI blog pipeline</small></blockquote>
   <div class="kicker"><span>Contents · Demo sites</span><span>concept brands</span></div>
-  <div class="cols">${demos.map((d, i) => `<div class="it"><span>No. ${String(i + 1).padStart(2, "0")} · ${d.live ? "live" : "forthcoming"}</span>
+  <div class="cols">${demos.map((d, i) => `<div class="it">${d.live ? `<a href="work/${d.slug}/" class="dimg"><img src="work/${d.slug}/thumb.webp" alt="${esc(d.name)} concept site" loading="lazy" decoding="async"></a>` : ""}<span>No. ${String(i + 1).padStart(2, "0")} · ${d.live ? "live" : "forthcoming"}</span>
     ${d.live ? `<b><a href="work/${d.slug}/" style="text-decoration:none">${esc(d.name)} ↗</a></b>` : `<b>${esc(d.name)}</b>`}<p>${esc(d.fx)}.</p></div>`).join("")}
     ${awards.map(a => `<div class="it"><span>Honours</span><b>${esc(a.t)}</b><p>${esc(a.s)}</p></div>`).join("")}</div>
   <section class="colo"><h2>Letters to the editor.</h2><div><a href="mailto:${me.email}">${me.email}</a><a href="${me.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
