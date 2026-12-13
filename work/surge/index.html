@@ -95,12 +95,14 @@
 import * as THREE from "three";
 import { smooth, loop, credit, ready, reduce, mobile, clamp } from "../kit/kit.js";
 smooth(); credit("Surge"); ready();
-const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+// touch: the finger moves the page instantly, so eased effects run ~2x faster to keep up with it
+const TK = matchMedia("(hover:none) and (pointer:coarse)").matches ? 2 : 1;
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k * TK));
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 const canvas = document.querySelector("canvas.gl");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x05070b);
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); renderer.setClearColor(0x05070b);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
 camera.position.set(0, 0, 11);
 
@@ -237,8 +239,8 @@ loop((dt, t) => {
   const hw = camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
   const side = m ? 0 : [.34, -.3, .4, .5][Math.round(Math.min(stT, 3))] * hw;
   uni.uOffX.value = ease(uni.uOffX.value, side, dt, 2.5);
-  pts.position.y = ease(pts.position.y, m ? [-1.4, 1.6, 1.9, 2.4][Math.round(Math.min(stT, 3))] : (Math.round(stT) === 3 ? .9 : 0), dt, 2.5);
-  pScale = ease(pScale, m && Math.round(stT) === 3 ? .72 : 1, dt, 3); pts.scale.setScalar(pScale * (1 + flash * .08));
+  pts.position.y = ease(pts.position.y, m ? [-1.4, 1.9, 2.1, 2.4][Math.round(Math.min(stT, 3))] : (Math.round(stT) === 3 ? .9 : 0), dt, 2.5);
+  pScale = ease(pScale, m ? [1, .78, .78, .72][Math.round(Math.min(stT, 3))] : 1, dt, 3); pts.scale.setScalar(pScale * (1 + flash * .08));
   hint.style.opacity = scrollY > 60 ? 0 : .5;
   renderer.render(scene, camera);
 });

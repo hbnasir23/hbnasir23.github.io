@@ -69,7 +69,7 @@
   footer{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding:14vh 4vw 8vh;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
   footer h2{font-weight:800;font-size:clamp(44px,8vw,140px);letter-spacing:-.05em;margin:0;line-height:.85}
   footer .mono{color:#a3a7b0}
-  @media (max-width:760px){.chap .in,.dial{align-items:flex-end;padding-bottom:9vh}.chap.r .card{margin-left:0}.chap .num{font-size:56px}.chap p{font-size:15px}.hero .row{flex-direction:column;align-items:start}}
+  @media (max-width:760px){.chap .in,.dial{align-items:flex-end;padding-bottom:9vh}.chap.r .card{margin-left:0}.chap .num{font-size:56px}.chap p{font-size:15px}.hero .row{flex-direction:column;align-items:start}.chap .card,.dial .card{position:relative;z-index:2;background:rgba(233,231,226,.84);padding:16px 16px 18px;margin:0 -16px;border-radius:18px}}
 </style>
 </head>
 <body>
@@ -97,7 +97,7 @@ let face = 0;
 // ---------- scene ----------
 const cv = document.getElementById("gl");
 const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .03).texture;
 const cam = new THREE.PerspectiveCamera(28, 1, .1, 100); cam.position.set(0, 0, 14);
 const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(3, 5, 6); scene.add(key);
@@ -171,7 +171,7 @@ const POSES = [
   { rx: .15, ry: Math.PI + .3, x: -2.1, y: 0, s: .9 }, // back
   { rx: .05, ry: -.15, x: 2.4, y: 0, s: .85 },      // dial picker, face on
 ];
-const MPOSE = [{ y: -.25, s: .46 }, { y: 1.55, s: .46 }, { y: 1.55, s: .46 }, { y: 1.55, s: .46 }, { y: 1.65, s: .44 }];
+const MPOSE = [{ y: -.25, s: .46 }, { y: 1.75, s: .38 }, { y: 1.75, s: .38 }, { y: 1.75, s: .38 }, { y: 1.95, s: .34 }];
 const W = eased({ rx: .18, ry: -.35, x: 2.4, y: -.1, s: .72 }, 3.2);
 let pose = 0;
 ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom 55%", onToggle: st => st.isActive && (pose = 0) });

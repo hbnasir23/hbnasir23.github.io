@@ -62,7 +62,7 @@
   .order a{display:inline-block;margin-top:20px;background:var(--blue);color:#fff;text-decoration:none;font:700 14px/1 "Chakra Petch";letter-spacing:.16em;text-transform:uppercase;padding:18px 30px;border-radius:2px}
   footer{position:relative;z-index:2;background:#05070c;padding:10vh 5vw 8vh;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid #161b27;font-size:13px;color:var(--mute);line-height:1.7}
   footer b{font:700 28px/1 "Chakra Petch";color:var(--ink);letter-spacing:.2em}
-  @media (max-width:760px){.hud{display:none}.shade{background:linear-gradient(0deg,rgba(5,7,12,.92),rgba(5,7,12,0) 55%)}.stats{gap:20px}.stats b{font-size:30px}.ch:first-child .in{justify-content:flex-end}}
+  @media (max-width:760px){.hud{display:none}.shade{background:linear-gradient(0deg,rgba(5,7,12,.92),rgba(5,7,12,0) 55%)}.stats{gap:20px}.stats b{font-size:30px}.ch:first-child .in{justify-content:flex-end}.ch .in{padding-bottom:12vh}.ch .in>*{position:relative;z-index:2}}
 </style>
 </head>
 <body>
@@ -90,7 +90,7 @@ smooth(); credit("Volt"); reveals(); ready();
 
 const cv = document.getElementById("gl");
 const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 1.75)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070c); scene.fog = new THREE.Fog(0x05070c, 14, 60);
 scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
 scene.environmentIntensity = .35;
@@ -174,7 +174,7 @@ loop((dt, t) => {
   const p = clamp(S.v.p);
   camCurve.getPoint(p, P); lookCurve.getPoint(p, L);
   // phones: back the camera off so the whole car fits a tall screen
-  if (mobile()) { P.sub(L).multiplyScalar(1.6).add(L); L.y -= 1.1; L.x *= .2; }
+  if (mobile()) { P.sub(L).multiplyScalar(1.6).add(L); L.y -= 1.55; L.x *= .2; }
   P.x += mx * .6; P.y += -my * .35;
   cam.position.copy(P); cam.lookAt(L);
   if (!reduce) roadOff += S.v.speed * dt;

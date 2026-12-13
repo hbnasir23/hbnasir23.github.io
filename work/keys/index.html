@@ -111,7 +111,7 @@ let cw = "Milk";
 // ---------- scene ----------
 const cv = document.getElementById("gl");
 const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .6;
 const cam = new THREE.PerspectiveCamera(30, 1, .1, 200);
@@ -193,7 +193,7 @@ document.fonts.ready.then(() => setCw(cw));
 
 // ---------- poses per section ----------
 const POSES = { hero: { rx: .95, ry: -.28, x: 2.6, y: -1.4, z: 0, s: 1 }, sw: { rx: .55, ry: .35, x: 4.2, y: -.6, z: 2, s: 1.15 }, cw: { rx: .7, ry: -.4, x: -4.2, y: -.6, z: 1, s: 1.05 }, type: { rx: 1.0, ry: 0, x: 0, y: 1.3, z: 0, s: .9 } };
-const MPOSES = { hero: { rx: 1.2, ry: -.15, x: 0, y: -2.8, z: 0, s: .62 }, sw: { rx: 1.2, ry: 0, x: 0, y: -3.4, z: 0, s: .55 }, cw: { rx: 1.2, ry: 0, x: 0, y: -3.4, z: 0, s: .55 }, type: { rx: 1.2, ry: 0, x: 0, y: 2.6, z: 0, s: .58 } };
+const MPOSES = { hero: { rx: 1.2, ry: -.15, x: 0, y: -2.8, z: 0, s: .62 }, sw: { rx: 1.2, ry: 0, x: 0, y: -3.4, z: 0, s: .55 }, cw: { rx: 1.2, ry: 0, x: 0, y: -3.4, z: 0, s: .55 }, type: { rx: 1.2, ry: 0, x: 0, y: 3.3, z: 0, s: .5 } };
 let pose = "hero";
 ["hero", "sw", "cw", "type"].forEach(c => ScrollTrigger.create({ trigger: "." + c, start: "top 55%", end: "bottom 55%", onToggle: st => st.isActive && (pose = c) }));
 const B = eased({ rx: .95, ry: -.28, x: 2.6, y: -1.4, z: 0, s: 1 }, 3.2);

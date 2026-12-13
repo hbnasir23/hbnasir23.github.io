@@ -108,7 +108,7 @@ coll.querySelectorAll(".piece").forEach(p => {
 // ---------- scene ----------
 const cv = document.getElementById("gl");
 const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), .02).texture;
 const cam = new THREE.PerspectiveCamera(32, 1, .1, 100); cam.position.set(0, 0, 10);

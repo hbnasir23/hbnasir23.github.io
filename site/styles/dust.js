@@ -1,4 +1,4 @@
-import { esc, thumb, G, reduce } from "./_shared.js";
+import { esc, thumb, G, reduce, touch } from "./_shared.js";
 
 // Name drawn as sand particles: they gather into the text, scatter from the cursor, blow away as you scroll.
 export function mount(stage, { me, clients, projects, demos, experience, awards }) {
@@ -29,7 +29,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
   const cv = stage.querySelector("canvas.dust"), g = cv.getContext("2d");
   let W, H, dpr, pts = [], raf, mouse = { x: -999, y: -999 }, blow = 0, alive = true;
   function build() {
-    dpr = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight;
+    dpr = Math.min(devicePixelRatio, touch ? 1.5 : 2); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     const off = document.createElement("canvas"); off.width = W; off.height = H; const o = off.getContext("2d");
     const lines = W < 700 ? me.name.split(" ") : [me.name.split(" ").slice(0, 2).join(" "), me.name.split(" ").slice(2).join(" ")];
@@ -45,6 +45,9 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
   }
   function frame() {
     if (!alive) return;
+    // once the name has fully blown away there is nothing to draw: idle instead of looping every particle
+    if (blow >= 1) { if (!idle) { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); idle = true; } raf = requestAnimationFrame(frame); return; }
+    idle = false;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     for (const p of pts) {
       const wind = blow * (60 + p.k * 260);
@@ -59,7 +62,9 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
   const onMove = e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
   const onLeave = () => { mouse.x = mouse.y = -999; };
   const onScroll = () => { blow = Math.min(1, scrollY / (innerHeight * .8)); };
-  const onResize = () => build();
+  // phones fire resize when the address bar slides; only rebuild when the width really changes
+  let idle = false, lastW = innerWidth;
+  const onResize = () => { if (innerWidth === lastW) return; lastW = innerWidth; build(); };
   document.fonts.ready.then(() => { if (!alive) return; build(); if (reduce()) { pts.forEach(p => { p.x = p.tx; p.y = p.ty; }); } frame(); });
   cv.addEventListener("pointermove", onMove); cv.addEventListener("pointerleave", onLeave);
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onResize);
@@ -67,7 +72,8 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
   const gsap = G();
   stage.querySelectorAll(".snap").forEach(el => {
     if (!gsap || reduce()) { el.style.cssText = "opacity:1;transform:none;filter:none"; return; }
-    gsap.to(el, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+    if (touch) el.style.filter = "none";
+    gsap.to(el, { opacity: 1, y: 0, filter: touch ? "none" : "blur(0px)", duration: touch ? .8 : 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
   });
   return () => { alive = false; cancelAnimationFrame(raf); removeEventListener("scroll", onScroll); removeEventListener("resize", onResize); };
 }

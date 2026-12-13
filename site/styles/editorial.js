@@ -1,4 +1,4 @@
-import { esc, G, reduce, revealOf, revealFit, small } from "./_shared.js";
+import { esc, G, reduce, revealOf, revealFit, small, touch } from "./_shared.js";
 
 export function mount(stage, { me, clients, projects, demos, experience, awards }) {
   const today = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
@@ -35,7 +35,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards 
   gsap.from(stage.querySelectorAll(".title h1, .deck > *"), { y: 40, opacity: 0, duration: 1, ease: "power3.out", stagger: .08 });
   const track = stage.querySelector(".track");
   gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: "none",
-    scrollTrigger: { trigger: stage.querySelector(".hscroll"), start: "top top", end: () => "+=" + (track.scrollWidth - innerWidth), pin: true, scrub: .8, invalidateOnRefresh: true } });
+    scrollTrigger: { trigger: stage.querySelector(".hscroll"), start: "top top", end: () => "+=" + (track.scrollWidth - innerWidth), pin: true, anticipatePin: 1, scrub: touch ? .15 : .8, invalidateOnRefresh: true } });
   stage.querySelectorAll(".index > *, .cols .it").forEach(el => gsap.from(el, { y: 24, opacity: 0, duration: .7, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
   return () => {};
 }

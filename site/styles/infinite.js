@@ -29,16 +29,18 @@ export function mount(stage, { me, allWork }) {
   const plane = stage.querySelector(".plane"), panel = stage.querySelector(".panel");
   stage.querySelector(".about-btn").onclick = () => panel.classList.toggle("open");
   let x = -cellW - 40, y = -cellH - 40, vx = reduce() ? 0 : -0.35, vy = reduce() ? 0 : -0.15, drag = null, moved = 0, raf, alive = true;
+  // phones: show the wall smaller so several projects fit on screen and a swipe travels further
+  const S = innerWidth < 700 ? .62 : 1;
   const wrap = () => { x = ((x % cellW) + cellW) % cellW - cellW; y = ((y % cellH) + cellH) % cellH - cellH; };
   function tick() {
     if (!alive) return;
     if (!drag) { x += vx; y += vy; vx *= .95; vy *= .95; if (!reduce() && Math.abs(vx) + Math.abs(vy) < .3) { vx += -.02; vy += -.008; } }
     wrap();
-    plane.style.transform = `translate3d(${x}px,${y}px,0)`;
+    plane.style.transform = S === 1 ? `translate3d(${x}px,${y}px,0)` : `scale(${S}) translate3d(${x}px,${y}px,0)`;
     raf = requestAnimationFrame(tick);
   }
   const down = e => { drag = { lx: e.clientX, ly: e.clientY }; moved = 0; vx = vy = 0; };
-  const move = e => { if (!drag) return; const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly; drag.lx = e.clientX; drag.ly = e.clientY; x += dx; y += dy; vx = dx; vy = dy; moved += Math.abs(dx) + Math.abs(dy); };
+  const move = e => { if (!drag) return; const dx = (e.clientX - drag.lx) / S, dy = (e.clientY - drag.ly) / S; drag.lx = e.clientX; drag.ly = e.clientY; x += dx; y += dy; vx = dx; vy = dy; moved += Math.abs(dx) + Math.abs(dy); };
   const up = () => { drag = null; };
   const wheel = e => { if (detail.classList.contains("open")) return; e.preventDefault(); vx -= e.deltaX * .12 + (e.shiftKey ? e.deltaY * .12 : 0); vy -= e.shiftKey ? 0 : e.deltaY * .12; };
   const detail = stage.querySelector(".detail"), dcard = detail.querySelector(".card");

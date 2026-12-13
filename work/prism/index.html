@@ -86,7 +86,7 @@
   .buy a{display:inline-block;padding:16px 30px;border-radius:99px;background:var(--acc);color:#111;font-weight:700}
   footer{padding:0 5vw 6vh;font-size:13px;opacity:.5;line-height:1.7}
   @media (max-width:760px){
-    :root{--pw:min(210px,52vw)}
+    :root{--pw:min(185px,45vw)}.stack{top:38%}
     .info{left:6vw;right:6vw;top:auto;bottom:16vh;width:auto;transform:none}
     .info article{transform:none;bottom:0;top:auto}
     .info h2{font-size:30px;margin:8px 0}.info p{font-size:14px}
@@ -128,7 +128,9 @@
 import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
 smooth(); credit("Prism"); reveals(); ready();
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+// touch: the finger moves the page instantly, so eased effects run ~2x faster to keep up with it
+const TK = matchMedia("(hover:none) and (pointer:coarse)").matches ? 2 : 1;
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k * TK));
 
 // front-to-back order; the stack's DOM order is back-to-front so the glass paints on top
 const LAYERS = [

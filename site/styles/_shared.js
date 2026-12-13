@@ -1,5 +1,8 @@
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// phones: the finger moves the page directly, so scrubbed effects must track it 1:1 (a lagging scrub feels like rubber)
+export const touch = matchMedia("(hover:none) and (pointer:coarse)").matches;
+export const scrubK = v => touch ? true : v;
 export const G = () => window.gsap;
 
 // screenshots in images/clients|work have a 720px-wide copy (name-720.webp) for cards, phones and previews

@@ -26,7 +26,7 @@ export function mount(stage, { me, clients, projects, demos, experience }) {
   import("three").then(THREE => {
     if (!alive) return;
     const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight, false);
+    r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); r.setSize(innerWidth, innerHeight, false);
     const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x07080c, 6, 34); scene.background = new THREE.Color(0x07080c);
     const cam = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, .1, 100); cam.position.set(0, 0, 6);
     // star dust

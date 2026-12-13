@@ -1,6 +1,6 @@
 .style-infinite{--bg:#e9e6df;--ink:#121212;--cur:#121212;position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;user-select:none}
 body[data-style="infinite"]{background:#e9e6df;overflow:hidden}
-.style-infinite .plane{position:absolute;left:0;top:0;will-change:transform}
+.style-infinite .plane{position:absolute;left:0;top:0;will-change:transform;transform-origin:0 0}
 .style-infinite .tile{position:absolute;width:300px;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06);text-decoration:none;color:inherit;transition:box-shadow .3s}
 .style-infinite .tile:hover{box-shadow:0 20px 50px rgba(0,0,0,.18);z-index:2}
 .style-infinite .tile .im{aspect-ratio:4/3;overflow:hidden;background:#ddd}
@@ -45,3 +45,5 @@ body[data-style="infinite"]{background:#e9e6df;overflow:hidden}
 .style-infinite .detail .row a,.style-infinite .detail .row button{flex:1;text-align:center;padding:13px;border-radius:999px;font:600 14px/1 "Inter Tight",sans-serif;text-decoration:none;cursor:pointer;border:1px solid #121212}
 .style-infinite .detail .row a{background:#121212;color:#fff}
 .style-infinite .detail .row button{background:#fff;color:#121212}
+
+@media (hover:none){.style-infinite .tile:hover{box-shadow:0 1px 0 rgba(0,0,0,.06)}.style-infinite .tile:hover .im img{transform:none}.style-infinite .tile .im img{transition:none}}

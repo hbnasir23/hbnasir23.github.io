@@ -73,7 +73,7 @@
   footer small{font:500 12px/1.6 "JetBrains Mono",monospace;display:block}
   footer a{color:inherit}
   .wipe{position:fixed;inset:0;z-index:0;pointer-events:none}
-  @media (max-width:700px){header nav{display:none}.hero .row{flex-direction:column;align-items:start}.facts{grid-template-columns:repeat(3,1fr)}.facts b{font-size:30px}.story .card,.story .card.r{margin:auto 0 12vh;text-align:left}}
+  @media (max-width:700px){header nav{display:none}.hero .row{flex-direction:column;align-items:start}.facts{grid-template-columns:repeat(3,1fr)}.facts b{font-size:30px}.story .card,.story .card.r{margin:auto 0 9vh;text-align:left}.hero{padding-bottom:6vh}.hero h1{top:9vh;font-size:30vw}.flav{justify-content:flex-end;padding-bottom:9vh;gap:16px}.flav h2{font-size:52px}.pick button{padding:10px 14px;font-size:14px}.marq{margin:2vh -2vw}}
   @media (prefers-reduced-motion:reduce){.marq div{animation:none}}
 </style>
 </head>
@@ -108,6 +108,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TOUCH = matchMedia("(hover:none) and (pointer:coarse)").matches;
 
 const FLAVOURS = [
   { name: "Blood Orange", c: "#ff5a36", c2: "#ffd3c4", ink: "#1a0f0b", label: "#ff5a36", accent: "#ffe08a" },
@@ -134,7 +135,7 @@ function labelTexture(f) {
 
 const canvas = document.getElementById("cans");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false);
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); renderer.setSize(innerWidth, innerHeight, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
@@ -158,7 +159,7 @@ function makeCan(f) {
 const cans = [0, 1, 2].map(i => { const c = makeCan(FLAVOURS[i === 0 ? 0 : i]); scene.add(c); return c; });
 const mob = () => innerWidth < 700;
 const home = () => { const w = mob();
-  return [{ x: w ? 0 : 1.6, y: w ? .6 : 0, z: 0, s: w ? .9 : 1 }, { x: w ? -2.2 : -2.4, y: w ? -1.2 : -.6, z: -.5, s: w ? .55 : .7 }, { x: w ? 2.2 : 5, y: w ? -1.4 : -.9, z: -1, s: w ? .5 : .65 }]; };
+  return [{ x: w ? .15 : 1.6, y: w ? .8 : 0, z: 0, s: w ? .7 : 1 }, { x: w ? -1.55 : -2.4, y: w ? -.3 : -.6, z: -1.2, s: w ? .38 : .7 }, { x: w ? 1.75 : 5, y: w ? -.5 : -.9, z: -1.6, s: w ? .34 : .65 }]; };
 let H = home();
 
 // motion model: scroll writes TARGET values, the render loop eases SHOWN toward them every frame (never jumps)
@@ -192,15 +193,16 @@ let mode = "hero";
 function heroTarget() {
   const w = mob(), h = H[0];
   if (mode === "hero") return { x: h.x, y: h.y, s: h.s };
-  if (mode === "flav") return { x: w ? 0 : 3, y: w ? 1.9 : 0, s: w ? .5 : 1.15 };
-  return { x: w ? 0 : (mode === "c1" ? -2.6 : 2.6), y: w ? 1.6 : 0, s: w ? .68 : 1.15 };
+  if (mode === "out") return { x: w ? 0 : 3, y: w ? 7 : 0, s: w ? .5 : 1.15 };   // phones: float away when the footer arrives so it never covers text
+  if (mode === "flav") return { x: w ? 0 : 3, y: w ? 2.05 : 0, s: w ? .6 : 1.15 };
+  return { x: w ? 0 : (mode === "c1" ? -2.6 : 2.6), y: w ? 1.45 : 0, s: w ? .74 : 1.15 };
 }
-[[".hero", "hero"], ...[...document.querySelectorAll(".story .step")].map((el, i) => [el, "c" + i]), [".flav", "flav"]].forEach(([el, m]) =>
-  ScrollTrigger.create({ trigger: el, start: "top 70%", end: "bottom 70%", onToggle: st => { if (st.isActive) mode = m; } }));
+[[".hero", "hero"], ...[...document.querySelectorAll(".story .step")].map((el, i) => [el, "c" + i]), [".flav", "flav"], ["footer", "out"]].forEach(([el, m]) =>
+  ScrollTrigger.create({ trigger: el, start: m === "out" ? "top 92%" : "top 70%", end: m === "out" ? "bottom top" : "bottom 70%", onToggle: st => { if (st.isActive) mode = m === "out" && !mob() ? "flav" : m; else if (m === "out" && st.direction < 0) mode = "flav"; } }));
 if (!reduce) {
-  const lenis = new Lenis({ lerp: .09 });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  const lenis = matchMedia("(hover:none) and (pointer:coarse)").matches ? null : new Lenis({ lerp: .09 });
+  if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); } gsap.ticker.lagSmoothing(0);
   build();
 }
 
@@ -232,7 +234,7 @@ pick.addEventListener("click", e => { const b = e.target.closest("button"); if (
 const clock = new THREE.Clock(); let prev = 0;
 function loop() {
   const t = clock.getElapsedTime(), dt = Math.min(.05, t - prev); prev = t;
-  const k = 1 - Math.exp(-dt * 6);                                  // frame-rate independent easing
+  const k = 1 - Math.exp(-dt * (TOUCH ? 11 : 6));                                  // frame-rate independent easing
   cans.forEach((c, i) => {
     const tg = T[i], sh = S[i], o = intro[i];
     if (i === 0 && !reduce) Object.assign(tg, heroTarget());
@@ -246,7 +248,10 @@ function loop() {
 }
 document.fonts.ready.then(() => { tex.forEach((t, i) => { tex[i] = labelTexture(FLAVOURS[i]); }); cans.forEach((c, i) => { c.userData.side.map = labelTexture(FLAVOURS[i === 0 ? 0 : i]); c.userData.side.needsUpdate = true; }); });
 loop();
-addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); H = home(); if (reduce) H.forEach((h, i) => Object.assign(T[i], h)); ScrollTrigger.refresh(); });
+let lastW = innerWidth;
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+  if (innerWidth === lastW) return; lastW = innerWidth;   // height-only change = mobile address bar; nothing to re-measure
+  H = home(); if (reduce) H.forEach((h, i) => Object.assign(T[i], h)); ScrollTrigger.refresh(); });
 </script>
 </body>
 </html>

@@ -40,7 +40,7 @@ export function mount(stage, { me }) {
   import("three").then(THREE => {
     if (!alive) return;
     const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight, false);
+    r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); r.setSize(innerWidth, innerHeight, false);
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene(); const sky = new THREE.Color(0xf6d8b8);
     scene.background = sky; scene.fog = new THREE.Fog(sky, 18, 70);

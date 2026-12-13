@@ -99,7 +99,9 @@
 <script type="module">
 import { smooth, loop, reveals, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
 smooth(); credit("Table Nine");
-const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+// touch: the finger moves the page instantly, so eased effects run ~2x faster to keep up with it
+const TK = matchMedia("(hover:none) and (pointer:coarse)").matches ? 2 : 1;
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k * TK));
 
 // ---------- menu ----------
 const MENU = [

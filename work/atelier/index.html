@@ -71,7 +71,7 @@
   .credit{left:22px;bottom:22px;opacity:.6;font-size:11px;pointer-events:auto;display:none}
   .kit-back{bottom:20px}
   .index{bottom:66px}
-  @media (max-width:760px){.panel{top:auto;height:50vh;width:100vw;padding:56px 22px 22px}.panel h2{font-size:40px}.index{display:none}.hint{bottom:118px;white-space:nowrap}.mini{width:110px;height:82px}.zoom{bottom:112px}.top .xy{display:none}}
+  @media (max-width:760px){.panel{top:auto;height:50vh;width:100vw;padding:56px 22px 22px}.panel h2{font-size:40px}.index{display:none}.hint{bottom:118px;white-space:nowrap}.mini{width:110px;height:82px}.zoom{bottom:112px}.top .xy{display:none}.top{left:0;right:0;top:0;padding:14px 18px 22px;background:linear-gradient(#ebe6dc 70%,rgba(235,230,220,0))}}
 </style>
 </head>
 <body>
@@ -88,7 +88,9 @@
 <script type="module">
 import { loop, credit, reduce, mobile, clamp } from "../kit/kit.js";
 credit("Atelier Form");
-const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+// touch: the finger moves the page instantly, so eased effects run ~2x faster to keep up with it
+const TK = matchMedia("(hover:none) and (pointer:coarse)").matches ? 2 : 1;
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k * TK));
 const WW = 3400, WH = 2600;   // the world repeats every WW x WH
 
 // ---------- architectural drawings, generated as SVG line work ----------

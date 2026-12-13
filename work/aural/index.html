@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Concept product site for made-up headphones: a 3D exploded view that separates on scroll. Design and build by Haris Bin Nasir.">
 <meta name="twitter:image" content="https://hbnasir23.github.io/work/aural/og.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Aural One — Exploded headphones concept site", "headline": "Aural One — concept by Haris Bin Nasir", "description": "Concept product site for made-up headphones: a 3D exploded view that separates on scroll. Design and build by Haris Bin Nasir.", "url": "https://hbnasir23.github.io/work/aural/", "image": "https://hbnasir23.github.io/work/aural/og.jpg", "inLanguage": "en", "genre": "Web design concept", "keywords": "Exploded headphones, web design, interactive website, GSAP, WebGL, portfolio", "author": {"@type": "Person", "name": "Haris Bin Nasir", "url": "https://hbnasir23.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Haris Bin Nasir — Portfolio", "url": "https://hbnasir23.github.io/"}}</script>
-<noscript><style>body{opacity:1!important;animation:none!important}</style></noscript>
+<noscript><style>body{opacity:1!important;animation:none!important}@media (max-width:760px){header{background:linear-gradient(#0c0d10 45%,rgba(12,13,16,0));padding-bottom:34px}}
+</style></noscript>
 <style>body{opacity:0;animation:kit-show .6s ease 3s forwards}html.kit-in body{opacity:1;animation:none;transition:opacity .6s ease}@keyframes kit-show{to{opacity:1}}</style>
 <script>/* fade in once web fonts are ready (max 1.6s) so there is no flash of fallback fonts */(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1600))]):Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("kit-in"))))</script>
 <!-- /seo -->
@@ -100,7 +101,7 @@ const FINISH = [["Graphite", 0x2b2e34], ["Silver", 0xc9ced6], ["Sand", 0xc8b49a]
 
 const canvas = document.getElementById("gl");
 const r = new THREE.WebGLRenderer({ canvas, antialias: true });
-r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight, false);
+r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); r.setSize(innerWidth, innerHeight, false);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0d10);
 scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
@@ -160,9 +161,9 @@ const labs = [...document.querySelectorAll(".lab")];
 const mobile = () => innerWidth < 760;
 if (!reduce) {
   // smooth wheel scrolling
-  const lenis = new Lenis({ lerp: .09, smoothWheel: true });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  const lenis = matchMedia("(hover:none) and (pointer:coarse)").matches ? null : new Lenis({ lerp: .09, smoothWheel: true });
+  if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); } gsap.ticker.lagSmoothing(0);
   const tl = gsap.timeline({ defaults: { ease: "power2.inOut" },
     scrollTrigger: { trigger: ".explode", start: "top bottom", endTrigger: ".spec", end: "top top", scrub: true, invalidateOnRefresh: true } });
   tl.to(target, { turn: () => mobile() ? .3 : .18, tilt: .22, px: () => mobile() ? -2.6 : -1.9, pz: () => mobile() ? -2 : -4.5, duration: 1.5 }, 0);

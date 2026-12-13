@@ -3,6 +3,11 @@
 // and Lenis smooths the scroll itself. That keeps everything smooth no matter how fast someone scrolls.
 export const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const mobile = () => innerWidth < 760;
+// phones/tablets: the finger moves the page instantly, so effects must keep up with it (see eased) and
+// wheel smoothing (Lenis) is pointless there; native touch scrolling with momentum feels best
+export const touch = matchMedia("(hover:none) and (pointer:coarse)").matches;
+// lighter rendering for WebGL on phones (3x screens at 2x pixels is what makes them stutter)
+export const dpr = () => Math.min(devicePixelRatio, touch ? 1.5 : 2);
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smoothstep = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -11,9 +16,44 @@ let lenis = null;
 // keep images / libraries on the device between visits (see /sw.js)
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register(new URL("../../sw.js", import.meta.url)).catch(() => {}));
 
+// phones: give the fixed header a fade in the page colour so scrolling text never runs under the logo,
+// and tuck the "Portfolio" pill away while scrolling down (it comes back on scroll up / at the ends)
+if (touch || innerWidth < 760) {
+  // the fade takes the colour of whatever section is under the header right now (pages change colour per section)
+  // see-through layers (tints, overlays) are skipped: only a solid colour makes a believable fade
+  const clear = c => { if (!c || c === "transparent") return true; const m = c.match(/rgba?\(([^)]*)\)/); if (!m) return false; const p = m[1].split(/[ ,\/]+/).filter(Boolean); return p.length > 3 && parseFloat(p[3]) < .9; };
+  let shown = "";
+  const paint = () => {
+    const hdr = document.querySelector("body>header"); let bg = "";
+    for (const el of document.elementsFromPoint(innerWidth / 2, (hdr ? hdr.offsetHeight : 60) + 8)) {
+      if (hdr && hdr.contains(el)) continue;
+      const c = getComputedStyle(el).backgroundColor; if (!clear(c)) { bg = c; break; } }
+    if (!bg) bg = getComputedStyle(document.body).backgroundColor;
+    if (clear(bg)) bg = getComputedStyle(document.documentElement).backgroundColor;
+    if (clear(bg)) bg = "#000";
+    if (bg !== shown) { document.documentElement.style.setProperty("--kit-bg", bg); shown = bg; }
+    document.documentElement.classList.add("kit-m"); };
+  document.readyState === "loading" ? addEventListener("DOMContentLoaded", paint) : paint();
+  addEventListener("load", paint);
+  let queued = false;
+  addEventListener("scroll", () => { if (queued) return; queued = true; setTimeout(() => { queued = false; paint(); }, 120); }, { passive: true });
+  let lastY = scrollY, hid = false;
+  addEventListener("scroll", () => {
+    const b = document.querySelector(".kit-back"); if (!b) return;
+    const y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80;
+    const hide = y > 120 && y > lastY + 2 && !end, show = y < lastY - 6 || y < 120 || end;
+    if (hide && !hid) { b.classList.add("kit-hide"); hid = true; } else if (show && hid) { b.classList.remove("kit-hide"); hid = false; }
+    lastY = y;
+  }, { passive: true });
+}
+
 export function smooth() {
-  if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  if (reduce || !window.Lenis) return null;
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    // the mobile address bar showing/hiding resizes the window; re-measuring every trigger then makes the page jump
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
+  if (reduce || touch || !window.Lenis) return null;
   lenis = new Lenis({ lerp: .09, smoothWheel: true });
   if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
   if (window.gsap) { gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
@@ -25,6 +65,7 @@ export function smooth() {
 
 // eased value store: set .t (targets), read .v (shown); call step(dt) each frame
 export function eased(init, speed = 6) {
+  if (touch) speed *= 2.2;   // touch: follow the finger closely instead of trailing ~0.3s behind it
   const t = { ...init }, v = { ...init };
   return { t, v, step(dt) { const k = 1 - Math.exp(-dt * speed); for (const key in t) v[key] += (t[key] - v[key]) * k; }, snap() { Object.assign(v, t); } };
 }

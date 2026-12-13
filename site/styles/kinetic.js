@@ -1,4 +1,4 @@
-import { esc, G, reduce, revealOf, revealFit } from "./_shared.js";
+import { esc, G, reduce, revealOf, revealFit, scrubK, touch } from "./_shared.js";
 
 export function mount(stage, { me, clients, projects, demos, experience, skills }) {
   const letters = s => [...s].map(c => `<span>${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
@@ -32,14 +32,14 @@ export function mount(stage, { me, clients, projects, demos, experience, skills 
     scrollTrigger: { trigger: ".style-kinetic .hero", start: "top top", end: "bottom top", scrub: true } }));
   // marquee bands move with scroll direction/speed
   stage.querySelectorAll(".band .tr").forEach((t, i) => gsap.to(t, { xPercent: i ? 30 : -30, ease: "none",
-    scrollTrigger: { trigger: t, start: "top bottom", end: "bottom top", scrub: .6 } }));
+    scrollTrigger: { trigger: t, start: "top bottom", end: "bottom top", scrub: scrubK(.6) } }));
   // list rows slide in from alternating sides
   stage.querySelectorAll(".list > *").forEach((r, i) => gsap.from(r.querySelector(".n"), { xPercent: r.classList.contains("flip") ? 30 : -30, opacity: 0, ease: "power3.out",
-    scrollTrigger: { trigger: r, start: "top 95%", end: "top 65%", scrub: .8 } }));
+    scrollTrigger: { trigger: r, start: "top 95%", end: "top 65%", scrub: scrubK(.8) } }));
   // pinned stat words swap with letters flipping
   const words4 = [...stage.querySelectorAll(".pin .stack > div")];
   gsap.set(words4.slice(1).flatMap(w => [...w.children]), { yPercent: 110 });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: ".style-kinetic .pin", start: "top top", end: "+=" + innerHeight * 2.5, pin: true, scrub: .8 } });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: ".style-kinetic .pin", start: "top top", end: "+=" + innerHeight * (touch ? 1.6 : 2.5), pin: true, anticipatePin: 1, scrub: touch ? .2 : .8 } });
   words4.forEach((w, i) => { if (i === 0) return;
     tl.to(words4[i - 1].children, { yPercent: -110, stagger: .03, ease: "power2.in" }).to(w.children, { yPercent: 0, stagger: .03, ease: "power2.out" }, "<.15"); });
   // about text lights up word by word

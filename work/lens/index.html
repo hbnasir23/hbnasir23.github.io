@@ -76,7 +76,7 @@
   <div class="top"><span class="rec">REC</span><span class="frame">00:00:00:00</span><span>4K · 24P</span></div>
   <div class="bot"><span>ISO <b class="iso">200</b></span><span><b class="ap">f/1.8</b></span><span><b class="sh">1/250</b></span><span>35 mm</span><span class="bat">▮▮▮▯ 76%</span></div></div>
 <div class="focus" aria-hidden="true"></div>
-<header><b>Lumen</b></header>
+<header class="kit-noscrim"><b>Lumen</b></header>
 <div class="intro"><div><h1>See it <em>first.</em></h1><p>Scroll to walk the gallery · every frame shot on the Lumen X1</p></div></div>
 <div class="caption" aria-live="polite"><span class="n"></span><h2></h2><p></p></div>
 <div class="spacer" aria-hidden="true"></div>
@@ -137,7 +137,7 @@ function paint([, sky, ground, sun], seed) {
 // ---------- gallery corridor ----------
 const cv = document.getElementById("gl");
 const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0b0b); scene.fog = new THREE.Fog(0x0b0b0b, 6, 26);
 const cam = new THREE.PerspectiveCamera(50, 1, .1, 100);
 scene.add(new THREE.AmbientLight(0xffffff, .25));

@@ -1,4 +1,4 @@
-import { esc, thumb, link, G, reduce, revealOf } from "./_shared.js";
+import { esc, thumb, link, G, reduce, revealOf, touch } from "./_shared.js";
 
 export function mount(stage, { me, clients, projects, demos, experience, awards, skills, services }) {
   const card = (it, w) => link(it, `
@@ -43,7 +43,7 @@ export function mount(stage, { me, clients, projects, demos, experience, awards,
   if (gsap && !reduce()) {
     gsap.from(stage.querySelectorAll(".hero, .photo, .stat"), { y: 40, opacity: 0, duration: .9, ease: "power3.out", stagger: .06 });
     stage.querySelectorAll(".sec, .t:not(.hero):not(.photo):not(.stat), .demos .d").forEach(el =>
-      gsap.from(el, { y: 50, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } }));
+      gsap.from(el, { y: touch ? 24 : 50, opacity: 0, duration: touch ? .5 : .8, ease: "power3.out", scrollTrigger: { trigger: el, start: touch ? "top 102%" : "top 90%" } }));
   }
   return () => {};
 }

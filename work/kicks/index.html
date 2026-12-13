@@ -81,7 +81,9 @@
 import * as THREE from "three";
 import { smooth, loop, credit, ready, reduce, mobile, clamp, lerp } from "../kit/kit.js";
 const lenis = smooth(); credit("Kicks Grid"); ready();
-const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k));
+// touch: the finger moves the page instantly, so eased effects run ~2x faster to keep up with it
+const TK = matchMedia("(hover:none) and (pointer:coarse)").matches ? 2 : 1;
+const ease = (v, t, dt, k) => v + (t - v) * (1 - Math.exp(-dt * k * TK));
 
 // ---------- the catalogue ----------
 const CATS = ["Runner", "Court", "Trail"];
@@ -125,7 +127,7 @@ function drawShoe(g, W, H, s) {
 // ---------- three ----------
 const canvas = document.querySelector("canvas.gl");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x111111);
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); renderer.setClearColor(0x111111);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 200);
 const wall = new THREE.Group(); scene.add(wall);
 const CW = 1.6, CH = 2, GAP = .22;
