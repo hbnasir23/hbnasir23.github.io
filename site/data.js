@@ -94,7 +94,7 @@ export const demos = [
 ];
 
 export const experience = [
-  { when: "Jul 2026 – now", role: "Associate Software Engineer", org: "Inhouse Software", what: "PHP + Craft CMS backend, Vue.js frontend, async queue jobs." },
+  { when: "Jul 2026 – Aug 2026", role: "Associate Software Engineer", org: "Inhouse Software", what: "PHP + Craft CMS backend, Vue.js frontend, async queue jobs." },
   { when: "Dec 2025 – Jun 2026", role: "Backend Developer", org: "Pantoglasses", what: "Custom WordPress plugins in PHP for retail and B2B stores." },
   { when: "Sep 2025 – Jan 2026", role: "Web Developer Intern", org: "Techelix", what: "React CMS with MongoDB; Shopify and SEO work." },
   { when: "Earlier", role: "Website Developer & Manager", org: "HussainMustafa.com", what: "Site upkeep and SEO blogs on Flutter, Dart and Python." },
