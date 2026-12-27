@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Practice quiz</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#1d1b18;--mut:#6b655c;--acc:#b4451f;--card:#fffdf8;--line:#e3ddd1;--ok:#1f7a45;--okb:#e3f3e8;--bad:#b3261e;--badb:#fbe6e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+.sub a{color:var(--acc)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:10px 16px;margin:0 -16px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;font:inherit;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button small{opacity:.75;margin-left:4px}
+.score{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;font-weight:700}
+.score button{font:inherit;font-size:14px;background:none;border:1px solid var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.q h3{font-size:16px;margin:0 0 10px;line-height:1.45}
+.q h3 span{color:var(--mut);font-weight:600;margin-right:4px}
+pre{background:#1d1b18;color:#f3eee4;padding:10px;border-radius:8px;overflow-x:auto;font-size:14px;margin:0 0 10px}
+code{font-family:ui-monospace,Consolas,monospace}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:7px 0;min-height:46px;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.why{display:none;margin-top:8px;font-size:15px;padding:10px 12px;border-radius:8px;background:#f1ece2}
+.q.done .why{display:block}
+.final{display:none;text-align:center;background:var(--ink);color:#fff;border-radius:12px;padding:18px;margin:18px 0}
+.final.show{display:block}
+.final b{font-size:30px;display:block}
+.final button{margin-top:10px;font:inherit;background:#fff;color:var(--ink);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+</style></head><body><main>
+<h1>Practice quiz</h1>
+<p class="sub">4 quizzes × 10 MCQs. Tap an answer to see right or wrong instantly. <a href="./">← back to notes</a></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="score"><span id="sc">Score: 0 / 0</span><button id="retry" type="button">Retry this quiz</button></div>
+<div id="qs"></div>
+<div class="final" id="final"><span>Your score</span><b id="fs"></b><span id="fm"></span><br><button type="button" id="next">Next quiz →</button></div>
+</main>
+<script>
+const Q = {
+"OOP": [
+ ["Which concept hides data with <code>private</code> and gives access only through functions?",["Encapsulation","Abstraction","Inheritance","Polymorphism"],"Encapsulation = a capsule: data locked inside with private, reached through public functions."],
+ ["A class with at least one pure virtual function (<code>= 0</code>) is called:",["Abstract class","Friend class","Static class","Derived class"],"Pure virtual makes it abstract: you can't create objects of it directly. That's abstraction."],
+ ["Same function name, <b>different parameters</b>, in the same class:",["Overloading","Overriding","Inheritance","Encapsulation"],"Different parameters = overLOADing (compile-time polymorphism)."],
+ ["A child class redefines a parent function with the <b>same name and same parameters</b>:",["Overriding","Overloading","Abstraction","Composition"],"The child rides over the parent = overriding (runtime polymorphism, with virtual)."],
+ ["What is the return type of a constructor?",["It has no return type","void","int","The class type"],"A constructor has the same name as the class and no return type at all, not even void."],
+ ["Which is the correct destructor for class <code>Box</code>?",["~Box()","Box~()","delete Box()","!Box()"],"A destructor is ~ClassName() and runs when the object is destroyed."],
+ ["Default access of members in a C++ <code>class</code>:",["private","public","protected","friend"],"A class is private by default; a struct is public by default."],
+ ["A <code>static</code> data member belongs to:",["The class, shared by all objects","Each object separately","Only the first object","Only child classes"],"static = one copy for the whole class, e.g. a counter of objects."],
+ ["The <code>this</code> pointer points to:",["The current object","The parent class","The first object created","The main function"],"this-&gt;name means 'the name of THIS object'."],
+ ["<pre><code>class Animal { public: void sound(){ cout&lt;&lt;\"...\"; } };\nclass Cat : public Animal { public: void sound(){ cout&lt;&lt;\"meow\"; } };\nAnimal* a = new Cat(); a-&gt;sound();</code></pre>Output? (note: NO virtual)",["...","meow","Error","Nothing"],"Without virtual, the pointer type (Animal) decides, so it prints \"...\". Add virtual and it prints meow."]
+],
+"DSA": [
+ ["A queue works as:",["FIFO (first in, first out)","LIFO (last in, first out)","Random order","Sorted order"],"Queue = a line at the bank: the first one in is the first served."],
+ ["Time to access <code>arr[i]</code> in an array:",["O(1)","O(n)","O(log n)","O(n²)"],"Arrays sit side by side in memory, so jumping to any index is instant."],
+ ["Binary search only works when the array is:",["Sorted","Unsorted","A linked list","Empty"],"It throws away half each step by comparing with the middle, which needs sorted data."],
+ ["Merge sort time complexity:",["O(n log n) always","O(n²) always","O(n)","O(log n)"],"Split in halves (log n levels), merge each level (n), so O(n log n), even in the worst case."],
+ ["Quick sort WORST case:",["O(n²)","O(n log n)","O(n)","O(1)"],"Average O(n log n), but a bad pivot every time (e.g. already sorted) gives O(n²)."],
+ ["Inorder traversal (Left, Root, Right) of a BST gives:",["Sorted order","Reverse order","Random order","Only leaves"],"BST: left &lt; root &lt; right, so visiting L-Root-R reads them smallest to largest."],
+ ["BFS (Breadth First Search) uses which structure?",["Queue","Stack","Heap","Hash map"],"BFS goes level by level, using a queue. DFS goes deep, using a stack or recursion."],
+ ["Which structure is best for an \"Undo\" feature?",["Stack","Queue","Array","Graph"],"Undo removes the LAST action first = LIFO = stack."],
+ ["Time to reach the k-th element of a linked list:",["O(n)","O(1)","O(log n)","O(n²)"],"No index: you must walk node by node from the head."],
+ ["A recursive function with no base case causes:",["Stack overflow","Faster code","Compile error always","Infinite output only"],"It keeps calling itself until the call stack runs out of memory."]
+],
+"Output + SQL": [
+ ["<pre><code>int x = 5;\ncout &lt;&lt; x++ &lt;&lt; \" \" &lt;&lt; x;</code></pre>",["5 6","6 6","5 5","6 5"],"x++ uses 5 first, then x becomes 6, so \"5 6\"."],
+ ["<pre><code>int x = 5;\ncout &lt;&lt; ++x;</code></pre>",["6","5","56","Error"],"++x adds first, then uses it, so 6."],
+ ["<pre><code>cout &lt;&lt; 5 / 2;</code></pre>",["2","2.5","3","1"],"Both are int, so integer division drops the decimal: 2."],
+ ["<pre><code>cout &lt;&lt; 7 % 3;</code></pre>",["1","2","0","3"],"% is the remainder: 7 = 3×2 + 1."],
+ ["How many times does <code>for(int i=0; i&lt;5; i++)</code> run?",["5","4","6","Infinite"],"i = 0,1,2,3,4 → 5 times."],
+ ["A primary key must be:",["Unique and not NULL","Unique but can be NULL","Repeated","A foreign key"],"The primary key is the row's unique ID: no repeats, no NULL."],
+ ["A foreign key:",["Points to another table's primary key","Is always unique","Deletes rows","Sorts the table"],"It links tables, e.g. students.dept_id → departments.id."],
+ ["Show departments with MORE than 5 students:",["GROUP BY dept HAVING COUNT(*) &gt; 5","WHERE COUNT(*) &gt; 5","ORDER BY COUNT(*) &gt; 5","WHERE dept &gt; 5"],"COUNT/SUM/AVG in the condition → HAVING (after GROUP BY). WHERE can't use COUNT."],
+ ["INNER JOIN returns:",["Only rows that match in both tables","All rows from the left table","All rows from both tables","Only unmatched rows"],"INNER = matches only. LEFT = all of the left plus matches."],
+ ["Which command deletes the WHOLE table (structure + data)?",["DROP","DELETE","TRUNCATE","REMOVE"],"DELETE = rows (WHERE allowed), TRUNCATE = all rows (the table stays), DROP = the table itself is gone."]
+],
+"DB + AI + VIDIZMO": [
+ ["1NF (First Normal Form) means:",["Each cell holds one single value","No primary key","All tables are joined","Data is sorted"],"No lists like \"math, physics\" in one cell."],
+ ["An index in a database:",["Makes searching faster (writes a bit slower)","Deletes duplicate rows","Encrypts data","Backs up the table"],"Like a book's index: it jumps straight to the data."],
+ ["In ACID, Atomicity means:",["All or nothing","Data is encrypted","Fast queries","Only one user"],"A bank transfer: the money leaves A AND reaches B, or neither happens."],
+ ["Training a model on X-rays labelled \"pneumonia / normal\" is:",["Supervised learning","Unsupervised learning","Reinforcement learning","Clustering"],"Labels = supervised. That's PneumoScan."],
+ ["K-Means clustering (grouping customers with no labels) is:",["Unsupervised learning","Supervised learning","Regression","Reinforcement learning"],"No labels, the model finds the groups itself = unsupervised."],
+ ["99% on training data, 60% on new data =",["Overfitting","Underfitting","Good model","Regression"],"It memorised the training data, like a student who memorised past papers."],
+ ["\"Of all patients who REALLY have the disease, how many did we catch?\"",["Recall (sensitivity)","Precision","Accuracy","F1 score"],"REALLY have it → recall. PneumoScan's 97.8% is recall/sensitivity. \"Of those we PREDICTED\" → precision."],
+ ["Best neural network type for images/video:",["CNN","Linear regression","K-Means","Decision table"],"Convolutional networks find edges → shapes → objects. Used for X-rays and object detection."],
+ ["RAG (Retrieval-Augmented Generation) means:",["Search your documents, then the LLM answers using them","Train a new model from scratch","Compress videos","Delete wrong answers"],"Retrieve relevant parts, give them to the LLM, and it answers with citations. VIDIZMO's core."],
+ ["VIDIZMO's biggest selling point:",["Runs on the customer's own servers, even with no internet","Free for everyone","Only works on mobile","Social media for videos"],"On-premises / air-gapped: sensitive police and hospital data never leaves."]
+]};
+const names = Object.keys(Q);
+let cur = 0, state = {};
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const best = n => localStorage.getItem('qbest_' + n);
+function tabs() {
+  $('#tabs').innerHTML = names.map((n, i) => `<button role="tab" aria-selected="${i === cur}" data-i="${i}">Quiz ${i + 1}: ${n}${best(n) !== null ? `<small>best ${best(n)}/10</small>` : ''}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
+}
+function render() {
+  tabs();
+  const n = names[cur]; state = { right: 0, done: 0 };
+  $('#final').classList.remove('show');
+  $('#qs').innerHTML = Q[n].map(([q, opts, why], i) => `<div class="q" data-q="${i}"><h3><span>${i + 1}.</span>${q}</h3>${shuffle(opts).map(o => `<button class="opt" type="button" data-ok="${o === opts[0]}">${o}</button>`).join('')}<div class="why">${why}</div></div>`).join('');
+  $('#qs').querySelectorAll('.q').forEach(box => box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (box.classList.contains('done')) return;
+    box.classList.add('done'); state.done++;
+    const ok = b.dataset.ok === 'true'; if (ok) state.right++;
+    box.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.ok === 'true') o.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    upd();
+  }));
+  upd(); scrollTo({ top: 0 });
+}
+function upd() {
+  $('#sc').textContent = `Score: ${state.right} / ${state.done}`;
+  if (state.done === 10) {
+    const n = names[cur], b = best(n);
+    if (b === null || state.right > +b) localStorage.setItem('qbest_' + n, state.right);
+    $('#fs').textContent = `${state.right} / 10`;
+    $('#fm').textContent = state.right >= 9 ? 'Excellent, ready.' : state.right >= 7 ? 'Good. Read the red ones again.' : 'Read that section in the notes, then retry.';
+    $('#next').textContent = cur < names.length - 1 ? 'Next quiz →' : 'Back to Quiz 1';
+    $('#final').classList.add('show'); tabs();
+  }
+}
+$('#retry').onclick = render;
+$('#next').onclick = () => { cur = (cur + 1) % names.length; render(); };
+render();
+</script>
+</body></html>
