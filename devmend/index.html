@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 .hero{padding:72px 0 0;border-bottom:1px solid var(--ink)}
 .hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end}
 .hero h1{font:800 clamp(46px,7.4vw,112px)/.92 var(--disp);letter-spacing:-.045em;margin:18px 0 28px}
-.hero h1 .swap{display:inline-block;white-space:nowrap;position:relative;color:var(--hot)}
+.hero h1 .swap{display:block;white-space:nowrap;position:relative;color:var(--hot)}
 .hero h1 .old{position:relative;color:var(--ink3)}
 .hero h1 .old::after{content:"";position:absolute;left:-2%;top:52%;height:.09em;width:0;background:var(--ink);transition:width .45s cubic-bezier(.7,0,.2,1)}
 .hero h1 .old.cut::after{width:104%}
@@ -201,7 +201,7 @@ footer a{color:#cfcbc1}
   <div class="wrap hero-grid">
     <div>
       <span class="tag">Devmend · small website repairs</span>
-      <h1>Your site is <span class="swap"><span class="old" id="word">slow</span>.</span><br>We fix that.</h1>
+      <h1>Your site is <span class="swap"><span class="old" id="word">slow</span>.</span>We fix that.</h1>
       <p class="lead">Slow pages, broken layouts, <b>"Not secure"</b> warnings, forms that don't send. Small fixed price, agreed first. <b>You pay after you've seen it working.</b></p>
       <div class="cta">
         <a href="#contact" class="btn">Check my site for free →</a>
