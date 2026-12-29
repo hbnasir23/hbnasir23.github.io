@@ -1,386 +1,369 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevMend | Website fixes, apps &amp; automation</title>
-    <meta name="description"
-        content="DevMend fixes slow and broken websites, builds new sites and mobile apps, and automates repetitive work for small businesses. Fixed prices, pay once you've seen the result.">
-    <meta property="og:title" content="DevMend | Website fixes, apps & automation">
-    <meta property="og:description" content="Slow or broken website? We fix it. Fixed prices, pay once you've seen the result.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f3d3a'/><path d='M9 10h6a6 6 0 0 1 0 12H9z' fill='none' stroke='%23e9b44c' stroke-width='3'/></svg>">
-    <style>
-        :root {
-            --bg: #f7f4ec;
-            --surface: #ffffff;
-            --ink: #102422;
-            --ink-2: #4b5b59;
-            --ink-3: #7d8a88;
-            --line: #e3ddd0;
-            --brand: #0f3d3a;
-            --brand-2: #175c56;
-            --accent: #e9b44c;
-            --accent-soft: #f7e7c2;
-            --band: #0f3d3a;
-            --radius: 16px;
-            --max: 1100px;
-            color-scheme: light;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devmend | Small website fixes from $10</title>
+<meta name="description" content="Devmend fixes slow, broken and 'Not secure' websites for small businesses. Small fixed prices from $10, and you pay after you've seen it working.">
+<meta property="og:title" content="Devmend | Small website fixes from $10">
+<meta property="og:description" content="Slow, broken or 'Not secure' website? Fixed price from $10, pay after it works.">
+<meta property="og:image" content="https://hbnasir23.github.io/images/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23121212'/><path d='M9 9h6a7 7 0 0 1 0 14H9z' fill='none' stroke='%23ff4d00' stroke-width='3.2'/></svg>">
+<style>
+:root{--paper:#efece4;--card:#f8f6f1;--ink:#121212;--ink2:#4a4842;--ink3:#7a776e;--line:#d6d1c4;--hot:#ff4d00;--ok:#1f7a4d;--max:1240px;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--text:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.tag{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0d1716;
-                --surface: #13201f;
-                --ink: #eef3f2;
-                --ink-2: #b2c0be;
-                --ink-3: #82918f;
-                --line: #23312f;
-                --brand: #e9b44c;
-                --brand-2: #f0c66e;
-                --accent: #e9b44c;
-                --accent-soft: #2c2716;
-                --band: #163a36;
-                color-scheme: dark;
-            }
-        }
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--ink)}
+.nav .wrap{height:62px;display:flex;align-items:center;gap:32px}
+.logo{font:800 22px/1 var(--disp);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;background:var(--hot);border-radius:50%;display:inline-block}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--ink2)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;background:var(--ink);color:var(--paper);font:600 15px var(--text);text-decoration:none;border:1px solid var(--ink);border-radius:0;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-        body { background: var(--bg); color: var(--ink); font: 16px/1.65 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-        a { color: inherit; }
-        h1, h2, h3, .logo { font-family: "Sora", "Inter", sans-serif; letter-spacing: -.02em; line-height: 1.15; }
-        .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-        section { padding: 96px 0; }
-        .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-2); margin-bottom: 12px; }
-        .head { max-width: 620px; margin-bottom: 48px; }
-        .head h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 12px; }
-        .head p { color: var(--ink-2); font-size: 18px; }
+/* hero */
+.hero{padding:72px 0 0;border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end}
+.hero h1{font:800 clamp(46px,7.4vw,112px)/.92 var(--disp);letter-spacing:-.045em;margin:18px 0 28px}
+.hero h1 .swap{display:inline-block;white-space:nowrap;position:relative;color:var(--hot)}
+.hero h1 .old{position:relative;color:var(--ink3)}
+.hero h1 .old::after{content:"";position:absolute;left:-2%;top:52%;height:.09em;width:0;background:var(--ink);transition:width .45s cubic-bezier(.7,0,.2,1)}
+.hero h1 .old.cut::after{width:104%}
+.lead{font-size:20px;color:var(--ink2);max-width:560px;margin-bottom:30px}
+.lead b{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
 
-        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease; }
-        .btn:hover { transform: translateY(-1px); }
-        .btn-main { background: var(--brand); color: var(--bg); }
-        .btn-accent { background: var(--accent); color: #102422; }
-        .btn-ghost { border-color: var(--line); background: var(--surface); }
+/* ticket */
+.ticket{background:var(--card);border:1px solid var(--ink);margin-bottom:-1px;position:relative}
+.ticket::before{content:"";position:absolute;left:-1px;right:-1px;top:-9px;height:9px;background:radial-gradient(circle at 6px 9px,transparent 5px,var(--ink) 5px 6px,transparent 6px) 0 0/16px 9px repeat-x}
+.t-head{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px dashed var(--line)}
+.t-body{padding:16px 18px 6px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13.5px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.row.on{opacity:1;transform:none}
+.row .bad{color:var(--hot);font-weight:600}
+.row .good{color:var(--ok);font-weight:600}
+.t-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--ink);color:var(--paper)}
+.t-foot b{font:700 26px var(--disp)}
+.t-note{padding:10px 18px;font-size:12px;color:var(--ink3);font-family:var(--mono);border-top:1px dashed var(--line)}
 
-        /* Nav */
-        .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-        .nav .wrap { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-        .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
-        .logo-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--band); display: grid; place-items: center; }
-        .logo-mark svg { width: 18px; height: 18px; }
-        .nav-links { display: flex; gap: 28px; }
-        .nav-links a { text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 15px; }
-        .nav-links a:hover { color: var(--ink); }
-        .nav .btn { padding: 10px 18px; font-size: 14px; }
+/* strip */
+.strip{border-bottom:1px solid var(--ink);overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--paper)}
+.strip div{display:inline-block;padding:14px 0;animation:run 38s linear infinite;font:600 15px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.strip span{margin:0 28px}.strip span i{color:var(--hot);font-style:normal;margin-right:28px}
+@keyframes run{to{transform:translateX(-50%)}}
 
-        /* Hero */
-        .hero { padding: 88px 0 80px; }
-        .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
-        .pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); font-size: 14px; font-weight: 500; margin-bottom: 22px; }
-        .hero h1 { font-size: clamp(38px, 5.4vw, 62px); margin-bottom: 22px; }
-        .hero h1 span { color: var(--brand-2); }
-        .hero p { font-size: 19px; color: var(--ink-2); max-width: 540px; margin-bottom: 32px; }
-        .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+section{padding:110px 0;border-bottom:1px solid var(--ink)}
+.sec-head{display:grid;grid-template-columns:6fr 6fr;gap:56px;margin-bottom:56px;align-items:end}
+.sec-head h2{font:800 clamp(40px,5.6vw,80px)/.95 var(--disp);letter-spacing:-.04em}
+.sec-head p{color:var(--ink2);font-size:19px;max-width:620px}
 
-        .check-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; box-shadow: 0 10px 40px rgba(16, 36, 34, .08); }
-        .check-card h3 { font-size: 20px; margin-bottom: 6px; }
-        .check-card > p { color: var(--ink-2); font-size: 15px; margin-bottom: 18px; }
-        .meter { display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; font-size: 14px; margin-bottom: 18px; }
-        .bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
-        .bar i { display: block; height: 100%; border-radius: 99px; }
-        .meter b { font-family: "Sora", sans-serif; }
-        .check-card form { display: flex; gap: 8px; }
-        .check-card input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-        .check-card input:focus { outline: 2px solid var(--accent); border-color: transparent; }
-        .check-card small { display: block; color: var(--ink-3); margin-top: 10px; font-size: 13px; }
+/* rate card */
+.rates{border-top:1px solid var(--ink)}
+.rate{display:grid;grid-template-columns:70px 1fr 2fr 150px;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .25s}
+.rate:hover{background:var(--card);padding-left:14px;padding-right:14px}
+.rate h3{font:700 26px/1.1 var(--disp);letter-spacing:-.02em}
+.rate p{color:var(--ink2);font-size:16px}
+.rate .price{font:800 34px/1 var(--disp);text-align:right;letter-spacing:-.03em}
+.rate .price small{display:block;font:400 12px var(--mono);color:var(--ink3);letter-spacing:.04em;margin-top:6px;text-transform:uppercase}
+.rates-note{margin-top:22px;color:var(--ink3);font-size:15px}
 
-        /* Promise strip */
-        .promise { background: var(--band); color: #f7f4ec; padding: 26px 0; }
-        .promise ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; }
-        .promise li { display: flex; align-items: center; gap: 10px; font-weight: 500; }
-        .promise i { color: var(--accent); }
+/* demos */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px;min-height:40px;background:transparent;border:1px solid var(--ink);cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true],.filters button:hover{background:var(--ink);color:var(--paper)}
+.demos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.demo{background:var(--paper);text-decoration:none;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.demo .img{aspect-ratio:4/3;overflow:hidden;background:var(--line)}
+.demo img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.demo:hover img{transform:scale(1.05)}
+.demo .meta{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.demo h3{font:700 18px/1.2 var(--disp);letter-spacing:-.01em}
+.demo .fx{font:400 12px var(--mono);color:var(--ink3);margin-top:3px}
+.demo .go{font:600 18px var(--mono);transition:transform .25s,color .25s}
+.demo:hover .go{transform:translate(3px,-3px);color:var(--hot)}
+.demo[hidden]{display:none}
 
-        /* Services */
-        .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        .svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; display: flex; flex-direction: column; }
-        .svc .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 18px; color: var(--ink); }
-        .svc h3 { font-size: 19px; margin-bottom: 8px; }
-        .svc p { color: var(--ink-2); font-size: 15px; flex: 1; margin-bottom: 16px; }
-        .svc .price { border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; color: var(--ink-3); }
-        .svc .price b { color: var(--ink); font-family: "Sora", sans-serif; font-size: 18px; }
+/* real work */
+.real{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.job{text-decoration:none;display:block}
+.job .img{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--ink);background:var(--card)}
+.job img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.job:hover img{transform:scale(1.04)}
+.job h3{font:700 22px var(--disp);margin:16px 0 4px;letter-spacing:-.02em}
+.job p{color:var(--ink2);font-size:15.5px}
+.job .tag{display:block;margin-top:8px}
 
-        /* Work */
-        .work { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .proj { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
-        .proj img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
-        .proj div { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-        .proj h3 { font-size: 18px; margin-bottom: 6px; }
-        .proj p { color: var(--ink-2); font-size: 15px; flex: 1; margin-bottom: 14px; }
-        .proj a { font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
-        .more { margin-top: 22px; color: var(--ink-2); }
-        .more a { font-weight: 600; }
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.step{padding:30px 26px 10px 0;border-right:1px solid var(--line);margin-right:26px}
+.step:last-child{border-right:0;margin-right:0}
+.step b{font:800 64px/1 var(--disp);color:var(--hot);display:block;margin-bottom:16px;letter-spacing:-.04em}
+.step h3{font:700 22px var(--disp);margin-bottom:8px}
+.step p{color:var(--ink2);font-size:16px}
 
-        /* Process */
-        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
-        .step { border-top: 2px solid var(--brand); padding-top: 20px; }
-        .step::before { counter-increment: s; content: "0" counter(s); font-family: "Sora", sans-serif; font-weight: 700; color: var(--accent); }
-        .step h3 { font-size: 19px; margin: 8px 0; }
-        .step p { color: var(--ink-2); font-size: 15px; }
+/* about */
+.about{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);border:1px solid var(--ink)}
+.about h2{font:800 clamp(36px,4.6vw,64px)/1 var(--disp);letter-spacing:-.04em;margin:14px 0 24px}
+.about p{font-size:19px;color:var(--ink2);margin-bottom:16px;max-width:680px}
 
-        /* About */
-        .about .wrap { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
-        .about img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 6px solid var(--surface); box-shadow: 0 10px 30px rgba(0, 0, 0, .1); }
-        .about h2 { font-size: 30px; margin-bottom: 12px; }
-        .about p { color: var(--ink-2); margin-bottom: 10px; max-width: 640px; }
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border-bottom:0}
+.contact .sec-head p{color:#b9b5ab}
+.contact .tag{color:#8f8b81}
+.c-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px}
+.mail{font:700 clamp(22px,2.6vw,34px) var(--disp);color:var(--hot);text-decoration:none;word-break:break-all;letter-spacing:-.02em}
+.mail:hover{text-decoration:underline}
+.c-list{list-style:none;margin-top:30px}
+.c-list li{padding:12px 0;border-top:1px solid #333;font-size:16px;color:#cfcbc1}
+form .f{margin-bottom:16px}
+form label{display:block;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#8f8b81;margin-bottom:6px}
+form input,form select,form textarea{width:100%;font:16px var(--text);padding:14px;background:#1c1c1c;color:var(--paper);border:1px solid #3a3a3a;border-radius:0}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--hot);outline:none}
+form textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact .btn{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.contact .btn:hover{background:var(--paper);border-color:var(--paper)}
+footer{background:var(--ink);color:#8f8b81;border-top:1px solid #333}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;font:13px var(--mono);flex-wrap:wrap}
+footer a{color:#cfcbc1}
 
-        /* Contact */
-        .contact { background: var(--band); color: #f7f4ec; }
-        .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-        .contact .eyebrow { color: var(--accent); }
-        .contact h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 14px; }
-        .contact .lead { color: #c9d6d3; font-size: 18px; margin-bottom: 26px; }
-        .mail { display: inline-flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 3px; }
-        .contact form { background: #f7f4ec; color: #102422; border-radius: 20px; padding: 28px; }
-        .field { margin-bottom: 14px; }
-        .field label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
-        .field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 10px; border: 1px solid #e3ddd0; background: #fff; color: #102422; }
-        .field textarea { min-height: 110px; resize: vertical; }
-        .contact form .btn { width: 100%; justify-content: center; background: #0f3d3a; color: #f7f4ec; }
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
-        footer { padding: 28px 0; font-size: 14px; color: var(--ink-3); }
-        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-        footer a { text-decoration: none; }
-
-        @media (max-width: 980px) {
-            .grid4 { grid-template-columns: repeat(2, 1fr); }
-            .grid3 { grid-template-columns: 1fr 1fr; }
-            .steps { grid-template-columns: 1fr 1fr; }
-            .hero .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
-        }
-        @media (max-width: 680px) {
-            section { padding: 72px 0; }
-            .wrap { padding: 0 16px; }
-            .nav-links { display: none; }
-            .hero { padding: 48px 0 56px; }
-            .grid4, .grid3, .steps { grid-template-columns: 1fr; }
-            .about .wrap { grid-template-columns: 1fr; text-align: left; }
-            .about img { width: 140px; height: 140px; }
-            .check-card form { flex-direction: column; }
-            .promise ul { flex-direction: column; }
-        }
-    </style>
+@media (max-width:1000px){
+ .hero-grid,.sec-head,.about,.c-grid{grid-template-columns:1fr;gap:32px}
+ .ticket{margin-bottom:40px}
+ .demos{grid-template-columns:repeat(2,1fr)}
+ .real{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .step{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}
+ .rate{grid-template-columns:1fr auto;gap:6px 18px}
+ .rate .n{display:none}
+ .rate p{grid-column:1/-1;order:3}
+ .about img{max-width:340px}
+}
+@media (max-width:640px){
+ .wrap{padding:0 16px}
+ .nav nav{display:none}
+ .nav .btn{margin-left:auto;padding:0 16px}
+ section{padding:72px 0}
+ .hero{padding-top:44px}
+ .lead{font-size:18px}
+ .demos{grid-template-columns:1fr 1fr}
+ .demo .meta{padding:10px 10px 12px}
+ .demo h3{font-size:15px}
+ .demo .fx{font-size:11px}
+ .demo .go{display:none}
+ .real,.steps{grid-template-columns:1fr}
+ .rate h3{font-size:21px}.rate .price{font-size:28px}
+ .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important}
+ .reveal,.row{opacity:1;transform:none}
+}
+</style>
 </head>
-
 <body>
-    <header class="nav">
-        <div class="wrap">
-            <a href="#" class="logo">
-                <span class="logo-mark"><svg viewBox="0 0 18 18"><path d="M4 3h5a6 6 0 0 1 0 12H4z" fill="none" stroke="#e9b44c" stroke-width="2.4"/></svg></span>
-                DevMend
-            </a>
-            <nav class="nav-links">
-                <a href="#services">Services</a>
-                <a href="#work">Work</a>
-                <a href="#process">How it works</a>
-                <a href="#about">About</a>
-                <a href="receptionist/">AI receptionist</a>
-            </nav>
-            <a href="#contact" class="btn btn-main">Get a free check</a>
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><i></i>devmend</a>
+    <nav aria-label="Main">
+      <a href="#fixes">Prices</a>
+      <a href="#demos">Demos</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="receptionist/">AI receptionist</a>
+    </nav>
+    <a href="#contact" class="btn">Free check</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Devmend · small website repairs</span>
+      <h1>Your site is <span class="swap"><span class="old" id="word">slow</span>.</span><br>We fix that.</h1>
+      <p class="lead">Slow pages, broken layouts, <b>"Not secure"</b> warnings, forms that don't send. Small fixed price, agreed first. <b>You pay after you've seen it working.</b></p>
+      <div class="cta">
+        <a href="#contact" class="btn">Check my site for free →</a>
+        <a href="#fixes" class="btn line">See prices</a>
+      </div>
+    </div>
+    <aside class="ticket" aria-label="Example of a free check">
+      <div class="t-head"><span class="tag">Job ticket · example</span><span class="tag">your-shop.com</span></div>
+      <div class="t-body" id="rows">
+        <div class="row"><span>Main image shows on phone</span><span class="bad">9.4 s</span></div>
+        <div class="row"><span>hero-video.mp4</span><span class="bad">23.7 MB</span></div>
+        <div class="row"><span>Security certificate</span><span class="bad">expired</span></div>
+        <div class="row"><span>Contact form</span><span class="bad">not sending</span></div>
+        <div class="row"><span>After the fix: image on phone</span><span class="good">under 2.5 s</span></div>
+      </div>
+      <div class="t-foot"><span class="mono">Fixed price · pay after</span><b>$15</b></div>
+      <div class="t-note">This is what a free check looks like. We send yours within 24 hours.</div>
+    </aside>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+  <span><i>✕</i>Slow on phones</span><span><i>✕</i>"Not secure" warning</span><span><i>✕</i>Huge images &amp; videos</span><span><i>✕</i>Broken on mobile</span><span><i>✕</i>Forms not sending</span><span><i>✕</i>Plugin errors</span><span><i>✕</i>No website yet</span>
+  <span><i>✕</i>Slow on phones</span><span><i>✕</i>"Not secure" warning</span><span><i>✕</i>Huge images &amp; videos</span><span><i>✕</i>Broken on mobile</span><span><i>✕</i>Forms not sending</span><span><i>✕</i>Plugin errors</span><span><i>✕</i>No website yet</span>
+</div></div>
+
+<section id="fixes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="tag">Rate card</span><h2>Small jobs, small prices.</h2></div>
+      <p>Prices are in USD. We'll quote in your own currency and confirm the price before we touch anything. Works on WordPress, Shopify, Wix, Squarespace or custom code.</p>
+    </div>
+    <div class="rates">
+      <div class="rate reveal"><span class="mono n">01</span><h3>"Not secure" fix</h3><p>Renew or install the security certificate so browsers stop warning your visitors away.</p><div class="price">$10<small>pay after</small></div></div>
+      <div class="rate reveal"><span class="mono n">02</span><h3>Speed fix</h3><p>Shrink the huge images and videos, lazy-load the rest, clean up what slows the first screen on phones.</p><div class="price">$15<small>pay after</small></div></div>
+      <div class="rate reveal"><span class="mono n">03</span><h3>Broken thing fix</h3><p>A layout that breaks on phones, a form that doesn't send, a plugin error, a dead page or link.</p><div class="price">$10–20<small>pay after</small></div></div>
+      <div class="rate reveal"><span class="mono n">04</span><h3>One-page website</h3><p>No site yet? A fast, mobile-first page with your services, photos, map and contact buttons.</p><div class="price">$30<small>half before</small></div></div>
+      <div class="rate reveal"><span class="mono n">05</span><h3>Full website or redesign</h3><p>Multi-page site or a fresh design for the one you have, like the demos below.</p><div class="price">from $80<small>quoted first</small></div></div>
+      <div class="rate reveal"><span class="mono n">06</span><h3>Automation &amp; AI</h3><p>Python scripts, n8n workflows and chat assistants that take repetitive work off your week.</p><div class="price">from $25<small>quoted first</small></div></div>
+    </div>
+    <p class="rates-note">Not sure what's wrong? Send the link. The check is free and you're under no obligation.</p>
+  </div>
+</section>
+
+<section id="demos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="tag">Showroom · 30 demos</span><h2>What a new site could look like.</h2></div>
+      <p>Concept sites designed and built from scratch: shops, cafés, salons, products. Open any one, they're live and work on your phone. Fictional brands, real code.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter demos">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="shop">Shops</button>
+      <button aria-pressed="false" data-f="food">Food &amp; drink</button>
+      <button aria-pressed="false" data-f="beauty">Beauty</button>
+      <button aria-pressed="false" data-f="tech">Tech</button>
+      <button aria-pressed="false" data-f="place">Places &amp; events</button>
+    </div>
+    <div class="demos" id="demos-grid"></div>
+  </div>
+</section>
+
+<section id="real">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="tag">Real work</span><h2>Live sites and products.</h2></div>
+      <p>Client stores I've worked on and products I've built, all online right now.</p>
+    </div>
+    <div class="real">
+      <a class="job reveal" href="https://pantoglasses.com/" target="_blank" rel="noopener"><div class="img"><img src="../images/clients/pantoglasses-720.webp" alt="Pantoglasses eyewear store" loading="lazy"></div><h3>Pantoglasses ↗</h3><p>Eyewear store. Custom WordPress plugins in PHP, backend features and on-page SEO.</p><span class="tag">WordPress · WooCommerce</span></a>
+      <a class="job reveal" href="https://pantob2b.com/" target="_blank" rel="noopener"><div class="img"><img src="../images/clients/pantob2b-720.webp" alt="Panto B2B wholesale store" loading="lazy"></div><h3>Panto B2B ↗</h3><p>The wholesale side of Pantoglasses, with backend features for trade buyers.</p><span class="tag">WordPress · PHP</span></a>
+      <a class="job reveal" href="https://wonairah.com/" target="_blank" rel="noopener"><div class="img"><img src="../images/clients/wonairah-720.webp" alt="Wonairah cosmetics store" loading="lazy"></div><h3>Wonairah ↗</h3><p>Beauty store: Shopify theme customisation, page layouts and mobile polish.</p><span class="tag">Shopify · Liquid</span></a>
+      <a class="job reveal" href="https://sabaq-flame.vercel.app/" target="_blank" rel="noopener"><div class="img"><img src="../images/work/sabaq.webp" alt="Sabaq WhatsApp lesson bot" loading="lazy"></div><h3>Sabaq ↗</h3><p>A WhatsApp bot that sends short lessons and quizzes, with a web dashboard.</p><span class="tag">Node · Postgres · WhatsApp</span></a>
+      <a class="job reveal" href="https://seo-neuralyze-frontend.vercel.app/" target="_blank" rel="noopener"><div class="img"><img src="../images/work/seo-720.webp" alt="SEONeuralyze" loading="lazy"></div><h3>SEONeuralyze ↗</h3><p>Finds pages on a site that compete with each other on Google.</p><span class="tag">Python · React</span></a>
+      <a class="job reveal" href="https://pneumo-scan-theta.vercel.app/" target="_blank" rel="noopener"><div class="img"><img src="../images/work/pneumo-720.webp" alt="PneumoScan" loading="lazy"></div><h3>PneumoScan ↗</h3><p>AI that reads chest X-rays together with symptoms to flag pneumonia.</p><span class="tag">Python · React</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="tag">How it works</span><h2>Four steps. No risk.</h2></div>
+      <p>For small fixes you don't pay a thing until you've checked the result yourself.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>1</b><h3>Send the link</h3><p>Your website and a line about what bugs you. That's enough.</p></div>
+      <div class="step reveal"><b>2</b><h3>Free check</h3><p>Within 24 hours: what's wrong, how we'd fix it, and one fixed price.</p></div>
+      <div class="step reveal"><b>3</b><h3>We fix it</h3><p>Usually in 1–2 days, with a backup first so nothing is lost.</p></div>
+      <div class="step reveal"><b>4</b><h3>You check, then pay</h3><p>Open your site, see it working, then pay by bank transfer or PayPal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <img src="../images/haris-photo1.webp" alt="Haris Bin Nasir, the person behind Devmend" loading="lazy">
+    <div class="reveal">
+      <span class="tag">Who you'll talk to</span>
+      <h2>Hi, I'm Haris. Devmend is me.</h2>
+      <p>I'm a software engineer in Karachi, Pakistan. I work with PHP, WordPress, Shopify, React, Vue and Flutter, and I've built custom WooCommerce plugins for a live eyewear store.</p>
+      <p>I started Devmend for small businesses whose websites quietly lose them customers. You talk to me directly, the prices stay small, and you only pay for fixes that work.</p>
+      <p><a href="https://hbnasir23.github.io" style="font-weight:600">Full portfolio →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">Contact</span><h2>Send the link.</h2></div>
+      <p>Free check and a fixed price within 24 hours. Reply in any language, I'll use a translator.</p>
+    </div>
+    <div class="c-grid">
+      <div>
+        <a class="mail" href="mailto:devmend.studio@gmail.com">devmend.studio@gmail.com</a>
+        <ul class="c-list">
+          <li>Fixed price before any work</li>
+          <li>Small fixes: pay after it works</li>
+          <li>Most fixes done in 1–2 days</li>
+          <li>Reply within 24 hours</li>
+        </ul>
+      </div>
+      <form action="https://usebasin.com/f/55d14ca32347" method="POST">
+        <input type="hidden" name="_subject" value="Devmend enquiry">
+        <input type="hidden" name="_next" value="https://hbnasir23.github.io/thank-you.html">
+        <div class="two">
+          <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="e">Email</label><input id="e" type="email" name="email" autocomplete="email" required></div>
         </div>
-    </header>
+        <div class="f"><label for="w">Website (if you have one)</label><input id="w" type="url" name="website" placeholder="https://"></div>
+        <div class="f"><label for="s">What do you need?</label>
+          <select id="s" name="service"><option>Fix or speed up my website</option><option>"Not secure" warning</option><option>One-page website</option><option>New website / redesign</option><option>Automation / AI</option><option>Something else</option></select></div>
+        <div class="f"><label for="m">Details</label><textarea id="m" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send →</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Devmend · Haris Bin Nasir</span><span><a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-use.html">Terms</a></span></div></footer>
 
-    <main>
-        <section class="hero">
-            <div class="wrap">
-                <div>
-                    <div class="pill"><i class="fas fa-circle-check"></i> Pay once you've seen the result</div>
-                    <h1>We mend slow, broken websites, and build <span>new ones that work</span>.</h1>
-                    <p>DevMend is a small independent studio. We speed up and fix business websites, build new
-                        sites and mobile apps, and automate the repetitive work that eats your week.</p>
-                    <div class="cta">
-                        <a href="#contact" class="btn btn-accent">Check my website for free <i class="fas fa-arrow-right"></i></a>
-                        <a href="#services" class="btn btn-ghost">See prices</a>
-                    </div>
-                </div>
+<script>
+const D=[["fizz","Fizzwell Soda","Rolling cans","food"],["brew","Brew & Bloom","3D coffee carousel","food"],["crumb","Crumb Bakery","Scattered polaroids","food"],["steep","Steep Tea","Letter animations","food"],["table","Table Nine","Restaurant, wavy text","food"],["surge","Surge Energy","Dust dissolve","food"],
+["dew","Dew Skin","Sticky grid story","beauty"],["noir","Velour Noir","Liquid perfume","beauty"],["ambrel","Ambrel Face Oil","Gooey oil drops","beauty"],["gem","Orbit Jewels","Ripple hover","beauty"],
+["stride","Stride Lab","Sneaker configurator","shop"],["kicks","Kicks Grid","3D product grid","shop"],["loop","Loop Lookbook","Infinite fashion gallery","shop"],["leaf","Leaf & Pot","Plant shop, stack to grid","shop"],["furlo","Furlo Pet Co.","Mascot & treat rain","shop"],["pipkin","Pipkin Baby","Crib mobile physics","shop"],["hollo","Hollo Home","Day-to-night room","shop"],["hefta","Hefta Gear","Bundle builder","shop"],["box","Boxed Monthly","Folding box","shop"],["pulse","Pulse Fitness","Gym, 3D scroll text","shop"],
+["aural","Aural One","Exploded headphones","tech"],["tempo","Tempo Watch","3D rotation on scroll","tech"],["volt","Volt EV","Cinematic fly-through","tech"],["lens","Lumen Camera","3D gallery path","tech"],["keys","Clack Keyboards","Typeable 3D keyboard","tech"],["prism","Prism Phone","Layered zoom","tech"],
+["stay","Stay Kyoto","Hotel, page transitions","place"],["fest","Static Fest","Kinetic typography","place"],["drop","Drop Studio","Ghost-trail type","place"],["atelier","Atelier Form","Infinite canvas","place"]];
+const g=document.getElementById("demos-grid");
+g.innerHTML=D.map(([id,n,fx,c])=>`<a class="demo" data-c="${c}" href="../work/${id}/" target="_blank" rel="noopener"><div class="img"><img src="../work/${id}/thumb.webp" alt="${n} demo site" loading="lazy" width="480" height="360"></div><div class="meta"><div><h3>${n}</h3><div class="fx">${fx}</div></div><span class="go">↗</span></div></a>`).join("");
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));const f=b.dataset.f;g.querySelectorAll(".demo").forEach(d=>d.hidden=!(f==="all"||d.dataset.c===f))});
 
-                <div class="check-card">
-                    <h3>Is your website losing customers?</h3>
-                    <p>Many of the small business sites we check score like this on Google's mobile speed test:</p>
-                    <div class="meter">
-                        <div class="bar"><i style="width:38%;background:#d9534f"></i></div><b>38/100</b>
-                        <div class="bar"><i style="width:62%;background:#e9b44c"></i></div><b>12s load</b>
-                    </div>
-                    <p style="margin-bottom:14px">Visitors on phones leave after about 3 seconds. Send us your link and
-                        we'll tell you exactly what's slowing it down, for free.</p>
-                    <form action="https://usebasin.com/f/55d14ca32347" method="POST">
-                        <input type="hidden" name="_subject" value="DevMend free website check">
-                        <input type="hidden" name="_next" value="https://hbnasir23.github.io/thank-you.html">
-                        <input type="url" name="website" placeholder="https://yourwebsite.com" required aria-label="Your website">
-                        <input type="email" name="email" placeholder="Your email" required aria-label="Your email">
-                        <button class="btn btn-main" type="submit">Check</button>
-                    </form>
-                    <small>We reply within 24 hours with what we found. No obligation.</small>
-                </div>
-            </div>
-        </section>
-
-        <div class="promise">
-            <div class="wrap">
-                <ul>
-                    <li><i class="fas fa-tag"></i> Fixed price, agreed upfront</li>
-                    <li><i class="fas fa-hand-holding-dollar"></i> Small fixes: pay once it's done</li>
-                    <li><i class="fas fa-bolt"></i> Most fixes in 2–3 days</li>
-                    <li><i class="fas fa-reply"></i> Replies within 24 hours</li>
-                </ul>
-            </div>
-        </div>
-
-        <section id="services">
-            <div class="wrap">
-                <div class="head">
-                    <div class="eyebrow">Services</div>
-                    <h2>What we do</h2>
-                    <p>Starting prices in USD. We quote in your currency and confirm the exact price before any work starts.</p>
-                </div>
-                <div class="grid4">
-                    <div class="svc">
-                        <div class="ic"><i class="fas fa-gauge-high"></i></div>
-                        <h3>Speed &amp; fixes</h3>
-                        <p>Slow pages, broken layouts on phones, "Not secure" warnings, errors and plugin problems. WordPress, Wix, Squarespace, Shopify or custom.</p>
-                        <div class="price">From <b>$49</b></div>
-                    </div>
-                    <div class="svc">
-                        <div class="ic"><i class="fas fa-laptop-code"></i></div>
-                        <h3>New websites</h3>
-                        <p>Fast, mobile-first sites and redesigns, plus custom WordPress plugins and features. Built with Google search in mind.</p>
-                        <div class="price">From <b>$199</b></div>
-                    </div>
-                    <div class="svc">
-                        <div class="ic"><i class="fas fa-mobile-screen"></i></div>
-                        <h3>Mobile apps</h3>
-                        <p>Android and iOS apps in Flutter with bookings, logins, payments and admin dashboards on Firebase or Supabase.</p>
-                        <div class="price">From <b>$399</b></div>
-                    </div>
-                    <div class="svc">
-                        <div class="ic"><i class="fas fa-robot"></i></div>
-                        <h3>Automation &amp; AI</h3>
-                        <p>Python scripts, n8n workflows, data scraping, AI content and chat assistants that save hours every week. <a href="receptionist/">Try our AI receptionist demo</a>.</p>
-                        <div class="price">From <b>$79</b></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="work" class="work">
-            <div class="wrap">
-                <div class="head">
-                    <div class="eyebrow">Work</div>
-                    <h2>Things we've built</h2>
-                    <p>Live products you can open right now.</p>
-                </div>
-                <div class="grid3">
-                    <article class="proj">
-                        <img src="../images/work/rnp.webp" alt="Remote Nurse Practitioners job board" loading="lazy">
-                        <div>
-                            <h3>Remote Nurse Practitioners</h3>
-                            <p>A niche job board with hundreds of live listings, search and filters. Next.js, Prisma, PostgreSQL.</p>
-                            <a href="https://remotenursepractitioners.com/" target="_blank" rel="noopener">Visit site ↗</a>
-                        </div>
-                    </article>
-                    <article class="proj">
-                        <img src="../images/work/seo.webp" alt="SEONeuralyze" loading="lazy">
-                        <div>
-                            <h3>SEONeuralyze</h3>
-                            <p>An AI tool that finds pages on large sites competing for the same Google search. Python, SBERT, React.</p>
-                            <a href="https://seo-neuralyze-frontend.vercel.app/" target="_blank" rel="noopener">Visit site ↗</a>
-                        </div>
-                    </article>
-                    <article class="proj">
-                        <img src="../images/work/pneumo.webp" alt="PneumoScan" loading="lazy">
-                        <div>
-                            <h3>PneumoScan</h3>
-                            <p>AI that combines chest X-rays with symptoms to flag pneumonia, with safety guardrails. Python, React.</p>
-                            <a href="https://pneumo-scan-theta.vercel.app/" target="_blank" rel="noopener">Visit site ↗</a>
-                        </div>
-                    </article>
-                </div>
-                <p class="more">Also mobile apps (AR furniture store, health monitoring, sign-language translation) and an
-                    automated WordPress blogging pipeline. <a href="https://hbnasir23.github.io/#work">See everything →</a></p>
-            </div>
-        </section>
-
-        <section id="process">
-            <div class="wrap">
-                <div class="head">
-                    <div class="eyebrow">How it works</div>
-                    <h2>Simple from start to finish</h2>
-                </div>
-                <div class="steps">
-                    <div class="step"><h3>Send your link</h3><p>Tell us what's wrong or what you want built. A few lines is enough.</p></div>
-                    <div class="step"><h3>Free check &amp; quote</h3><p>Within 24 hours you get what we found, how we'd fix it, and a fixed price.</p></div>
-                    <div class="step"><h3>We do the work</h3><p>Regular updates while we work. For fixes, you see the before/after first.</p></div>
-                    <div class="step"><h3>Pay &amp; go live</h3><p>Pay once you're happy. We stay around for questions afterwards.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="about">
-            <div class="wrap">
-                <img src="../images/haris-photo1.webp" alt="Haris Bin Nasir, founder of DevMend">
-                <div>
-                    <div class="eyebrow">About</div>
-                    <h2>Hi, I'm Haris, the person behind DevMend.</h2>
-                    <p>I'm a software engineer working professionally with PHP, WordPress, Vue, React and Flutter. I
-                        started DevMend to help small businesses whose websites quietly lose them customers: too slow,
-                        broken on phones, or showing security warnings.</p>
-                    <p>When you work with DevMend, you work directly with me. No account managers, no hand-offs.</p>
-                    <p><a href="https://hbnasir23.github.io" style="font-weight:600">My full portfolio →</a></p>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact">
-            <div class="wrap">
-                <div>
-                    <div class="eyebrow">Contact</div>
-                    <h2>Tell us what needs fixing or building.</h2>
-                    <p class="lead">Free check and a fixed quote within 24 hours. No obligation.</p>
-                    <a class="mail" href="mailto:haris.softwaredev@gmail.com"><i class="fas fa-envelope"></i> haris.softwaredev@gmail.com</a>
-                </div>
-                <form action="https://usebasin.com/f/55d14ca32347" method="POST">
-                    <input type="hidden" name="_subject" value="DevMend project inquiry">
-                    <input type="hidden" name="_next" value="https://hbnasir23.github.io/thank-you.html">
-                    <div class="field"><label for="n">Name</label><input id="n" name="name" required></div>
-                    <div class="field"><label for="e">Email</label><input id="e" type="email" name="email" required></div>
-                    <div class="field"><label for="w">Website (if you have one)</label><input id="w" type="url" name="website" placeholder="https://"></div>
-                    <div class="field"><label for="s">What do you need?</label>
-                        <select id="s" name="service">
-                            <option>Fix or speed up my website</option>
-                            <option>New website</option>
-                            <option>Mobile app</option>
-                            <option>Automation / AI</option>
-                            <option>Something else</option>
-                        </select>
-                    </div>
-                    <div class="field"><label for="m">Details</label><textarea id="m" name="message" required></textarea></div>
-                    <button class="btn" type="submit">Send <i class="fas fa-paper-plane"></i></button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap">
-            <span>&copy; 2026 DevMend</span>
-            <span><a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-use.html">Terms</a></span>
-        </div>
-    </footer>
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* hero word: strike the problem, swap to the next */
+const words=["slow","broken","unsafe","outdated"],w=document.getElementById("word");let i=0;
+if(!reduce)setInterval(()=>{w.classList.add("cut");setTimeout(()=>{i=(i+1)%words.length;w.classList.remove("cut");w.textContent=words[i]},900)},2600);
+/* ticket rows print one by one */
+const rows=[...document.querySelectorAll(".row")];
+rows.forEach((r,k)=>reduce?r.classList.add("on"):setTimeout(()=>r.classList.add("on"),500+k*380));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>reduce?el.classList.add("in"):io.observe(el));
+</script>
 </body>
-
 </html>
