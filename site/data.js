@@ -41,6 +41,8 @@ export const clients = [
 
 // Things I built myself
 export const projects = [
+  { id: "murmur", name: "Murmur", kind: "Feedback board SaaS", url: "https://murmurfeedback.vercel.app/", img: "images/work/murmur.webp",
+    tags: ["React", "Vercel functions", "PostgreSQL", "pg_trgm"], blurb: "Public feedback boards: users post ideas and vote, duplicates are caught while typing, teams run a roadmap and changelog from a private admin link. Embeddable widget." },
   { id: "sabaq", name: "Sabaq", kind: "WhatsApp AI tutor", url: "https://sabaq-flame.vercel.app/", img: "images/work/sabaq.webp",
     tags: ["Node.js", "PostgreSQL", "WhatsApp API", "Gemini", "React"], blurb: "English lessons over WhatsApp: learners answer by text or voice, an LLM marks them, teachers follow progress on a dashboard. 69 tests, eval suite." },
   { id: "seo", name: "SEONeuralyze", kind: "AI SEO tool", url: "https://seo-neuralyze-frontend.vercel.app/", img: "images/work/seo.webp",
