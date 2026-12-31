@@ -30,10 +30,13 @@ export const clients = [
     blurb: "Niche job board with 597+ remote NP jobs, filters by state and specialty, built end to end from a designer's screens." },
   { id: "panto", name: "Pantoglasses", kind: "E-commerce", url: "https://pantoglasses.com/",
     img: "images/clients/pantoglasses.webp", tags: ["WordPress", "WooCommerce", "PHP plugins"],
-    blurb: "Eyewear store: custom WordPress plugins in PHP, backend features and on-page SEO across ~100 pages." },
+    blurb: "Eyewear store: set up the WooCommerce store, custom WordPress plugins in PHP, backend features and on-page SEO across ~100 pages." },
   { id: "pantob2b", name: "Panto B2B", kind: "Wholesale store", url: "https://pantob2b.com/",
     img: "images/clients/pantob2b.webp", tags: ["WordPress", "PHP", "B2B"],
-    blurb: "The wholesale side of Pantoglasses, with tailored backend functionality for trade buyers." },
+    blurb: "The wholesale side of Pantoglasses: set up its WooCommerce store, with tailored backend functionality for trade buyers." },
+  { id: "techelix", name: "Techelix", kind: "Company website", url: "https://techelix.co/",
+    img: "images/clients/techelix.webp", tags: ["WordPress", "PHP", "Responsive"],
+    blurb: "The Techelix company site, built in WordPress: services, industries and solutions pages, careers and contact." },
   { id: "wonairah", name: "Wonairah", kind: "Shopify store", url: "https://wonairah.com/",
     img: "images/clients/wonairah.webp", tags: ["Shopify", "Liquid", "Responsive"],
     blurb: "Beauty and cosmetics store built at Techelix: theme customisation, page layouts and mobile polish." },
@@ -108,7 +111,7 @@ export const demos = [
 export const experience = [
   { when: "Jul 2026 – Aug 2026", role: "Associate Software Engineer", org: "Inhouse Software", what: "PHP + Craft CMS backend, Vue.js frontend, async queue jobs." },
   { when: "Dec 2025 – Jun 2026", role: "Backend Developer", org: "Pantoglasses", what: "Custom WordPress plugins in PHP for retail and B2B stores." },
-  { when: "Sep 2025 – Jan 2026", role: "Web Developer Intern", org: "Techelix", what: "React CMS with MongoDB; Shopify and SEO work." },
+  { when: "Sep 2025 – Jan 2026", role: "Web Developer Intern", org: "Techelix", what: "Built the company website techelix.co in WordPress; React CMS with MongoDB; Shopify and SEO work." },
   { when: "Earlier", role: "Website Developer & Manager", org: "HussainMustafa.com", what: "Site upkeep and SEO blogs on Flutter, Dart and Python." },
 ];
 
