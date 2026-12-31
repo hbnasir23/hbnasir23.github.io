@@ -44,6 +44,8 @@ export const clients = [
 
 // Things I built myself
 export const projects = [
+  { id: "admitloom", name: "Admitloom Event Tickets", kind: "WordPress plugin", url: "https://wordpress.org/plugins/admitloom-event-tickets/", img: "images/work/admitloom.webp",
+    tags: ["PHP", "WordPress", "WooCommerce", "PDF + QR"], blurb: "Listed in the official WordPress.org plugin directory. Sell event tickets through WooCommerce checkout: ticket types with capacity and sale dates, emailed PDF tickets with QR codes, attendee lists." },
   { id: "murmur", name: "Murmur", kind: "Feedback board SaaS", url: "https://murmurfeedback.vercel.app/", img: "images/work/murmur.webp",
     tags: ["React", "Vercel functions", "PostgreSQL", "pg_trgm"], blurb: "Public feedback boards: users post ideas and vote, duplicates are caught while typing, teams run a roadmap and changelog from a private admin link. Embeddable widget." },
   { id: "sabaq", name: "Sabaq", kind: "WhatsApp AI tutor", url: "https://sabaq-flame.vercel.app/", img: "images/work/sabaq.webp",
