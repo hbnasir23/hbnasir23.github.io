@@ -44,6 +44,12 @@ export const clients = [
 
 // Things I built myself
 export const projects = [
+  { id: "sitepulse", name: "Sitepulse", kind: "Website health SaaS", url: "case/sitepulse.html", img: "images/work/sitepulse.webp",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Playwright", "Flutter"], blurb: "Nine checks on any site or Shopify store (SSL, script-tag deadline, speed, links, email DNS, security) with a score, public report, weekly rescans and an Android app. Postgres job queue, SSRF-safe fetching, 51 tests." },
+  { id: "fixbot", name: "Fixbot", kind: "AI testing agent", url: "case/fixbot.html", img: "images/work/fixbot.webp",
+    tags: ["TypeScript", "Playwright", "Gemini", "Next.js", "SSE"], blurb: "Give it a URL and a goal; an AI agent clicks through a real browser, films every step, reports bugs with fixes and exports a Playwright test. Guard rails in code and a 30-case eval harness." },
+  { id: "dukaan", name: "Dukaan", kind: "WhatsApp shop bot", url: "case/dukaan.html", img: "images/work/dukaan.webp",
+    tags: ["Express", "TypeScript", "PostgreSQL", "React", "WhatsApp API"], blurb: "Customers order in English or Roman Urdu on WhatsApp; the owner gets an order board, stock, COD tracking by courier and courier slips. Multi-shop isolation, encrypted tokens." },
   { id: "admitloom", name: "Admitloom Event Tickets", kind: "WordPress plugin", url: "https://wordpress.org/plugins/admitloom-event-tickets/", img: "images/work/admitloom.webp",
     tags: ["PHP", "WordPress", "WooCommerce", "PDF + QR"], blurb: "Listed in the official WordPress.org plugin directory. Sell event tickets through WooCommerce checkout: ticket types with capacity and sale dates, emailed PDF tickets with QR codes, attendee lists." },
   { id: "murmur", name: "Murmur", kind: "Feedback board SaaS", url: "https://murmurfeedback.vercel.app/", img: "images/work/murmur.webp",

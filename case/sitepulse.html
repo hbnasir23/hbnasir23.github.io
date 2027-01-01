@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitepulse: case study · Haris Bin Nasir</title><meta name="description" content="A health check for websites and online shops: nine checks, a score and fixes in plain English.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>:root{--bg:#f3eee4;--ink:#1b1714;--accent:#e2412b;--mark:#e2412b}*{box-sizing:border-box}body{margin:0;font:17px/1.65 'Inter Tight',system-ui,sans-serif;color:#1b1a17;background:#faf8f3}
+a{color:inherit}.wrap{max-width:66rem;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.hero{background:var(--bg);color:var(--ink);padding:1.2rem 0 3.5rem}
+.top{display:flex;justify-content:space-between;font:500 .85rem 'JetBrains Mono',monospace;margin-bottom:3.5rem}
+.top a{text-decoration:none;opacity:.8}.top a:hover{opacity:1;text-decoration:underline}
+.kind{font:500 .8rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;opacity:.75}
+h1{font:400 clamp(3rem,9vw,6.5rem)/.95 'Instrument Serif',serif;margin:.4rem 0 1rem;letter-spacing:-.02em}
+.line{font-size:clamp(1.1rem,2.2vw,1.45rem);max-width:40rem;margin:0 0 1.6rem}
+.cta{display:inline-flex;gap:.5rem;align-items:center;background:var(--accent);color:var(--bg);padding:.8rem 1.2rem;font-weight:600;text-decoration:none;border-radius:2px;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}.cta span{transition:transform .2s}.cta:hover span{transform:translateX(4px)}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.stack li{font:.78rem 'JetBrains Mono',monospace;border:1px solid currentColor;padding:.2rem .55rem;opacity:.85}
+.shots{display:grid;grid-template-columns:1fr 15rem;gap:1.2rem;margin-top:-1.8rem;align-items:start}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid #0002;box-shadow:0 18px 40px -24px #0006;background:#fff}
+figcaption{font:.78rem 'JetBrains Mono',monospace;color:#6d675c;margin-top:.5rem}
+.more{margin-top:1.2rem}
+section.s{padding:3rem 0 0}h2{font:400 2.2rem/1.1 'Instrument Serif',serif;margin:0 0 1rem}
+.cols{display:grid;grid-template-columns:14rem 1fr;gap:1.5rem 3rem}.cols h2{margin:0}
+ul.b{margin:0;padding-left:1.1rem}ul.b li{margin-bottom:.6rem}
+.eng{display:grid;gap:1rem}.eng div{border-left:3px solid var(--mark);padding:.1rem 0 .1rem 1rem}.eng h3{margin:0 0 .2rem;font-size:1.02rem}.eng p{margin:0;color:#3e3a33}
+code{font:.88em 'JetBrains Mono',monospace;background:#0000000d;padding:.05rem .3rem}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
+.nums div{border-top:3px solid var(--mark);padding-top:.6rem}.nums b{display:block;font:400 2.6rem/1 'Instrument Serif',serif}.nums span{font-size:.9rem;color:#5b564c}
+.caveat{font-size:.92rem;color:#5b564c;background:#f0ece2;padding:.8rem 1rem;margin:0}
+.next{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;padding:3rem 0;margin-top:3rem;border-top:1px solid #0002;font:500 .9rem 'JetBrains Mono',monospace}
+@media (max-width:46rem){.shots{grid-template-columns:1fr}.shots .ph{max-width:15rem}.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr}}</style></head><body>
+<header class="hero"><div class="wrap"><div class="top"><a href="../">← Haris Bin Nasir</a><span>Case study 1 of 3</span></div>
+<div class="kind">Flagship project · built and running</div><h1>Sitepulse</h1><p class="line">A health check for websites and online shops: nine checks, a score and fixes in plain English.</p>
+<a class="cta" href="https://sitepulse-sable.vercel.app">Open the live app <span>→</span></a>
+<ul class="stack"><li>Next.js 15</li><li>TypeScript</li><li>PostgreSQL</li><li>Playwright</li><li>Flutter</li><li>GitHub Actions</li></ul></div></header>
+<main class="wrap"><div class="shots"><div><figure class=""><img src="../images/case/sitepulse.webp" alt="Sitepulse: Home page" loading="eager"><figcaption>Home page</figcaption></figure><figure class="more"><img src="../images/case/sitepulse-report.webp" alt="Sitepulse: A report (example.com)" loading="lazy"><figcaption>A report (example.com)</figcaption></figure></div><figure class="ph"><img src="../images/case/sitepulse-report-phone.webp" alt="Sitepulse on a phone" loading="lazy"><figcaption>On a phone</figcaption></figure></div>
+<section class="s cols"><h2>The problem</h2><p>Shopify turns off storefront script tags on 1 March 2027. Many small stores still load apps that way and will not notice until their pop-ups, reviews or subscriptions quietly stop. Owners also rarely know their certificate, speed or email setup is broken until a customer complains.</p></section>
+<section class="s cols"><h2>What I built</h2><ul class="b"><li>Paste an address, get a score out of 100 from nine checks: SSL, Shopify script tags, speed on a phone, broken links, search basics, phone layout, email DNS (SPF, DMARC, MX), security headers and uptime.</li><li>Each finding comes with a plain-English fix. Every report has its own public page, a share image with the score, and a badge.</li><li>Sign in by emailed link or code, add your sites and switch on weekly rescans. Alerts go out only when something changes.</li><li>A Flutter Android app for the same account.</li></ul></section>
+<section class="s cols"><h2>Engineering</h2><div class="eng"><div><h3>A job queue in Postgres</h3><p>Scans run as jobs claimed with <code>FOR UPDATE SKIP LOCKED</code>, so two workers never take the same one. Failed jobs retry with exponential backoff and end up "dead" with their error after three tries. Stale locks from crashed workers are reclaimed.</p></div><div><h3>Rate limits that hold on serverless</h3><p>A fixed-window counter in Postgres instead of memory, so the 5 scans an hour limit holds across Vercel instances.</p></div><div><h3>Safe to point at any address</h3><p>The scanner fetches URLs that strangers type, so every address is resolved and checked against private, loopback and cloud-metadata ranges (SSRF) before a request is made.</p></div><div><h3>A real browser on Vercel</h3><p>Speed and phone-layout checks run in headless Chromium through Playwright, using a serverless Chromium build in production.</p></div><div><h3>Private stays private</h3><p>Cached results are reused for a few minutes, but never handed from a private monitored site to someone else.</p></div></div></section>
+<section class="s cols"><h2>Numbers</h2><div><div class="nums"><div><b>9</b><span>checks per scan</span></div><div><b>51</b><span>automated tests</span></div><div><b>~1 min</b><span>per full scan of a real store</span></div></div><p class="caveat">Live, and I use it to check real Shopify stores. Phone notifications are not wired up yet.</p></div></section>
+<nav class="next"><a href="../">All work</a><a href="fixbot.html">Next: Fixbot →</a></nav></main></body></html>
