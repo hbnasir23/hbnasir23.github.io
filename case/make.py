@@ -63,7 +63,7 @@ h1{font:400 clamp(3rem,9vw,6.5rem)/.95 'Instrument Serif',serif;margin:.4rem 0 1
 .stack{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.6rem 0 0;padding:0;list-style:none}
 .stack li{font:.78rem 'JetBrains Mono',monospace;border:1px solid currentColor;padding:.2rem .55rem;opacity:.85}
 .shots{display:grid;grid-template-columns:1fr 15rem;gap:1.2rem;margin-top:-1.8rem;align-items:start}
-figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid #0002;box-shadow:0 18px 40px -24px #0006;background:#fff}
+.vid{margin:2.5rem 0 4.5rem;position:relative;z-index:2}.vid video{display:block;width:100%;height:auto;border:1px solid #0002;box-shadow:0 18px 40px -24px #0006;background:#000}.vid .cap{font-size:.9rem;opacity:.7;margin:.6rem 0 0}.hero .more{margin:.9rem 0 0;font-size:.92rem}.hero .more a{color:inherit}figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid #0002;box-shadow:0 18px 40px -24px #0006;background:#fff}
 figcaption{font:.78rem 'JetBrains Mono',monospace;color:#6d675c;margin-top:.5rem}
 .more{margin-top:1.2rem}
 section.s{padding:3rem 0 0}h2{font:400 2.2rem/1.1 'Instrument Serif',serif;margin:0 0 1rem}
@@ -76,6 +76,8 @@ code{font:.88em 'JetBrains Mono',monospace;background:#0000000d;padding:.05rem .
 .caveat{font-size:.92rem;color:#5b564c;background:#f0ece2;padding:.8rem 1rem;margin:0}
 .next{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;padding:3rem 0;margin-top:3rem;border-top:1px solid #0002;font:500 .9rem 'JetBrains Mono',monospace}
 @media (max-width:46rem){.shots{grid-template-columns:1fr}.shots .ph{max-width:15rem}.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr}}"""
+
+VIDEO = {'sitepulse': ('A real scan of example.com, start to finish (34 s).', [('Free checker pages', 'https://sitepulse-sable.vercel.app/tools'), ('Shopify Jan 15 guide', 'https://sitepulse-sable.vercel.app/guides/shopify-app-removal-january-15')]), 'fixbot': ("A real run: Fixbot tests the Sitepulse sign-in page and writes up the result (44 s).", [('Checkout testing page', 'https://fixbot-mu.vercel.app/test/checkout-testing')]), 'dukaan': ('A customer orders a hoodie in the chat simulator, then the owner confirms it (60 s).', [('WhatsApp shop bot page', 'https://dukaan-zeta-nine.vercel.app/whatsapp-shop-bot')])}
 
 def page(c, i):
     nxt = CASES[(i + 1) % len(CASES)]
@@ -90,9 +92,9 @@ def page(c, i):
 <style>:root{{--bg:{c['bg']};--ink:{c['ink']};--accent:{c['accent']};--mark:{mark}}}{CSS}</style></head><body>
 <header class="hero"><div class="wrap"><div class="top"><a href="../">← Haris Bin Nasir</a><span>Case study {i + 1} of 3</span></div>
 <div class="kind">Flagship project · built and running</div><h1>{E(c['name'])}</h1><p class="line">{E(c['line'])}</p>
-<a class="cta" href="{c['url']}">Open the live app <span>→</span></a>
+<a class="cta" href="{c['url']}">Open the live app <span>→</span></a><p class="more">{' · '.join(f'<a href="{u}">{E(t)}</a>' for t, u in VIDEO[c['id']][1])}</p>
 <ul class="stack">{''.join(f'<li>{E(s)}</li>' for s in c['stack'])}</ul></div></header>
-<main class="wrap"><div class="shots"><div>{shots}</div><figure class="ph"><img src="../images/case/{c['phone']}.webp" alt="{E(c['name'])} on a phone" loading="lazy"><figcaption>On a phone</figcaption></figure></div>
+<main class="wrap"><section class="vid"><video controls muted playsinline preload="none" poster="../images/case/{c['shots'][0][0]}.webp" src="../videos/{c['id']}.mp4"></video><p class="cap">{E(VIDEO[c['id']][0])}</p></section><div class="shots"><div>{shots}</div><figure class="ph"><img src="../images/case/{c['phone']}.webp" alt="{E(c['name'])} on a phone" loading="lazy"><figcaption>On a phone</figcaption></figure></div>
 <section class="s cols"><h2>The problem</h2><p>{E(c['problem'])}</p></section>
 <section class="s cols"><h2>What I built</h2><ul class="b">{''.join(f'<li>{E(b)}</li>' for b in c['built'])}</ul></section>
 <section class="s cols"><h2>Engineering</h2><div class="eng">{eng}</div></section>
